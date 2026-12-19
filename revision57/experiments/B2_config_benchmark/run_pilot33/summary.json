@@ -1,0 +1,866 @@
+{
+ "C1": {
+  "config": {
+   "model": "qwen3:8b",
+   "device": "gpu",
+   "server": "alt_h"
+  },
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "server_pid": 66420,
+  "quiet_gate": {
+   "quiet": true,
+   "waited_s": 94.63561773300171,
+   "last": {
+    "gpu_util_pct": 0.0,
+    "vram_used_mib": 216.0,
+    "compute_apps": [
+     "31024, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+     "1052, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+     "34648, [Insufficient Permissions]"
+    ],
+    "cpu_pct": 22.7,
+    "avail_commit_gib": 12.623828887939453
+   }
+  },
+  "vram_baseline_mib": 216.0,
+  "passes": {
+   "cold": {
+    "n": 33,
+    "valid": 33,
+    "failed": 0,
+    "total_wall_s": 84.03275880000729,
+    "p50_s": 1.2024938999966253,
+    "p90_s": 1.3644993200025055,
+    "max_s": 45.321792799994,
+    "min_s": 0.9093078000005335,
+    "first_request_wall_s": 45.321792799994,
+    "first_request_load_s": 44.1781867,
+    "max_load_s": 44.1781867,
+    "mean_prompt_tokens": 531.3636363636364,
+    "mean_output_tokens": 52.333333333333336,
+    "output_tokens_per_s": 64.73709635417691,
+    "prompt_tokens_per_s": 5351.345511675303,
+    "n_samples": 138,
+    "rss_peak_mib": 2010.30078125,
+    "vram_peak_mib": 5723.0,
+    "cpu_pct_mean": 35.31449275362319,
+    "min_avail_commit_gib": 5.315975189208984,
+    "load_after_pass": {
+     "gpu_util_pct": 94.0,
+     "vram_used_mib": 5723.0,
+     "compute_apps": [
+      "31024, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "1052, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "34648, [Insufficient Permissions]",
+      "49096, <USER_HOME>\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\llama-server.exe"
+     ],
+     "cpu_pct": 39.9
+    },
+    "pass_wall_s": 84.2750645000051,
+    "by_mode": {
+     "M0": {
+      "n": 11,
+      "valid": 11,
+      "failed": 0,
+      "total_wall_s": 56.06308620001073,
+      "p50_s": 1.0977353000052972,
+      "p90_s": 1.1477477000007639,
+      "max_s": 45.321792799994,
+      "min_s": 0.9093078000005335,
+      "first_request_wall_s": 45.321792799994,
+      "first_request_load_s": 44.1781867,
+      "max_load_s": 44.1781867,
+      "mean_prompt_tokens": 291.54545454545456,
+      "mean_output_tokens": 52.09090909090909,
+      "output_tokens_per_s": 65.99522761212681,
+      "prompt_tokens_per_s": 5426.193948787016
+     },
+     "M1": {
+      "n": 11,
+      "valid": 11,
+      "failed": 0,
+      "total_wall_s": 14.259884900006,
+      "p50_s": 1.2665620000043418,
+      "p90_s": 1.3725313000031747,
+      "max_s": 1.6919292000093265,
+      "min_s": 1.1792218999908073,
+      "first_request_wall_s": 1.1846933999913745,
+      "first_request_load_s": 0.2510841,
+      "max_load_s": 0.4424737,
+      "mean_prompt_tokens": 593.2727272727273,
+      "mean_output_tokens": 52.09090909090909,
+      "output_tokens_per_s": 64.12768773912185,
+      "prompt_tokens_per_s": 3825.7148300675626
+     },
+     "M2": {
+      "n": 11,
+      "valid": 11,
+      "failed": 0,
+      "total_wall_s": 13.709787699990557,
+      "p50_s": 1.2329916000016965,
+      "p90_s": 1.2878352999978233,
+      "max_s": 1.4302866000070935,
+      "min_s": 1.17315139999846,
+      "first_request_wall_s": 1.2329916000016965,
+      "first_request_load_s": 0.2561435,
+      "max_load_s": 0.2639758,
+      "mean_prompt_tokens": 709.2727272727273,
+      "mean_output_tokens": 52.81818181818182,
+      "output_tokens_per_s": 64.13237451937972,
+      "prompt_tokens_per_s": 7962.04506791006
+     }
+    },
+    "ollama_ps_after": [
+     {
+      "name": "qwen3:8b",
+      "size": 5578204118,
+      "size_vram": 5578204118,
+      "context_length": 4096
+     }
+    ]
+   },
+   "warm": {
+    "n": 33,
+    "valid": 33,
+    "failed": 0,
+    "total_wall_s": 38.61363540000457,
+    "p50_s": 1.1402606000046944,
+    "p90_s": 1.302907520000008,
+    "max_s": 1.4697793999948772,
+    "min_s": 1.0379337000049418,
+    "first_request_wall_s": 1.167733299997053,
+    "first_request_load_s": 0.2339049,
+    "max_load_s": 0.341142,
+    "mean_prompt_tokens": 531.3636363636364,
+    "mean_output_tokens": 52.333333333333336,
+    "output_tokens_per_s": 64.63812977450091,
+    "prompt_tokens_per_s": 9827.95612692101,
+    "n_samples": 62,
+    "rss_peak_mib": 2116.71484375,
+    "vram_peak_mib": 5723.0,
+    "cpu_pct_mean": 46.04354838709678,
+    "min_avail_commit_gib": 5.289497375488281,
+    "load_after_pass": {
+     "gpu_util_pct": 93.0,
+     "vram_used_mib": 5723.0,
+     "compute_apps": [
+      "31024, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "1052, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "34648, [Insufficient Permissions]",
+      "49096, <USER_HOME>\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\llama-server.exe"
+     ],
+     "cpu_pct": 38.0
+    },
+    "pass_wall_s": 38.83026360000076,
+    "by_mode": {
+     "M0": {
+      "n": 11,
+      "valid": 11,
+      "failed": 0,
+      "total_wall_s": 12.193709799990756,
+      "p50_s": 1.0814747999975225,
+      "p90_s": 1.1772118999942904,
+      "max_s": 1.236727299998165,
+      "min_s": 1.0379337000049418,
+      "first_request_wall_s": 1.167733299997053,
+      "first_request_load_s": 0.2339049,
+      "max_load_s": 0.341142,
+      "mean_prompt_tokens": 291.54545454545456,
+      "mean_output_tokens": 52,
+      "output_tokens_per_s": 65.44615686322521,
+      "prompt_tokens_per_s": 9209.456995253124
+     },
+     "M1": {
+      "n": 11,
+      "valid": 11,
+      "failed": 0,
+      "total_wall_s": 12.538072600000305,
+      "p50_s": 1.1350644000049215,
+      "p90_s": 1.1738733999955002,
+      "max_s": 1.2970465999969747,
+      "min_s": 1.0773693000082858,
+      "first_request_wall_s": 1.1738733999955002,
+      "first_request_load_s": 0.2331952,
+      "max_load_s": 0.2331952,
+      "mean_prompt_tokens": 593.2727272727273,
+      "mean_output_tokens": 52.18181818181818,
+      "output_tokens_per_s": 64.65427422198042,
+      "prompt_tokens_per_s": 12220.905148886626
+     },
+     "M2": {
+      "n": 11,
+      "valid": 11,
+      "failed": 0,
+      "total_wall_s": 13.881853000013507,
+      "p50_s": 1.2860260000015842,
+      "p90_s": 1.3089277999970363,
+      "max_s": 1.4697793999948772,
+      "min_s": 1.0993721000122605,
+      "first_request_wall_s": 1.1338239000033354,
+      "first_request_load_s": 0.2515,
+      "max_load_s": 0.2899177,
+      "mean_prompt_tokens": 709.2727272727273,
+      "mean_output_tokens": 52.81818181818182,
+      "output_tokens_per_s": 63.84631521596153,
+      "prompt_tokens_per_s": 8650.012639085373
+     }
+    },
+    "ollama_ps_after": [
+     {
+      "name": "qwen3:8b",
+      "size": 5578204118,
+      "size_vram": 5578204118,
+      "context_length": 4096
+     }
+    ]
+   }
+  }
+ },
+ "C3": {
+  "config": {
+   "model": "qwen3:4b",
+   "device": "gpu",
+   "server": "alt_e"
+  },
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "server_pid": 67500,
+  "quiet_gate": {
+   "quiet": true,
+   "waited_s": 35.516897439956665,
+   "last": {
+    "gpu_util_pct": 0.0,
+    "vram_used_mib": 216.0,
+    "compute_apps": [
+     "31024, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+     "1052, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+     "34648, [Insufficient Permissions]"
+    ],
+    "cpu_pct": 36.2,
+    "avail_commit_gib": 12.556697845458984
+   }
+  },
+  "vram_baseline_mib": 216.0,
+  "passes": {
+   "cold": {
+    "n": 33,
+    "valid": 22,
+    "failed": 0,
+    "total_wall_s": 45.57349300000351,
+    "p50_s": 1.0049369000043953,
+    "p90_s": 1.6976781400066105,
+    "max_s": 9.401330900000175,
+    "min_s": 0.7512147000088589,
+    "first_request_wall_s": 9.401330900000175,
+    "first_request_load_s": 8.5827709,
+    "max_load_s": 8.5827709,
+    "mean_prompt_tokens": 525.3636363636364,
+    "mean_output_tokens": 72.45454545454545,
+    "output_tokens_per_s": 93.21142116307817,
+    "prompt_tokens_per_s": 6586.88095081282,
+    "n_samples": 75,
+    "rss_peak_mib": 1907.27734375,
+    "vram_peak_mib": 3421.0,
+    "cpu_pct_mean": 36.35066666666667,
+    "min_avail_commit_gib": 7.245147705078125,
+    "load_after_pass": {
+     "gpu_util_pct": 90.0,
+     "vram_used_mib": 3421.0,
+     "compute_apps": [
+      "31024, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "1052, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "34648, [Insufficient Permissions]",
+      "67296, <USER_HOME>\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\llama-server.exe"
+     ],
+     "cpu_pct": 28.7
+    },
+    "pass_wall_s": 45.77393720000691,
+    "by_mode": {
+     "M0": {
+      "n": 11,
+      "valid": 0,
+      "failed": 0,
+      "total_wall_s": 18.547772799996892,
+      "p50_s": 0.9491544000047725,
+      "p90_s": 0.9817628000018885,
+      "max_s": 9.401330900000175,
+      "min_s": 0.7512147000088589,
+      "first_request_wall_s": 9.401330900000175,
+      "first_request_load_s": 8.5827709,
+      "max_load_s": 8.5827709,
+      "mean_prompt_tokens": 285.54545454545456,
+      "mean_output_tokens": 56.63636363636363,
+      "output_tokens_per_s": 91.88636061281566,
+      "prompt_tokens_per_s": 4758.9611192422035
+     },
+     "M1": {
+      "n": 11,
+      "valid": 11,
+      "failed": 0,
+      "total_wall_s": 12.994532900018385,
+      "p50_s": 1.067384599999059,
+      "p90_s": 1.7758638000086648,
+      "max_s": 1.9816013999952702,
+      "min_s": 0.9468239000125322,
+      "first_request_wall_s": 1.1002030999952694,
+      "first_request_load_s": 0.2337103,
+      "max_load_s": 0.2697322,
+      "mean_prompt_tokens": 587.2727272727273,
+      "mean_output_tokens": 76.54545454545455,
+      "output_tokens_per_s": 93.61323170775772,
+      "prompt_tokens_per_s": 5499.739911680647
+     },
+     "M2": {
+      "n": 11,
+      "valid": 11,
+      "failed": 0,
+      "total_wall_s": 14.031187299988233,
+      "p50_s": 1.1430210999969859,
+      "p90_s": 1.3849354999983916,
+      "max_s": 2.6658706000016537,
+      "min_s": 0.9572173999913502,
+      "first_request_wall_s": 1.1625943999970332,
+      "first_request_load_s": 0.2081375,
+      "max_load_s": 0.232096,
+      "mean_prompt_tokens": 703.2727272727273,
+      "mean_output_tokens": 84.18181818181819,
+      "output_tokens_per_s": 93.75511932313259,
+      "prompt_tokens_per_s": 9701.152839181263
+     }
+    },
+    "ollama_ps_after": [
+     {
+      "name": "qwen3:4b",
+      "size": 3178149969,
+      "size_vram": 3178149969,
+      "context_length": 4096
+     }
+    ]
+   },
+   "warm": {
+    "n": 33,
+    "valid": 22,
+    "failed": 0,
+    "total_wall_s": 34.07809669994458,
+    "p50_s": 0.8991443000122672,
+    "p90_s": 1.3013196199957748,
+    "max_s": 2.679342800009181,
+    "min_s": 0.7408983999921475,
+    "first_request_wall_s": 0.8391479999991134,
+    "first_request_load_s": 0.1350418,
+    "max_load_s": 0.2476434,
+    "mean_prompt_tokens": 525.3636363636364,
+    "mean_output_tokens": 71.51515151515152,
+    "output_tokens_per_s": 95.09031767015829,
+    "prompt_tokens_per_s": 10529.115856713654,
+    "n_samples": 57,
+    "rss_peak_mib": 2025.25390625,
+    "vram_peak_mib": 3421.0,
+    "cpu_pct_mean": 30.40701754385965,
+    "min_avail_commit_gib": 7.167720794677734,
+    "load_after_pass": {
+     "gpu_util_pct": 93.0,
+     "vram_used_mib": 3421.0,
+     "compute_apps": [
+      "31024, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "1052, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "34648, [Insufficient Permissions]",
+      "67296, <USER_HOME>\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\llama-server.exe"
+     ],
+     "cpu_pct": 12.5
+    },
+    "pass_wall_s": 34.27078999999503,
+    "by_mode": {
+     "M0": {
+      "n": 11,
+      "valid": 0,
+      "failed": 0,
+      "total_wall_s": 9.114695999960531,
+      "p50_s": 0.8299893999937922,
+      "p90_s": 0.8765153999993345,
+      "max_s": 0.9600521999964258,
+      "min_s": 0.7408983999921475,
+      "first_request_wall_s": 0.8391479999991134,
+      "first_request_load_s": 0.1350418,
+      "max_load_s": 0.2195818,
+      "mean_prompt_tokens": 285.54545454545456,
+      "mean_output_tokens": 56.45454545454545,
+      "output_tokens_per_s": 94.24763147810185,
+      "prompt_tokens_per_s": 7390.605624954412
+     },
+     "M1": {
+      "n": 11,
+      "valid": 11,
+      "failed": 0,
+      "total_wall_s": 11.619172300008358,
+      "p50_s": 0.9585014000040246,
+      "p90_s": 1.4053022000007331,
+      "max_s": 1.793521100000362,
+      "min_s": 0.8275938000006136,
+      "first_request_wall_s": 0.9768385000061244,
+      "first_request_load_s": 0.1406909,
+      "max_load_s": 0.1726449,
+      "mean_prompt_tokens": 587.2727272727273,
+      "mean_output_tokens": 73.9090909090909,
+      "output_tokens_per_s": 95.29510596921276,
+      "prompt_tokens_per_s": 12697.114845993434
+     },
+     "M2": {
+      "n": 11,
+      "valid": 11,
+      "failed": 0,
+      "total_wall_s": 13.344228399975691,
+      "p50_s": 1.054017100002966,
+      "p90_s": 1.3149609999964014,
+      "max_s": 2.679342800009181,
+      "min_s": 0.8723595999908866,
+      "first_request_wall_s": 0.9779971999960253,
+      "first_request_load_s": 0.1398187,
+      "max_load_s": 0.2476434,
+      "mean_prompt_tokens": 703.2727272727273,
+      "mean_output_tokens": 84.18181818181819,
+      "output_tokens_per_s": 95.48269907111627,
+      "prompt_tokens_per_s": 10852.958960495283
+     }
+    },
+    "ollama_ps_after": [
+     {
+      "name": "qwen3:4b",
+      "size": 3178149969,
+      "size_vram": 3178149969,
+      "context_length": 4096
+     }
+    ]
+   }
+  }
+ },
+ "C2": {
+  "config": {
+   "model": "qwen3:8b",
+   "device": "cpu",
+   "server": "alt_h"
+  },
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "server_pid": 22548,
+  "quiet_gate": {
+   "quiet": true,
+   "waited_s": 61.58834409713745,
+   "last": {
+    "gpu_util_pct": 0.0,
+    "vram_used_mib": 216.0,
+    "compute_apps": [
+     "31024, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+     "1052, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+     "34648, [Insufficient Permissions]"
+    ],
+    "cpu_pct": 18.0,
+    "avail_commit_gib": 12.666397094726562
+   }
+  },
+  "vram_baseline_mib": 216.0,
+  "passes": {
+   "cold": {
+    "n": 33,
+    "valid": 33,
+    "failed": 0,
+    "total_wall_s": 597.2416979000554,
+    "p50_s": 16.56368000000657,
+    "p90_s": 22.717467880001642,
+    "max_s": 54.72827920000418,
+    "min_s": 10.48567959999491,
+    "first_request_wall_s": 54.72827920000418,
+    "first_request_load_s": 33.383915,
+    "max_load_s": 33.383915,
+    "mean_prompt_tokens": 531.3636363636364,
+    "mean_output_tokens": 53.36363636363637,
+    "output_tokens_per_s": 5.4309033369719275,
+    "prompt_tokens_per_s": 76.87913553355793,
+    "n_samples": 827,
+    "rss_peak_mib": 6858.390625,
+    "vram_peak_mib": 216.0,
+    "cpu_pct_mean": 84.926723095526,
+    "min_avail_commit_gib": 4.546478271484375,
+    "load_after_pass": {
+     "gpu_util_pct": 0.0,
+     "vram_used_mib": 216.0,
+     "compute_apps": [
+      "31024, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "1052, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "34648, [Insufficient Permissions]"
+     ],
+     "cpu_pct": 14.4
+    },
+    "pass_wall_s": 597.5251768000016,
+    "by_mode": {
+     "M0": {
+      "n": 11,
+      "valid": 11,
+      "failed": 0,
+      "total_wall_s": 172.05506750001223,
+      "p50_s": 11.860742600008962,
+      "p90_s": 13.050173600000562,
+      "max_s": 54.72827920000418,
+      "min_s": 10.48567959999491,
+      "first_request_wall_s": 54.72827920000418,
+      "first_request_load_s": 33.383915,
+      "max_load_s": 33.383915,
+      "mean_prompt_tokens": 291.54545454545456,
+      "mean_output_tokens": 52.54545454545455,
+      "output_tokens_per_s": 5.220518683278971,
+      "prompt_tokens_per_s": 131.20724411273463
+     },
+     "M1": {
+      "n": 11,
+      "valid": 11,
+      "failed": 0,
+      "total_wall_s": 239.67344390002836,
+      "p50_s": 21.554661200003466,
+      "p90_s": 23.24585200000729,
+      "max_s": 24.556956600004924,
+      "min_s": 19.962347499997122,
+      "first_request_wall_s": 20.630782500011264,
+      "first_request_load_s": 0.269822,
+      "max_load_s": 0.3186947,
+      "mean_prompt_tokens": 593.2727272727273,
+      "mean_output_tokens": 52.18181818181818,
+      "output_tokens_per_s": 5.487025097499847,
+      "prompt_tokens_per_s": 49.682207826156684
+     },
+     "M2": {
+      "n": 11,
+      "valid": 11,
+      "failed": 0,
+      "total_wall_s": 185.51318650001485,
+      "p50_s": 16.482053800005815,
+      "p90_s": 18.46199520000664,
+      "max_s": 21.724075499994797,
+      "min_s": 14.967495299992152,
+      "first_request_wall_s": 14.967495299992152,
+      "first_request_load_s": 0.2350277,
+      "max_load_s": 0.3728573,
+      "mean_prompt_tokens": 709.2727272727273,
+      "mean_output_tokens": 55.36363636363637,
+      "output_tokens_per_s": 5.590845870336302,
+      "prompt_tokens_per_s": 107.92913673346173
+     }
+    },
+    "ollama_ps_after": [
+     {
+      "name": "qwen3:8b",
+      "size": 5937267997,
+      "size_vram": 0,
+      "context_length": 4096
+     }
+    ]
+   },
+   "warm": {
+    "n": 33,
+    "valid": 33,
+    "failed": 0,
+    "total_wall_s": 419.2771199000126,
+    "p50_s": 12.209328500000993,
+    "p90_s": 15.675676380004735,
+    "max_s": 18.01559900000575,
+    "min_s": 8.681959299996379,
+    "first_request_wall_s": 10.686688500005403,
+    "first_request_load_s": 0.1327298,
+    "max_load_s": 0.3238075,
+    "mean_prompt_tokens": 531.3636363636364,
+    "mean_output_tokens": 53.36363636363637,
+    "output_tokens_per_s": 5.929514896829906,
+    "prompt_tokens_per_s": 157.6727753724674,
+    "n_samples": 608,
+    "rss_peak_mib": 6991.421875,
+    "vram_peak_mib": 216.0,
+    "cpu_pct_mean": 80.9546052631579,
+    "min_avail_commit_gib": 4.168621063232422,
+    "load_after_pass": {
+     "gpu_util_pct": 0.0,
+     "vram_used_mib": 216.0,
+     "compute_apps": [
+      "31024, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "1052, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "34648, [Insufficient Permissions]"
+     ],
+     "cpu_pct": 17.4
+    },
+    "pass_wall_s": 419.5691924999992,
+    "by_mode": {
+     "M0": {
+      "n": 11,
+      "valid": 11,
+      "failed": 0,
+      "total_wall_s": 111.91292079999403,
+      "p50_s": 10.272111300000688,
+      "p90_s": 10.686688500005403,
+      "max_s": 11.46447619999526,
+      "min_s": 9.137264300006791,
+      "first_request_wall_s": 10.686688500005403,
+      "first_request_load_s": 0.1327298,
+      "max_load_s": 0.3238075,
+      "mean_prompt_tokens": 291.54545454545456,
+      "mean_output_tokens": 52.27272727272727,
+      "output_tokens_per_s": 6.084064803691459,
+      "prompt_tokens_per_s": 225.5781574505997
+     },
+     "M1": {
+      "n": 11,
+      "valid": 11,
+      "failed": 0,
+      "total_wall_s": 141.96206749998964,
+      "p50_s": 12.440262399992207,
+      "p90_s": 13.888285399996676,
+      "max_s": 17.913816200001747,
+      "min_s": 11.25647380000737,
+      "first_request_wall_s": 17.913816200001747,
+      "first_request_load_s": 0.2475592,
+      "max_load_s": 0.2847489,
+      "mean_prompt_tokens": 593.2727272727273,
+      "mean_output_tokens": 52.45454545454545,
+      "output_tokens_per_s": 5.594581071375797,
+      "prompt_tokens_per_s": 187.42330463759814
+     },
+     "M2": {
+      "n": 11,
+      "valid": 11,
+      "failed": 0,
+      "total_wall_s": 165.40213160002895,
+      "p50_s": 15.421695099998033,
+      "p90_s": 17.714829100004863,
+      "max_s": 18.01559900000575,
+      "min_s": 8.681959299996379,
+      "first_request_wall_s": 8.681959299996379,
+      "first_request_load_s": 0.2800274,
+      "max_load_s": 0.2940004,
+      "mean_prompt_tokens": 709.2727272727273,
+      "mean_output_tokens": 55.36363636363637,
+      "output_tokens_per_s": 6.130202912898587,
+      "prompt_tokens_per_s": 125.48460426784688
+     }
+    },
+    "ollama_ps_after": [
+     {
+      "name": "qwen3:8b",
+      "size": 5937267997,
+      "size_vram": 0,
+      "context_length": 4096
+     }
+    ]
+   }
+  }
+ },
+ "C4": {
+  "config": {
+   "model": "qwen3:4b",
+   "device": "cpu",
+   "server": "alt_e"
+  },
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "server_pid": 66572,
+  "quiet_gate": {
+   "quiet": true,
+   "waited_s": 33.94253087043762,
+   "last": {
+    "gpu_util_pct": 0.0,
+    "vram_used_mib": 216.0,
+    "compute_apps": [
+     "31024, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+     "1052, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+     "34648, [Insufficient Permissions]"
+    ],
+    "cpu_pct": 13.4,
+    "avail_commit_gib": 12.330322265625
+   }
+  },
+  "vram_baseline_mib": 216.0,
+  "passes": {
+   "cold": {
+    "n": 33,
+    "valid": 22,
+    "failed": 0,
+    "total_wall_s": 365.5828568000579,
+    "p50_s": 11.042805899996893,
+    "p90_s": 18.774868280004014,
+    "max_s": 20.796980700004497,
+    "min_s": 5.264403100009076,
+    "first_request_wall_s": 17.42724580000504,
+    "first_request_load_s": 8.143488,
+    "max_load_s": 8.143488,
+    "mean_prompt_tokens": 525.3636363636364,
+    "mean_output_tokens": 71.42424242424242,
+    "output_tokens_per_s": 10.307940517086793,
+    "prompt_tokens_per_s": 146.57344065030767,
+    "n_samples": 533,
+    "rss_peak_mib": 4312.2734375,
+    "vram_peak_mib": 216.0,
+    "cpu_pct_mean": 80.16378986866792,
+    "min_avail_commit_gib": 5.9866180419921875,
+    "load_after_pass": {
+     "gpu_util_pct": 0.0,
+     "vram_used_mib": 216.0,
+     "compute_apps": [
+      "31024, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "1052, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "34648, [Insufficient Permissions]"
+     ],
+     "cpu_pct": 27.4
+    },
+    "pass_wall_s": 365.8752148000058,
+    "by_mode": {
+     "M0": {
+      "n": 11,
+      "valid": 0,
+      "failed": 0,
+      "total_wall_s": 75.37450000003446,
+      "p50_s": 5.89986950000457,
+      "p90_s": 6.087632800001302,
+      "max_s": 17.42724580000504,
+      "min_s": 5.264403100009076,
+      "first_request_wall_s": 17.42724580000504,
+      "first_request_load_s": 8.143488,
+      "max_load_s": 8.143488,
+      "mean_prompt_tokens": 285.54545454545456,
+      "mean_output_tokens": 57.36363636363637,
+      "output_tokens_per_s": 11.552115933886599,
+      "prompt_tokens_per_s": 314.3506002985581
+     },
+     "M1": {
+      "n": 11,
+      "valid": 11,
+      "failed": 0,
+      "total_wall_s": 155.38479080001707,
+      "p50_s": 13.40267369999492,
+      "p90_s": 20.541042099997867,
+      "max_s": 20.796980700004497,
+      "min_s": 10.852558800004772,
+      "first_request_wall_s": 11.566273699994781,
+      "first_request_load_s": 0.2521314,
+      "max_load_s": 0.2836109,
+      "mean_prompt_tokens": 587.2727272727273,
+      "mean_output_tokens": 79.54545454545455,
+      "output_tokens_per_s": 10.427798962761734,
+      "prompt_tokens_per_s": 95.32993691165123
+     },
+     "M2": {
+      "n": 11,
+      "valid": 11,
+      "failed": 0,
+      "total_wall_s": 134.8235660000064,
+      "p50_s": 11.042805899996893,
+      "p90_s": 19.111773900003755,
+      "max_s": 19.28237359999912,
+      "min_s": 8.865652799999225,
+      "first_request_wall_s": 10.451435499999207,
+      "first_request_load_s": 0.2581023,
+      "max_load_s": 0.3353434,
+      "mean_prompt_tokens": 703.2727272727273,
+      "mean_output_tokens": 77.36363636363636,
+      "output_tokens_per_s": 9.442302759060839,
+      "prompt_tokens_per_s": 190.89299278586594
+     }
+    },
+    "ollama_ps_after": [
+     {
+      "name": "qwen3:4b",
+      "size": 3184001022,
+      "size_vram": 0,
+      "context_length": 4096
+     }
+    ]
+   },
+   "warm": {
+    "n": 33,
+    "valid": 22,
+    "failed": 0,
+    "total_wall_s": 302.9886551000527,
+    "p50_s": 8.196457500001998,
+    "p90_s": 12.210436060000212,
+    "max_s": 17.29556440000306,
+    "min_s": 6.004463399993256,
+    "first_request_wall_s": 6.743593300008797,
+    "first_request_load_s": 0.143712,
+    "max_load_s": 0.376223,
+    "mean_prompt_tokens": 525.3636363636364,
+    "mean_output_tokens": 67.54545454545455,
+    "output_tokens_per_s": 9.8505134861882,
+    "prompt_tokens_per_s": 267.25262360622685,
+    "n_samples": 434,
+    "rss_peak_mib": 4393.7734375,
+    "vram_peak_mib": 216.0,
+    "cpu_pct_mean": 86.12004608294932,
+    "min_avail_commit_gib": 5.865245819091797,
+    "load_after_pass": {
+     "gpu_util_pct": 0.0,
+     "vram_used_mib": 216.0,
+     "compute_apps": [
+      "31024, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "1052, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "34648, [Insufficient Permissions]"
+     ],
+     "cpu_pct": 29.9
+    },
+    "pass_wall_s": 303.27370210000663,
+    "by_mode": {
+     "M0": {
+      "n": 11,
+      "valid": 0,
+      "failed": 0,
+      "total_wall_s": 72.45347460001358,
+      "p50_s": 6.5831144000112545,
+      "p90_s": 7.154893899991293,
+      "max_s": 7.355677500003367,
+      "min_s": 6.004463399993256,
+      "first_request_wall_s": 6.743593300008797,
+      "first_request_load_s": 0.143712,
+      "max_load_s": 0.3744482,
+      "mean_prompt_tokens": 285.54545454545456,
+      "mean_output_tokens": 56.90909090909091,
+      "output_tokens_per_s": 10.209840936223495,
+      "prompt_tokens_per_s": 410.46016099290324
+     },
+     "M1": {
+      "n": 11,
+      "valid": 11,
+      "failed": 0,
+      "total_wall_s": 103.88903830002528,
+      "p50_s": 8.220665000000736,
+      "p90_s": 12.388628000000608,
+      "max_s": 16.49681409999903,
+      "min_s": 7.315352899997379,
+      "first_request_wall_s": 12.388628000000608,
+      "first_request_load_s": 0.2525453,
+      "max_load_s": 0.30226,
+      "mean_prompt_tokens": 587.2727272727273,
+      "mean_output_tokens": 68.36363636363636,
+      "output_tokens_per_s": 9.526522700639463,
+      "prompt_tokens_per_s": 309.88633839213986
+     },
+     "M2": {
+      "n": 11,
+      "valid": 11,
+      "failed": 0,
+      "total_wall_s": 126.64614220001386,
+      "p50_s": 11.004968400011421,
+      "p90_s": 17.151222100001178,
+      "max_s": 17.29556440000306,
+      "min_s": 7.71762630000012,
+      "first_request_wall_s": 7.71762630000012,
+      "first_request_load_s": 0.2946223,
+      "max_load_s": 0.376223,
+      "mean_prompt_tokens": 703.2727272727273,
+      "mean_output_tokens": 77.36363636363636,
+      "output_tokens_per_s": 9.891701099899045,
+      "prompt_tokens_per_s": 212.6883560768192
+     }
+    },
+    "ollama_ps_after": [
+     {
+      "name": "qwen3:4b",
+      "size": 3184001022,
+      "size_vram": 0,
+      "context_length": 4096
+     }
+    ]
+   }
+  }
+ }
+}

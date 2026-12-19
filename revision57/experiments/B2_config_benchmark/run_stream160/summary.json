@@ -1,0 +1,177 @@
+{
+ "C3": {
+  "config": {
+   "model": "qwen3:4b",
+   "device": "gpu",
+   "server": "alt_e"
+  },
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "server_pid": 65544,
+  "quiet_gate": {
+   "quiet": true,
+   "waited_s": 42.044326066970825,
+   "last": {
+    "gpu_util_pct": 0.0,
+    "vram_used_mib": 216.0,
+    "compute_apps": [
+     "31024, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+     "1052, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+     "34648, [Insufficient Permissions]"
+    ],
+    "cpu_pct": 23.6,
+    "avail_commit_gib": 12.389842987060547
+   }
+  },
+  "vram_baseline_mib": 216.0,
+  "passes": {
+   "cold": {
+    "n": 160,
+    "valid": 160,
+    "failed": 0,
+    "total_wall_s": 190.470523500102,
+    "p50_s": 1.045891150002717,
+    "p90_s": 1.6084974200086435,
+    "max_s": 6.3931116000021575,
+    "min_s": 0.8588486999942688,
+    "first_request_wall_s": 6.3931116000021575,
+    "first_request_load_s": 5.3942673,
+    "max_load_s": 5.3942673,
+    "mean_prompt_tokens": 587.14375,
+    "mean_output_tokens": 81.31875,
+    "output_tokens_per_s": 97.51455332196353,
+    "prompt_tokens_per_s": 5815.737996307612,
+    "n_samples": 320,
+    "rss_peak_mib": 9042.52734375,
+    "vram_peak_mib": 4085.0,
+    "cpu_pct_mean": 27.8709375,
+    "min_avail_commit_gib": 0.2952728271484375,
+    "load_after_pass": {
+     "gpu_util_pct": 93.0,
+     "vram_used_mib": 4085.0,
+     "compute_apps": [
+      "31024, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "1052, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "34648, [Insufficient Permissions]",
+      "35208, <USER_HOME>\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\llama-server.exe"
+     ],
+     "cpu_pct": 16.8
+    },
+    "pass_wall_s": 191.39930520000053,
+    "by_mode": {
+     "M1": {
+      "n": 160,
+      "valid": 160,
+      "failed": 0,
+      "total_wall_s": 190.470523500102,
+      "p50_s": 1.045891150002717,
+      "p90_s": 1.6084974200086435,
+      "max_s": 6.3931116000021575,
+      "min_s": 0.8588486999942688,
+      "first_request_wall_s": 6.3931116000021575,
+      "first_request_load_s": 5.3942673,
+      "max_load_s": 5.3942673,
+      "mean_prompt_tokens": 587.14375,
+      "mean_output_tokens": 81.31875,
+      "output_tokens_per_s": 97.51455332196353,
+      "prompt_tokens_per_s": 5815.737996307612
+     }
+    },
+    "ollama_ps_after": [
+     {
+      "name": "qwen3:4b",
+      "size": 3873366343,
+      "size_vram": 3873366343,
+      "context_length": 8192
+     }
+    ]
+   }
+  }
+ },
+ "C4": {
+  "config": {
+   "model": "qwen3:4b",
+   "device": "cpu",
+   "server": "alt_e"
+  },
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "server_pid": 54696,
+  "quiet_gate": {
+   "quiet": true,
+   "waited_s": 33.91204524040222,
+   "last": {
+    "gpu_util_pct": 0.0,
+    "vram_used_mib": 216.0,
+    "compute_apps": [
+     "31024, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+     "1052, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+     "34648, [Insufficient Permissions]"
+    ],
+    "cpu_pct": 13.9,
+    "avail_commit_gib": 12.855781555175781
+   }
+  },
+  "vram_baseline_mib": 216.0,
+  "passes": {
+   "cold": {
+    "n": 160,
+    "valid": 160,
+    "failed": 0,
+    "total_wall_s": 2327.44052009983,
+    "p50_s": 13.746924500002933,
+    "p90_s": 16.720151520003856,
+    "max_s": 34.222652099997504,
+    "min_s": 11.31892119999975,
+    "first_request_wall_s": 26.11709799998789,
+    "first_request_load_s": 8.4142504,
+    "max_load_s": 8.4142504,
+    "mean_prompt_tokens": 587.14375,
+    "mean_output_tokens": 74.45625,
+    "output_tokens_per_s": 9.562920524395887,
+    "prompt_tokens_per_s": 92.6953965291156,
+    "n_samples": 3274,
+    "rss_peak_mib": 11075.63671875,
+    "vram_peak_mib": 299.0,
+    "cpu_pct_mean": 86.79166157605376,
+    "min_avail_commit_gib": 0.3200721740722656,
+    "load_after_pass": {
+     "gpu_util_pct": 0.0,
+     "vram_used_mib": 223.0,
+     "compute_apps": [
+      "31024, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "1052, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "34648, [Insufficient Permissions]"
+     ],
+     "cpu_pct": 28.2
+    },
+    "pass_wall_s": 2329.0166150000005,
+    "by_mode": {
+     "M1": {
+      "n": 160,
+      "valid": 160,
+      "failed": 0,
+      "total_wall_s": 2327.44052009983,
+      "p50_s": 13.746924500002933,
+      "p90_s": 16.720151520003856,
+      "max_s": 34.222652099997504,
+      "min_s": 11.31892119999975,
+      "first_request_wall_s": 26.11709799998789,
+      "first_request_load_s": 8.4142504,
+      "max_load_s": 8.4142504,
+      "mean_prompt_tokens": 587.14375,
+      "mean_output_tokens": 74.45625,
+      "output_tokens_per_s": 9.562920524395887,
+      "prompt_tokens_per_s": 92.6953965291156
+     }
+    },
+    "ollama_ps_after": [
+     {
+      "name": "qwen3:4b",
+      "size": 3884460276,
+      "size_vram": 0,
+      "context_length": 8192
+     }
+    ]
+   }
+  }
+ }
+}

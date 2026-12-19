@@ -1,0 +1,607 @@
+{
+ "prompt_sha256": {
+  "editorial.txt": "b47ee62ceb022a1739fc758300d78deff2cf224590e7f913fe747efa96e66de5",
+  "highlights.txt": "2a8fe453dee493ddd5610dd3f63d057cea3ba2e25ef4af92b2751de9de95f4b6",
+  "highlights_repair.txt": "359803cefe6cb31a7965d7fef85136206b2b3a8b77eda904ea06df27c7de58aa",
+  "summarize.txt": "96bbadd87fe973b24eaf82b7fb8ae43abfff92bbf70ca1fb96a888c17caebdf2",
+  "translate.txt": "e5184fecf6e0697e5ced70789e7bac346fae08f4a6d43c7dd74bd9a3ac3cd47c"
+ },
+ "json_schema_sha256 (canonical JSON: sorted keys, compact)": {
+  "_Probe": "c2abed977b70d5ba9f790eb44a3e33ca018403a8a95b6e623dee777366d6b98c",
+  "Summary": "bff04f52b9b44e0f15881697e500507cc2399bbfc993897379a24454b6c2dba1",
+  "HighlightResponse": "cdd94f9b67ba136ac3457c427fbfc50d6745e05f8c3b4c378337b86b192c3fc4",
+  "HighlightRepairResponse": "a7b8f2d1cc076f632e3e42164db71db2941cb15dc207ffa2d5fd0e5fa8fcc9a5",
+  "Translation": "72b6fe84dfd70bf6be976c4e76a8051925840cac5ac857afd016089a5e3b7aa9",
+  "EditorialDraft": "50e7e24a99b169340455512db70877e0ac9c8767584c08a95a688941c03187d3"
+ },
+ "json_schemas": {
+  "_Probe": {
+   "used_by": "llm.py capability probe",
+   "schema": {
+    "additionalProperties": false,
+    "properties": {
+     "ok": {
+      "title": "Ok",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "ok"
+    ],
+    "title": "_Probe",
+    "type": "object"
+   }
+  },
+  "Summary": {
+   "used_by": "summarize.py (chunk summaries and merge)",
+   "schema": {
+    "$defs": {
+     "SummaryPoint": {
+      "additionalProperties": false,
+      "properties": {
+       "text_en": {
+        "minLength": 1,
+        "title": "Text En",
+        "type": "string"
+       },
+       "evidence_segment_ids": {
+        "items": {
+         "type": "string"
+        },
+        "minItems": 1,
+        "title": "Evidence Segment Ids",
+        "type": "array"
+       }
+      },
+      "required": [
+       "text_en",
+       "evidence_segment_ids"
+      ],
+      "title": "SummaryPoint",
+      "type": "object"
+     }
+    },
+    "additionalProperties": false,
+    "properties": {
+     "title_en": {
+      "minLength": 1,
+      "title": "Title En",
+      "type": "string"
+     },
+     "points": {
+      "items": {
+       "$ref": "#/$defs/SummaryPoint"
+      },
+      "title": "Points",
+      "type": "array"
+     }
+    },
+    "required": [
+     "title_en",
+     "points"
+    ],
+    "title": "Summary",
+    "type": "object"
+   }
+  },
+  "HighlightResponse": {
+   "used_by": "highlights.py selection",
+   "schema": {
+    "$defs": {
+     "NarrativeCandidate": {
+      "additionalProperties": false,
+      "description": "New selections require an explicit arc; old saved clips remain readable.",
+      "properties": {
+       "title_en": {
+        "maxLength": 180,
+        "minLength": 1,
+        "title": "Title En",
+        "type": "string"
+       },
+       "essence_en": {
+        "maxLength": 512,
+        "minLength": 1,
+        "title": "Essence En",
+        "type": "string"
+       },
+       "setup_segment_id": {
+        "minLength": 1,
+        "title": "Setup Segment Id",
+        "type": "string"
+       },
+       "payoff_segment_id": {
+        "minLength": 1,
+        "title": "Payoff Segment Id",
+        "type": "string"
+       },
+       "completeness_note": {
+        "maxLength": 384,
+        "minLength": 1,
+        "title": "Completeness Note",
+        "type": "string"
+       },
+       "start_segment_id": {
+        "title": "Start Segment Id",
+        "type": "string"
+       },
+       "end_segment_id": {
+        "title": "End Segment Id",
+        "type": "string"
+       },
+       "evidence_segment_ids": {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 2,
+        "minItems": 1,
+        "title": "Evidence Segment Ids",
+        "type": "array"
+       },
+       "category": {
+        "enum": [
+         "anecdote",
+         "humorous_dialogue",
+         "gameplay_commentary",
+         "explanation",
+         "reaction_dialogue"
+        ],
+        "title": "Category",
+        "type": "string"
+       },
+       "selection_reason": {
+        "maxLength": 512,
+        "minLength": 1,
+        "title": "Selection Reason",
+        "type": "string"
+       },
+       "rubric_score": {
+        "maximum": 5,
+        "minimum": 0,
+        "title": "Rubric Score",
+        "type": "number"
+       }
+      },
+      "required": [
+       "title_en",
+       "essence_en",
+       "setup_segment_id",
+       "payoff_segment_id",
+       "completeness_note",
+       "start_segment_id",
+       "end_segment_id",
+       "evidence_segment_ids",
+       "category",
+       "selection_reason",
+       "rubric_score"
+      ],
+      "title": "NarrativeCandidate",
+      "type": "object"
+     }
+    },
+    "additionalProperties": false,
+    "properties": {
+     "candidates": {
+      "items": {
+       "$ref": "#/$defs/NarrativeCandidate"
+      },
+      "maxItems": 2,
+      "title": "Candidates",
+      "type": "array"
+     }
+    },
+    "required": [
+     "candidates"
+    ],
+    "title": "HighlightResponse",
+    "type": "object"
+   }
+  },
+  "HighlightRepairResponse": {
+   "used_by": "highlights.py repair of short arcs",
+   "schema": {
+    "$defs": {
+     "NarrativeCandidate": {
+      "additionalProperties": false,
+      "description": "New selections require an explicit arc; old saved clips remain readable.",
+      "properties": {
+       "title_en": {
+        "maxLength": 180,
+        "minLength": 1,
+        "title": "Title En",
+        "type": "string"
+       },
+       "essence_en": {
+        "maxLength": 512,
+        "minLength": 1,
+        "title": "Essence En",
+        "type": "string"
+       },
+       "setup_segment_id": {
+        "minLength": 1,
+        "title": "Setup Segment Id",
+        "type": "string"
+       },
+       "payoff_segment_id": {
+        "minLength": 1,
+        "title": "Payoff Segment Id",
+        "type": "string"
+       },
+       "completeness_note": {
+        "maxLength": 384,
+        "minLength": 1,
+        "title": "Completeness Note",
+        "type": "string"
+       },
+       "start_segment_id": {
+        "title": "Start Segment Id",
+        "type": "string"
+       },
+       "end_segment_id": {
+        "title": "End Segment Id",
+        "type": "string"
+       },
+       "evidence_segment_ids": {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 2,
+        "minItems": 1,
+        "title": "Evidence Segment Ids",
+        "type": "array"
+       },
+       "category": {
+        "enum": [
+         "anecdote",
+         "humorous_dialogue",
+         "gameplay_commentary",
+         "explanation",
+         "reaction_dialogue"
+        ],
+        "title": "Category",
+        "type": "string"
+       },
+       "selection_reason": {
+        "maxLength": 512,
+        "minLength": 1,
+        "title": "Selection Reason",
+        "type": "string"
+       },
+       "rubric_score": {
+        "maximum": 5,
+        "minimum": 0,
+        "title": "Rubric Score",
+        "type": "number"
+       }
+      },
+      "required": [
+       "title_en",
+       "essence_en",
+       "setup_segment_id",
+       "payoff_segment_id",
+       "completeness_note",
+       "start_segment_id",
+       "end_segment_id",
+       "evidence_segment_ids",
+       "category",
+       "selection_reason",
+       "rubric_score"
+      ],
+      "title": "NarrativeCandidate",
+      "type": "object"
+     }
+    },
+    "additionalProperties": false,
+    "properties": {
+     "candidates": {
+      "items": {
+       "$ref": "#/$defs/NarrativeCandidate"
+      },
+      "maxItems": 1,
+      "title": "Candidates",
+      "type": "array"
+     }
+    },
+    "required": [
+     "candidates"
+    ],
+    "title": "HighlightRepairResponse",
+    "type": "object"
+   }
+  },
+  "Translation": {
+   "used_by": "translate.py M0/M1/M2",
+   "schema": {
+    "additionalProperties": false,
+    "properties": {
+     "segment_id": {
+      "minLength": 1,
+      "title": "Segment Id",
+      "type": "string"
+     },
+     "text_en": {
+      "minLength": 1,
+      "title": "Text En",
+      "type": "string"
+     },
+     "uncertainty_note": {
+      "default": "",
+      "title": "Uncertainty Note",
+      "type": "string"
+     },
+     "applied_glossary_terms": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Applied Glossary Terms",
+      "type": "array"
+     }
+    },
+    "required": [
+     "segment_id",
+     "text_en"
+    ],
+    "title": "Translation",
+    "type": "object"
+   }
+  },
+  "EditorialDraft": {
+   "used_by": "editorial.py posting drafts",
+   "schema": {
+    "additionalProperties": false,
+    "description": "Generated text; evidence is validated against this clip by the caller.",
+    "properties": {
+     "title_id": {
+      "maxLength": 180,
+      "minLength": 1,
+      "title": "Title Id",
+      "type": "string"
+     },
+     "caption_id": {
+      "maxLength": 650,
+      "minLength": 1,
+      "title": "Caption Id",
+      "type": "string"
+     },
+     "essence_id": {
+      "maxLength": 400,
+      "minLength": 1,
+      "title": "Essence Id",
+      "type": "string"
+     },
+     "evidence_segment_ids": {
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 3,
+      "minItems": 1,
+      "title": "Evidence Segment Ids",
+      "type": "array"
+     },
+     "needs_review": {
+      "title": "Needs Review",
+      "type": "boolean"
+     },
+     "review_note": {
+      "maxLength": 240,
+      "title": "Review Note",
+      "type": "string"
+     }
+    },
+    "required": [
+     "title_id",
+     "caption_id",
+     "essence_id",
+     "evidence_segment_ids",
+     "needs_review",
+     "review_note"
+    ],
+    "title": "EditorialDraft",
+    "type": "object"
+   }
+  }
+ },
+ "selection_policy": "complete_arc_v6 (full-stream run and the B1 ID prompt: v5; sample run: v1 to v4, see Table 1)",
+ "config_profiles": {
+  "laptop": {
+   "profile": "laptop",
+   "research": false,
+   "asr": {
+    "model": "medium",
+    "device": "cuda",
+    "compute_type": "int8_float16",
+    "language": "ja",
+    "task": "transcribe",
+    "beam_size": 5,
+    "vad_filter": true,
+    "word_timestamps": true,
+    "chunk_seconds": 900,
+    "timeout_s": 7200,
+    "local_files_only": true,
+    "download_root": "models/asr"
+   },
+   "llm": {
+    "model": "qwen3:8b",
+    "base_url": "http://localhost:11434",
+    "num_ctx": 4096,
+    "temperature": 0.0,
+    "seed": 42,
+    "timeout_s": 300,
+    "retries": 2,
+    "keep_alive": "10m",
+    "think": false
+   },
+   "highlight": {
+    "top_k": 3,
+    "min_seconds": 30.0,
+    "max_seconds": 90.0,
+    "padding_segments": 1
+   },
+   "subtitle": {
+    "max_lines": 2,
+    "line_width": 42,
+    "max_cps": 20.0,
+    "min_duration_s": 0.5,
+    "font_name": "Arial",
+    "font_size": 22,
+    "margin_v": 40
+   },
+   "youtube": {
+    "enabled": true,
+    "formats": [
+     "landscape",
+     "shorts"
+    ],
+    "font_name": "Arial",
+    "font_bold": true,
+    "outline_size": 4,
+    "landscape_font_size": 60,
+    "shorts_font_size": 72,
+    "landscape_line_width": 38,
+    "shorts_line_width": 24,
+    "landscape_margin_v": 75,
+    "shorts_margin_v": 320,
+    "horizontal_safe_margin": 100
+   },
+   "context_before": 3,
+   "context_after": 3,
+   "prompt_version": "v1"
+  },
+  "cpu": {
+   "profile": "cpu",
+   "research": false,
+   "asr": {
+    "model": "medium",
+    "device": "cpu",
+    "compute_type": "int8",
+    "language": "ja",
+    "task": "transcribe",
+    "beam_size": 5,
+    "vad_filter": true,
+    "word_timestamps": true,
+    "chunk_seconds": 900,
+    "timeout_s": 7200,
+    "local_files_only": true,
+    "download_root": "models/asr"
+   },
+   "llm": {
+    "model": "qwen3:4b",
+    "base_url": "http://localhost:11434",
+    "num_ctx": 2048,
+    "temperature": 0.0,
+    "seed": 42,
+    "timeout_s": 300,
+    "retries": 2,
+    "keep_alive": "10m",
+    "think": false
+   },
+   "highlight": {
+    "top_k": 3,
+    "min_seconds": 30.0,
+    "max_seconds": 90.0,
+    "padding_segments": 1
+   },
+   "subtitle": {
+    "max_lines": 2,
+    "line_width": 42,
+    "max_cps": 20.0,
+    "min_duration_s": 0.5,
+    "font_name": "Arial",
+    "font_size": 22,
+    "margin_v": 40
+   },
+   "youtube": {
+    "enabled": true,
+    "formats": [
+     "landscape",
+     "shorts"
+    ],
+    "font_name": "Arial",
+    "font_bold": true,
+    "outline_size": 4,
+    "landscape_font_size": 60,
+    "shorts_font_size": 72,
+    "landscape_line_width": 38,
+    "shorts_line_width": 24,
+    "landscape_margin_v": 75,
+    "shorts_margin_v": 320,
+    "horizontal_safe_margin": 100
+   },
+   "context_before": 3,
+   "context_after": 3,
+   "prompt_version": "v1"
+  },
+  "research": {
+   "profile": "research",
+   "research": true,
+   "asr": {
+    "model": "medium",
+    "device": "cuda",
+    "compute_type": "int8_float16",
+    "language": "ja",
+    "task": "transcribe",
+    "beam_size": 5,
+    "vad_filter": true,
+    "word_timestamps": true,
+    "chunk_seconds": 900,
+    "timeout_s": 7200,
+    "local_files_only": true,
+    "download_root": "models/asr"
+   },
+   "llm": {
+    "model": "qwen3:8b",
+    "base_url": "http://localhost:11434",
+    "num_ctx": 4096,
+    "temperature": 0.0,
+    "seed": 42,
+    "timeout_s": 300,
+    "retries": 2,
+    "keep_alive": "10m",
+    "think": false
+   },
+   "highlight": {
+    "top_k": 3,
+    "min_seconds": 30.0,
+    "max_seconds": 90.0,
+    "padding_segments": 1
+   },
+   "subtitle": {
+    "max_lines": 2,
+    "line_width": 42,
+    "max_cps": 20.0,
+    "min_duration_s": 0.5,
+    "font_name": "Arial",
+    "font_size": 22,
+    "margin_v": 40
+   },
+   "youtube": {
+    "enabled": true,
+    "formats": [
+     "landscape",
+     "shorts"
+    ],
+    "font_name": "Arial",
+    "font_bold": true,
+    "outline_size": 4,
+    "landscape_font_size": 60,
+    "shorts_font_size": 72,
+    "landscape_line_width": 38,
+    "shorts_line_width": 24,
+    "landscape_margin_v": 75,
+    "shorts_margin_v": 320,
+    "horizontal_safe_margin": 100
+   },
+   "context_before": 3,
+   "context_after": 3,
+   "prompt_version": "v1"
+  }
+ },
+ "model_and_tool_versions": {
+  "ollama:qwen3:8b": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "ollama:qwen3:4b": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "faster-whisper-medium snapshot": "08e178d48790749d25932bbc082711ddcfdfbc4f",
+  "faster-whisper-medium manifest": "47eef718fe12438750db92f4bf5fcfc714f12d026c59a190da56bb9ff48d8961",
+  "ollama version": "0.31.2",
+  "faster-whisper": "1.2.1",
+  "ffmpeg": "9.0.2 (essentials build)"
+ }
+}

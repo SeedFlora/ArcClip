@@ -1,0 +1,22 @@
+profile: research
+research: true
+asr:
+  model: medium
+  device: cuda
+  compute_type: int8_float16
+  local_files_only: true
+  chunk_seconds: 900
+llm:
+  model: qwen3:8b
+  num_ctx: 4096
+  temperature: 0
+  seed: 42
+  think: false
+highlight:
+  top_k: 3
+  min_seconds: 30
+  max_seconds: 90
+context_before: 3
+context_after: 3
+prompt_version: v1
+

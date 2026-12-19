@@ -1,0 +1,8 @@
+{
+ "chunks": 108,
+ "adjacent_pairs_in_chunks": 1671,
+ "touching_pairs_in_chunks": 1137,
+ "touching_share_in_chunks": 0.6804308797127468,
+ "touching_pairs_whole_transcript": 991,
+ "adjacent_pairs_whole_transcript": 1457
+}

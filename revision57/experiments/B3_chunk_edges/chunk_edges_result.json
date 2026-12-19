@@ -1,0 +1,550 @@
+{
+ "summary": {
+  "model_load_s": 9.317322600007174,
+  "config": {
+   "model": "medium",
+   "device": "cuda",
+   "compute_type": "int8_float16",
+   "language": "ja",
+   "task": "transcribe",
+   "beam_size": 5,
+   "vad_filter": true,
+   "word_timestamps": true,
+   "chunk_seconds": 900,
+   "timeout_s": 7200,
+   "local_files_only": true,
+   "download_root": "models/asr"
+  },
+  "edges_s": [
+   900.0,
+   1800.0,
+   2700.0,
+   3600.0,
+   4500.0,
+   5400.0,
+   6300.0,
+   7200.0
+  ],
+  "controls_s": [
+   450.0,
+   1350.0,
+   2250.0,
+   3150.0,
+   4050.0,
+   4950.0,
+   5850.0,
+   6750.0
+  ],
+  "mean_cer_window": {
+   "edge": 0.7486791504490642,
+   "control": 0.6741420050494499
+  },
+  "mean_cer_near": {
+   "edge": 0.5256467864923747,
+   "control": 0.43583042973286873
+  },
+  "note": "CER between two automatic transcripts (chunked vs single-pass 60 s window); not an accuracy metric.",
+  "pooled_cer_reference_single_pass": {
+   "edge": {
+    "window_full": {
+     "edits": 346.0,
+     "reference_chars": 653,
+     "pooled_cer": 0.5298621745788668
+    },
+    "near_centre": {
+     "edits": 53.0,
+     "reference_chars": 93,
+     "pooled_cer": 0.5698924731182796
+    }
+   },
+   "control": {
+    "window_full": {
+     "edits": 196.0,
+     "reference_chars": 462,
+     "pooled_cer": 0.42424242424242425
+    },
+    "near_centre": {
+     "edits": 51.0,
+     "reference_chars": 73,
+     "pooled_cer": 0.6986301369863014
+    }
+   }
+  },
+  "pooled_definition": "sum of character edits / sum of single-pass reference characters, over the 8 windows of each kind",
+  "single_pass_utterance_spans_edge": [
+   900.0,
+   3600.0,
+   7200.0
+  ]
+ },
+ "rows": [
+  {
+   "kind": "edge",
+   "centre_s": 900.0,
+   "window": [
+    870.0,
+    930.0
+   ],
+   "asr_wall_s": 7.297024600004079,
+   "window_full": {
+    "cer": 0.5,
+    "chars_chunked": 153,
+    "chars_single": 146
+   },
+   "near_centre": {
+    "cer": 0.2916666666666667,
+    "chars_chunked": 17,
+    "chars_single": 24
+   },
+   "chunked_segments": 17,
+   "single_segments": 20,
+   "chunked_flags_near": [
+    "chunk_boundary_review"
+   ],
+   "chunked_segments_touching_centre": [
+    {
+     "id": "video_e5d8005471cdccc8_850a0554:s0000210",
+     "start": 898.71,
+     "end": 899.91,
+     "flags": [
+      "chunk_boundary_review"
+     ]
+    }
+   ],
+   "single_segment_spans_centre": true
+  },
+  {
+   "kind": "edge",
+   "centre_s": 1800.0,
+   "window": [
+    1770.0,
+    1830.0
+   ],
+   "asr_wall_s": 5.802493399998639,
+   "window_full": {
+    "cer": 0.296,
+    "chars_chunked": 121,
+    "chars_single": 125
+   },
+   "near_centre": {
+    "cer": 0.7,
+    "chars_chunked": 7,
+    "chars_single": 10
+   },
+   "chunked_segments": 21,
+   "single_segments": 21,
+   "chunked_flags_near": [
+    "suspicious_repetition"
+   ],
+   "chunked_segments_touching_centre": [],
+   "single_segment_spans_centre": false
+  },
+  {
+   "kind": "edge",
+   "centre_s": 2700.0,
+   "window": [
+    2670.0,
+    2730.0
+   ],
+   "asr_wall_s": 2.021818799999892,
+   "window_full": {
+    "cer": 0.9782608695652174,
+    "chars_chunked": 78,
+    "chars_single": 46
+   },
+   "near_centre": {
+    "cer": 0.17647058823529413,
+    "chars_chunked": 17,
+    "chars_single": 17
+   },
+   "chunked_segments": 9,
+   "single_segments": 7,
+   "chunked_flags_near": [],
+   "chunked_segments_touching_centre": [],
+   "single_segment_spans_centre": false
+  },
+  {
+   "kind": "edge",
+   "centre_s": 3600.0,
+   "window": [
+    3570.0,
+    3630.0
+   ],
+   "asr_wall_s": 17.00747240000055,
+   "window_full": {
+    "cer": 0.44274809160305345,
+    "chars_chunked": 162,
+    "chars_single": 131
+   },
+   "near_centre": {
+    "cer": 0.7037037037037037,
+    "chars_chunked": 46,
+    "chars_single": 27
+   },
+   "chunked_segments": 9,
+   "single_segments": 12,
+   "chunked_flags_near": [
+    "chunk_boundary_review",
+    "high_no_speech_indicator",
+    "suspicious_repetition"
+   ],
+   "chunked_segments_touching_centre": [
+    {
+     "id": "video_e5d8005471cdccc8_850a0554:s0000737",
+     "start": 3595.31,
+     "end": 3599.9700000000003,
+     "flags": [
+      "chunk_boundary_review",
+      "high_no_speech_indicator"
+     ]
+    },
+    {
+     "id": "video_e5d8005471cdccc8_850a0554:s0000738",
+     "start": 3600.0,
+     "end": 3607.0,
+     "flags": [
+      "chunk_boundary_review",
+      "suspicious_repetition"
+     ]
+    }
+   ],
+   "single_segment_spans_centre": true
+  },
+  {
+   "kind": "edge",
+   "centre_s": 4500.0,
+   "window": [
+    4470.0,
+    4530.0
+   ],
+   "asr_wall_s": 0.981960799996159,
+   "window_full": {
+    "cer": 2.0,
+    "chars_chunked": 42,
+    "chars_single": 17
+   },
+   "near_centre": {
+    "cer": 0.0,
+    "chars_chunked": 0,
+    "chars_single": 0
+   },
+   "chunked_segments": 4,
+   "single_segments": 1,
+   "chunked_flags_near": [],
+   "chunked_segments_touching_centre": [],
+   "single_segment_spans_centre": false
+  },
+  {
+   "kind": "edge",
+   "centre_s": 5400.0,
+   "window": [
+    5370.0,
+    5430.0
+   ],
+   "asr_wall_s": 1.8003819000005024,
+   "window_full": {
+    "cer": 0.6060606060606061,
+    "chars_chunked": 32,
+    "chars_single": 33
+   },
+   "near_centre": {
+    "cer": 0.0,
+    "chars_chunked": 0,
+    "chars_single": 0
+   },
+   "chunked_segments": 6,
+   "single_segments": 2,
+   "chunked_flags_near": [],
+   "chunked_segments_touching_centre": [],
+   "single_segment_spans_centre": false
+  },
+  {
+   "kind": "edge",
+   "centre_s": 6300.0,
+   "window": [
+    6270.0,
+    6330.0
+   ],
+   "asr_wall_s": 2.3038467000005767,
+   "window_full": {
+    "cer": 0.8363636363636363,
+    "chars_chunked": 19,
+    "chars_single": 55
+   },
+   "near_centre": {
+    "cer": 1.3333333333333333,
+    "chars_chunked": 14,
+    "chars_single": 6
+   },
+   "chunked_segments": 4,
+   "single_segments": 7,
+   "chunked_flags_near": [
+    "chunk_boundary_review"
+   ],
+   "chunked_segments_touching_centre": [
+    {
+     "id": "video_e5d8005471cdccc8_850a0554:s0001272",
+     "start": 6300.0,
+     "end": 6303.16,
+     "flags": [
+      "chunk_boundary_review"
+     ]
+    }
+   ],
+   "single_segment_spans_centre": false
+  },
+  {
+   "kind": "edge",
+   "centre_s": 7200.0,
+   "window": [
+    7170.0,
+    7230.0
+   ],
+   "asr_wall_s": 3.779035500003374,
+   "window_full": {
+    "cer": 0.33,
+    "chars_chunked": 80,
+    "chars_single": 100
+   },
+   "near_centre": {
+    "cer": 1.0,
+    "chars_chunked": 0,
+    "chars_single": 9
+   },
+   "chunked_segments": 9,
+   "single_segments": 9,
+   "chunked_flags_near": [],
+   "chunked_segments_touching_centre": [
+    {
+     "id": "video_e5d8005471cdccc8_850a0554:s0001436",
+     "start": 7200.0,
+     "end": 7269.78,
+     "flags": [
+      "chunk_boundary_review"
+     ]
+    }
+   ],
+   "single_segment_spans_centre": true
+  },
+  {
+   "kind": "control",
+   "centre_s": 450.0,
+   "window": [
+    420.0,
+    480.0
+   ],
+   "asr_wall_s": 3.2072569000010844,
+   "window_full": {
+    "cer": 0.18072289156626506,
+    "chars_chunked": 82,
+    "chars_single": 83
+   },
+   "near_centre": {
+    "cer": 0.4166666666666667,
+    "chars_chunked": 7,
+    "chars_single": 12
+   },
+   "chunked_segments": 16,
+   "single_segments": 6,
+   "chunked_flags_near": [],
+   "chunked_segments_touching_centre": [
+    {
+     "id": "video_e5d8005471cdccc8_850a0554:s0000098",
+     "start": 448.38,
+     "end": 460.72,
+     "flags": []
+    }
+   ],
+   "single_segment_spans_centre": true
+  },
+  {
+   "kind": "control",
+   "centre_s": 1350.0,
+   "window": [
+    1320.0,
+    1380.0
+   ],
+   "asr_wall_s": 0.6958019000012428,
+   "window_full": {
+    "cer": 1.0,
+    "chars_chunked": 0,
+    "chars_single": 5
+   },
+   "near_centre": {
+    "cer": 0.0,
+    "chars_chunked": 0,
+    "chars_single": 0
+   },
+   "chunked_segments": 0,
+   "single_segments": 1,
+   "chunked_flags_near": [],
+   "chunked_segments_touching_centre": [],
+   "single_segment_spans_centre": false
+  },
+  {
+   "kind": "control",
+   "centre_s": 2250.0,
+   "window": [
+    2220.0,
+    2280.0
+   ],
+   "asr_wall_s": 1.9741964999993797,
+   "window_full": {
+    "cer": 0.3055555555555556,
+    "chars_chunked": 29,
+    "chars_single": 36
+   },
+   "near_centre": {
+    "cer": 1.0,
+    "chars_chunked": 0,
+    "chars_single": 8
+   },
+   "chunked_segments": 8,
+   "single_segments": 4,
+   "chunked_flags_near": [],
+   "chunked_segments_touching_centre": [],
+   "single_segment_spans_centre": true
+  },
+  {
+   "kind": "control",
+   "centre_s": 3150.0,
+   "window": [
+    3120.0,
+    3180.0
+   ],
+   "asr_wall_s": 5.947616699995706,
+   "window_full": {
+    "cer": 0.2023121387283237,
+    "chars_chunked": 168,
+    "chars_single": 173
+   },
+   "near_centre": {
+    "cer": 0.6341463414634146,
+    "chars_chunked": 15,
+    "chars_single": 41
+   },
+   "chunked_segments": 9,
+   "single_segments": 11,
+   "chunked_flags_near": [],
+   "chunked_segments_touching_centre": [
+    {
+     "id": "video_e5d8005471cdccc8_850a0554:s0000672",
+     "start": 3148.63,
+     "end": 3150.51,
+     "flags": []
+    }
+   ],
+   "single_segment_spans_centre": true
+  },
+  {
+   "kind": "control",
+   "centre_s": 4050.0,
+   "window": [
+    4020.0,
+    4080.0
+   ],
+   "asr_wall_s": 36.557256999993115,
+   "window_full": {
+    "cer": 1.9166666666666667,
+    "chars_chunked": 104,
+    "chars_single": 36
+   },
+   "near_centre": {
+    "cer": null,
+    "chars_chunked": 8,
+    "chars_single": 0
+   },
+   "chunked_segments": 14,
+   "single_segments": 2,
+   "chunked_flags_near": [],
+   "chunked_segments_touching_centre": [
+    {
+     "id": "video_e5d8005471cdccc8_850a0554:s0000848",
+     "start": 4042.43,
+     "end": 4055.13,
+     "flags": []
+    }
+   ],
+   "single_segment_spans_centre": false
+  },
+  {
+   "kind": "control",
+   "centre_s": 4950.0,
+   "window": [
+    4920.0,
+    4980.0
+   ],
+   "asr_wall_s": 2.6638085000013234,
+   "window_full": {
+    "cer": 0.3333333333333333,
+    "chars_chunked": 52,
+    "chars_single": 57
+   },
+   "near_centre": {
+    "cer": 1.0,
+    "chars_chunked": 0,
+    "chars_single": 12
+   },
+   "chunked_segments": 8,
+   "single_segments": 6,
+   "chunked_flags_near": [],
+   "chunked_segments_touching_centre": [
+    {
+     "id": "video_e5d8005471cdccc8_850a0554:s0001063",
+     "start": 4932.58,
+     "end": 4953.65,
+     "flags": []
+    }
+   ],
+   "single_segment_spans_centre": false
+  },
+  {
+   "kind": "control",
+   "centre_s": 5850.0,
+   "window": [
+    5820.0,
+    5880.0
+   ],
+   "asr_wall_s": 2.5853069000004325,
+   "window_full": {
+    "cer": 0.45454545454545453,
+    "chars_chunked": 62,
+    "chars_single": 55
+   },
+   "near_centre": {
+    "cer": 0.0,
+    "chars_chunked": 0,
+    "chars_single": 0
+   },
+   "chunked_segments": 7,
+   "single_segments": 6,
+   "chunked_flags_near": [],
+   "chunked_segments_touching_centre": [],
+   "single_segment_spans_centre": false
+  },
+  {
+   "kind": "control",
+   "centre_s": 6750.0,
+   "window": [
+    6720.0,
+    6780.0
+   ],
+   "asr_wall_s": 1.119728000005125,
+   "window_full": {
+    "cer": 1.0,
+    "chars_chunked": 0,
+    "chars_single": 17
+   },
+   "near_centre": {
+    "cer": 0.0,
+    "chars_chunked": 0,
+    "chars_single": 0
+   },
+   "chunked_segments": 0,
+   "single_segments": 2,
+   "chunked_flags_near": [],
+   "chunked_segments_touching_centre": [],
+   "single_segment_spans_centre": false
+  }
+ ]
+}

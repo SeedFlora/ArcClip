@@ -1,0 +1,27 @@
+{
+ "python": "3.11.16 (main, Sep  1 2026, 14:15:24) [MSC v.1944 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+ "logical_cpus": 20,
+ "physical_cpus": 14,
+ "ram_gib": 31.73094940185547,
+ "server_env": {
+  "GGML_CUDA_NO_PINNED": "1",
+  "CUDA_MODULE_LOADING": "LAZY"
+ },
+ "servers": {
+  "alt_e": {
+   "url": "http://127.0.0.1:11435",
+   "models_dir": "<ALT_OLLAMA_MODELS>"
+  },
+  "alt_h": {
+   "url": "http://127.0.0.1:11436",
+   "models_dir": "<OLLAMA_MODELS>"
+  }
+ },
+ "nvidia_smi": "NVIDIA GeForce RTX 3070 Ti Laptop GPU, 595.79, 8192 MiB",
+ "started_unix": 1794077449.5927057,
+ "ollama_version": {
+  "version": "0.31.2"
+ }
+}

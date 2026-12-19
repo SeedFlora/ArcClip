@@ -1,0 +1,22 @@
+{
+ "per_pass": {
+  "C3:cold": {
+   "n": 160,
+   "production_valid": 160
+  },
+  "C4:cold": {
+   "n": 160,
+   "production_valid": 160
+  }
+ },
+ "cold_vs_warm_identical_outputs": {
+  "C3": {
+   "identical_cold_warm": 0,
+   "pairs": 0
+  },
+  "C4": {
+   "identical_cold_warm": 0,
+   "pairs": 0
+  }
+ }
+}

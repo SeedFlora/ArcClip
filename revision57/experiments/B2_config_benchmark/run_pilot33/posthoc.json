@@ -1,0 +1,73 @@
+{
+ "per_pass": {
+  "C1:cold": {
+   "n": 33,
+   "production_valid": 31,
+   "copies_source": 2,
+   "copies_source:M1": 2
+  },
+  "C1:warm": {
+   "n": 33,
+   "production_valid": 31,
+   "copies_source": 2,
+   "copies_source:M1": 2
+  },
+  "C3:cold": {
+   "n": 33,
+   "wrong_target_id": 11,
+   "wrong_target_id:M0": 11,
+   "production_valid": 22
+  },
+  "C3:warm": {
+   "n": 33,
+   "wrong_target_id": 11,
+   "wrong_target_id:M0": 11,
+   "production_valid": 22
+  },
+  "C2:cold": {
+   "n": 33,
+   "copies_source": 4,
+   "copies_source:M0": 1,
+   "production_valid": 29,
+   "copies_source:M1": 2,
+   "copies_source:M2": 1
+  },
+  "C2:warm": {
+   "n": 33,
+   "production_valid": 31,
+   "copies_source": 2,
+   "copies_source:M1": 1,
+   "copies_source:M2": 1
+  },
+  "C4:cold": {
+   "n": 33,
+   "wrong_target_id": 11,
+   "wrong_target_id:M0": 11,
+   "production_valid": 22
+  },
+  "C4:warm": {
+   "n": 33,
+   "wrong_target_id": 11,
+   "wrong_target_id:M0": 11,
+   "production_valid": 22
+  }
+ },
+ "cold_vs_warm_identical_outputs": {
+  "C1": {
+   "identical_cold_warm": 29,
+   "pairs": 33
+  },
+  "C3": {
+   "identical_cold_warm": 23,
+   "pairs": 33
+  },
+  "C2": {
+   "identical_cold_warm": 30,
+   "pairs": 33
+  },
+  "C4": {
+   "identical_cold_warm": 18,
+   "pairs": 33
+  }
+ }
+}

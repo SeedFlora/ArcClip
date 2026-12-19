@@ -1,0 +1,1579 @@
+{
+  "folder": "<PROJECT_ROOT>\\outputs\\revision57\\analysis\\A5_delivery_quality",
+  "scripts": [
+    "a5_build_delivery_quality.py",
+    "a5_chunk_edges.py",
+    "a5_corrections.py",
+    "a5_delivery_checks.py",
+    "a5_formatter_pre_post.py",
+    "a5_sync_extended.py",
+    "a5_video_alignment.py"
+  ],
+  "component_files": [
+    "formatter_pre_post.json",
+    "corrections.json",
+    "delivery_checks.json",
+    "sync_extended.json",
+    "chunk_edges.json"
+  ],
+  "privacy_note": "No Japanese transcript text and no English cue text are written to these files; cues are identified by segment ID, character counts and short SHA-256 prefixes. Examples are hand-written paraphrases without names.",
+  "task1_cue_counts_and_formatter_warnings": {
+    "scope": "8 curated full-stream stories (160 M1 targets, Qwen3 4B, CPU); formatter text_preserving_v1 with each export's stored settings (max 2 lines, 20 cps, 0.5 s; 38 chars/line landscape 60 px, 24 chars/line vertical 72 px; base export 42 chars/line)",
+    "method": "vtubeclip.subtitles.build_subtitles with each export's stored SubtitleConfig; pre-edit = automatic M1 text (edits={}), post-edit = stored review edits from exports_reviewed metadata.json",
+    "post_edit_recomputation_identical_to_stored_reports": true,
+    "stored_reports_checked": 24,
+    "table": {
+      "landscape_38": {
+        "pre_edit_automatic_M1": {
+          "cues": 160,
+          "segments": 160,
+          "split_segments": 0,
+          "reading_speed_gt_20cps": 21,
+          "reading_speed_pct": 13.12,
+          "too_short_lt_0.5s": 3,
+          "too_short_pct": 1.88,
+          "estimated_sub_cue_timing": 0,
+          "layout": 0,
+          "overlap": 0,
+          "invalid_interval": 0,
+          "empty_text": 0,
+          "cues_with_any_formatter_warning": 23,
+          "cues_flagged_translation_uncertain": 15,
+          "total_characters": 4048
+        },
+        "post_edit_reviewed_delivered": {
+          "cues": 160,
+          "segments": 160,
+          "split_segments": 0,
+          "reading_speed_gt_20cps": 12,
+          "reading_speed_pct": 7.5,
+          "too_short_lt_0.5s": 3,
+          "too_short_pct": 1.88,
+          "estimated_sub_cue_timing": 0,
+          "layout": 0,
+          "overlap": 0,
+          "invalid_interval": 0,
+          "empty_text": 0,
+          "cues_with_any_formatter_warning": 15,
+          "cues_flagged_translation_uncertain": 15,
+          "total_characters": 3795
+        }
+      },
+      "vertical_24": {
+        "pre_edit_automatic_M1": {
+          "cues": 174,
+          "segments": 160,
+          "split_segments": 13,
+          "reading_speed_gt_20cps": 26,
+          "reading_speed_pct": 14.94,
+          "too_short_lt_0.5s": 11,
+          "too_short_pct": 6.32,
+          "estimated_sub_cue_timing": 27,
+          "layout": 0,
+          "overlap": 0,
+          "invalid_interval": 0,
+          "empty_text": 0,
+          "cues_with_any_formatter_warning": 30,
+          "cues_flagged_translation_uncertain": 17,
+          "total_characters": 3980
+        },
+        "post_edit_reviewed_delivered": {
+          "cues": 165,
+          "segments": 160,
+          "split_segments": 5,
+          "reading_speed_gt_20cps": 10,
+          "reading_speed_pct": 6.06,
+          "too_short_lt_0.5s": 6,
+          "too_short_pct": 3.64,
+          "estimated_sub_cue_timing": 10,
+          "layout": 0,
+          "overlap": 0,
+          "invalid_interval": 0,
+          "empty_text": 0,
+          "cues_with_any_formatter_warning": 16,
+          "cues_flagged_translation_uncertain": 15,
+          "total_characters": 3730
+        }
+      },
+      "base_42": {
+        "pre_edit_automatic_M1": {
+          "cues": 160,
+          "segments": 160,
+          "split_segments": 0,
+          "reading_speed_gt_20cps": 21,
+          "reading_speed_pct": 13.12,
+          "too_short_lt_0.5s": 3,
+          "too_short_pct": 1.88,
+          "estimated_sub_cue_timing": 0,
+          "layout": 0,
+          "overlap": 0,
+          "invalid_interval": 0,
+          "empty_text": 0,
+          "cues_with_any_formatter_warning": 23,
+          "cues_flagged_translation_uncertain": 15,
+          "total_characters": 4056
+        },
+        "post_edit_reviewed_delivered": {
+          "cues": 160,
+          "segments": 160,
+          "split_segments": 0,
+          "reading_speed_gt_20cps": 12,
+          "reading_speed_pct": 7.5,
+          "too_short_lt_0.5s": 3,
+          "too_short_pct": 1.88,
+          "estimated_sub_cue_timing": 0,
+          "layout": 0,
+          "overlap": 0,
+          "invalid_interval": 0,
+          "empty_text": 0,
+          "cues_with_any_formatter_warning": 15,
+          "cues_flagged_translation_uncertain": 15,
+          "total_characters": 3799
+        }
+      }
+    },
+    "edit_effect": {
+      "landscape_38": {
+        "reading_speed": {
+          "edited_cues_after__flag_introduced_after_edit": 4,
+          "edited_cues_after__flag_removed_after_edit": 0,
+          "edited_cues_after__flagged_before_and_after": 5,
+          "edited_cues_before__flag_introduced_after_edit": 0,
+          "edited_cues_before__flag_removed_after_edit": 13,
+          "edited_cues_before__flagged_before_and_after": 5,
+          "edited_segments_flag_introduced_after_edit": 4,
+          "edited_segments_flag_removed_after_edit": 13,
+          "edited_segments_flagged_before_and_after": 5,
+          "total_flagged_cues_after": 12,
+          "total_flagged_cues_before": 21,
+          "total_flagged_segments_after": 12,
+          "total_flagged_segments_before": 21,
+          "unedited_cues_after__flagged_before_and_after": 3,
+          "unedited_cues_before__flagged_before_and_after": 3,
+          "unedited_segments_flagged_before_and_after": 3
+        },
+        "too_short": {
+          "edited_cues_after__flagged_before_and_after": 1,
+          "edited_cues_before__flagged_before_and_after": 1,
+          "edited_segments_flagged_before_and_after": 1,
+          "total_flagged_cues_after": 3,
+          "total_flagged_cues_before": 3,
+          "total_flagged_segments_after": 3,
+          "total_flagged_segments_before": 3,
+          "unedited_cues_after__flagged_before_and_after": 2,
+          "unedited_cues_before__flagged_before_and_after": 2,
+          "unedited_segments_flagged_before_and_after": 2
+        },
+        "cue_count_change": 0
+      },
+      "vertical_24": {
+        "reading_speed": {
+          "edited_cues_after__flag_introduced_after_edit": 4,
+          "edited_cues_after__flag_removed_after_edit": 0,
+          "edited_cues_after__flagged_before_and_after": 4,
+          "edited_cues_before__flag_introduced_after_edit": 0,
+          "edited_cues_before__flag_removed_after_edit": 20,
+          "edited_cues_before__flagged_before_and_after": 4,
+          "edited_segments_flag_introduced_after_edit": 4,
+          "edited_segments_flag_removed_after_edit": 13,
+          "edited_segments_flagged_before_and_after": 4,
+          "total_flagged_cues_after": 10,
+          "total_flagged_cues_before": 26,
+          "total_flagged_segments_after": 10,
+          "total_flagged_segments_before": 19,
+          "unedited_cues_after__flagged_before_and_after": 2,
+          "unedited_cues_before__flagged_before_and_after": 2,
+          "unedited_segments_flagged_before_and_after": 2
+        },
+        "too_short": {
+          "edited_cues_after__flag_introduced_after_edit": 1,
+          "edited_cues_after__flag_removed_after_edit": 0,
+          "edited_cues_after__flagged_before_and_after": 1,
+          "edited_cues_before__flag_introduced_after_edit": 0,
+          "edited_cues_before__flag_removed_after_edit": 5,
+          "edited_cues_before__flagged_before_and_after": 2,
+          "edited_segments_flag_introduced_after_edit": 1,
+          "edited_segments_flag_removed_after_edit": 4,
+          "edited_segments_flagged_before_and_after": 1,
+          "total_flagged_cues_after": 6,
+          "total_flagged_cues_before": 11,
+          "total_flagged_segments_after": 6,
+          "total_flagged_segments_before": 9,
+          "unedited_cues_after__flagged_before_and_after": 4,
+          "unedited_cues_before__flagged_before_and_after": 4,
+          "unedited_segments_flagged_before_and_after": 4
+        },
+        "cue_count_change": -9
+      }
+    },
+    "edited_segments": 70,
+    "paper_reconciliation": {
+      "paper_landscape_160_cues_12_rs_3_short": [
+        160,
+        12,
+        3
+      ],
+      "computed_post_edit_landscape": [
+        160,
+        12,
+        3
+      ],
+      "paper_vertical_165_cues_10_rs_6_short_10_est": [
+        165,
+        10,
+        6,
+        10
+      ],
+      "computed_post_edit_vertical": [
+        165,
+        10,
+        6,
+        10
+      ],
+      "match": true,
+      "why_cue_counts_differ": "160 targets give 160 cues at 38 chars/line (no segment needs more than 2 lines); at 24 chars/line the formatter splits long texts into sub-cues with estimated timing: 5 segments -> 10 cues post-edit (165), 13 segments -> 27 cues pre-edit (174)"
+    },
+    "delivered_package_all_9_stories": {
+      "landscape_38": {
+        "cues": 171,
+        "reading_speed_gt_20cps": 14,
+        "too_short_lt_0.5s": 3,
+        "estimated_sub_cue_timing": 0,
+        "layout_or_overlap": 0,
+        "pilot_story_contribution": {
+          "cues": 11,
+          "reading_speed": 2,
+          "too_short": 0,
+          "estimated_sub_cue_timing": 0
+        },
+        "reading_speed_pct": 8.19
+      },
+      "vertical_24": {
+        "cues": 181,
+        "reading_speed_gt_20cps": 14,
+        "too_short_lt_0.5s": 7,
+        "estimated_sub_cue_timing": 20,
+        "layout_or_overlap": 0,
+        "pilot_story_contribution": {
+          "cues": 16,
+          "reading_speed": 4,
+          "too_short": 1,
+          "estimated_sub_cue_timing": 10
+        },
+        "reading_speed_pct": 7.73
+      }
+    },
+    "delivered_package_note": "The delivery folder holds 9 stories / 18 MP4s; story 01 is the pilot clip (M2 export, Qwen3 8B, automatic text, not edited). The paper's 160/165 counts cover only the 8 new stories (16 files).",
+    "descriptive_timing": {
+      "landscape_38": {
+        "pre_edit": {
+          "cues": 160,
+          "subtitle_coverage_pct_of_clip_time": 78.33,
+          "cue_duration_s": {
+            "min": 0.44,
+            "median": 1.84,
+            "p90": 3.268,
+            "max": 21.07
+          },
+          "characters_per_second": {
+            "median": 12.897,
+            "p90": 21.124,
+            "max": 97.83
+          },
+          "gaps_between_consecutive_cues": {
+            "count": 152,
+            "zero_gap_back_to_back": 107,
+            "over_1s": 22,
+            "over_3s": 9,
+            "over_5s": 4,
+            "max_s": 19.18
+          },
+          "first_cue_start_s_max": 0.0,
+          "last_cue_end_to_clip_end_s_max": -0.0,
+          "per_clip": [
+            {
+              "clip_id": "clip-20fea4ac5fc44118",
+              "clip_duration_s": 40.79,
+              "cues": 13,
+              "subtitle_coverage_pct": 53.81,
+              "max_gap_between_cues_s": 5.35,
+              "gaps_over_3s": 3
+            },
+            {
+              "clip_id": "clip-dba963507d5396cc",
+              "clip_duration_s": 38.65,
+              "cues": 15,
+              "subtitle_coverage_pct": 78.91,
+              "max_gap_between_cues_s": 4.2,
+              "gaps_over_3s": 1
+            },
+            {
+              "clip_id": "clip-392e42bdf024f65d",
+              "clip_duration_s": 62.98,
+              "cues": 22,
+              "subtitle_coverage_pct": 76.96,
+              "max_gap_between_cues_s": 4.81,
+              "gaps_over_3s": 1
+            },
+            {
+              "clip_id": "clip-578c9bebed35613e",
+              "clip_duration_s": 48.02,
+              "cues": 23,
+              "subtitle_coverage_pct": 89.67,
+              "max_gap_between_cues_s": 1.56,
+              "gaps_over_3s": 0
+            },
+            {
+              "clip_id": "clip-6cd35422cf2b54e6",
+              "clip_duration_s": 33.31,
+              "cues": 15,
+              "subtitle_coverage_pct": 81.48,
+              "max_gap_between_cues_s": 2.75,
+              "gaps_over_3s": 0
+            },
+            {
+              "clip_id": "clip-8434102adf5ac0f7",
+              "clip_duration_s": 69.42,
+              "cues": 24,
+              "subtitle_coverage_pct": 78.41,
+              "max_gap_between_cues_s": 9.19,
+              "gaps_over_3s": 2
+            },
+            {
+              "clip_id": "clip-4e4915601e3478cd",
+              "clip_duration_s": 87.79,
+              "cues": 21,
+              "subtitle_coverage_pct": 70.32,
+              "max_gap_between_cues_s": 19.18,
+              "gaps_over_3s": 2
+            },
+            {
+              "clip_id": "clip-49dc474c362362cc",
+              "clip_duration_s": 63.99,
+              "cues": 27,
+              "subtitle_coverage_pct": 95.75,
+              "max_gap_between_cues_s": 1.08,
+              "gaps_over_3s": 0
+            }
+          ]
+        },
+        "post_edit": {
+          "cues": 160,
+          "subtitle_coverage_pct_of_clip_time": 78.33,
+          "cue_duration_s": {
+            "min": 0.44,
+            "median": 1.84,
+            "p90": 3.268,
+            "max": 21.07
+          },
+          "characters_per_second": {
+            "median": 12.5,
+            "p90": 18.614,
+            "max": 39.47
+          },
+          "gaps_between_consecutive_cues": {
+            "count": 152,
+            "zero_gap_back_to_back": 107,
+            "over_1s": 22,
+            "over_3s": 9,
+            "over_5s": 4,
+            "max_s": 19.18
+          },
+          "first_cue_start_s_max": 0.0,
+          "last_cue_end_to_clip_end_s_max": -0.0,
+          "per_clip": [
+            {
+              "clip_id": "clip-20fea4ac5fc44118",
+              "clip_duration_s": 40.79,
+              "cues": 13,
+              "subtitle_coverage_pct": 53.81,
+              "max_gap_between_cues_s": 5.35,
+              "gaps_over_3s": 3
+            },
+            {
+              "clip_id": "clip-dba963507d5396cc",
+              "clip_duration_s": 38.65,
+              "cues": 15,
+              "subtitle_coverage_pct": 78.91,
+              "max_gap_between_cues_s": 4.2,
+              "gaps_over_3s": 1
+            },
+            {
+              "clip_id": "clip-392e42bdf024f65d",
+              "clip_duration_s": 62.98,
+              "cues": 22,
+              "subtitle_coverage_pct": 76.96,
+              "max_gap_between_cues_s": 4.81,
+              "gaps_over_3s": 1
+            },
+            {
+              "clip_id": "clip-578c9bebed35613e",
+              "clip_duration_s": 48.02,
+              "cues": 23,
+              "subtitle_coverage_pct": 89.67,
+              "max_gap_between_cues_s": 1.56,
+              "gaps_over_3s": 0
+            },
+            {
+              "clip_id": "clip-6cd35422cf2b54e6",
+              "clip_duration_s": 33.31,
+              "cues": 15,
+              "subtitle_coverage_pct": 81.48,
+              "max_gap_between_cues_s": 2.75,
+              "gaps_over_3s": 0
+            },
+            {
+              "clip_id": "clip-8434102adf5ac0f7",
+              "clip_duration_s": 69.42,
+              "cues": 24,
+              "subtitle_coverage_pct": 78.41,
+              "max_gap_between_cues_s": 9.19,
+              "gaps_over_3s": 2
+            },
+            {
+              "clip_id": "clip-4e4915601e3478cd",
+              "clip_duration_s": 87.79,
+              "cues": 21,
+              "subtitle_coverage_pct": 70.32,
+              "max_gap_between_cues_s": 19.18,
+              "gaps_over_3s": 2
+            },
+            {
+              "clip_id": "clip-49dc474c362362cc",
+              "clip_duration_s": 63.99,
+              "cues": 27,
+              "subtitle_coverage_pct": 95.75,
+              "max_gap_between_cues_s": 1.08,
+              "gaps_over_3s": 0
+            }
+          ]
+        }
+      },
+      "vertical_24": {
+        "pre_edit": {
+          "cues": 174,
+          "subtitle_coverage_pct_of_clip_time": 78.33,
+          "cue_duration_s": {
+            "min": 0.04,
+            "median": 1.71,
+            "p90": 3.12,
+            "max": 21.07
+          },
+          "characters_per_second": {
+            "median": 13.06,
+            "p90": 22.323,
+            "max": 100.0
+          },
+          "gaps_between_consecutive_cues": {
+            "count": 166,
+            "zero_gap_back_to_back": 121,
+            "over_1s": 22,
+            "over_3s": 9,
+            "over_5s": 4,
+            "max_s": 19.18
+          },
+          "first_cue_start_s_max": 0.0,
+          "last_cue_end_to_clip_end_s_max": -0.0,
+          "per_clip": [
+            {
+              "clip_id": "clip-20fea4ac5fc44118",
+              "clip_duration_s": 40.79,
+              "cues": 16,
+              "subtitle_coverage_pct": 53.81,
+              "max_gap_between_cues_s": 5.35,
+              "gaps_over_3s": 3
+            },
+            {
+              "clip_id": "clip-dba963507d5396cc",
+              "clip_duration_s": 38.65,
+              "cues": 16,
+              "subtitle_coverage_pct": 78.91,
+              "max_gap_between_cues_s": 4.2,
+              "gaps_over_3s": 1
+            },
+            {
+              "clip_id": "clip-392e42bdf024f65d",
+              "clip_duration_s": 62.98,
+              "cues": 23,
+              "subtitle_coverage_pct": 76.96,
+              "max_gap_between_cues_s": 4.81,
+              "gaps_over_3s": 1
+            },
+            {
+              "clip_id": "clip-578c9bebed35613e",
+              "clip_duration_s": 48.02,
+              "cues": 24,
+              "subtitle_coverage_pct": 89.67,
+              "max_gap_between_cues_s": 1.56,
+              "gaps_over_3s": 0
+            },
+            {
+              "clip_id": "clip-6cd35422cf2b54e6",
+              "clip_duration_s": 33.31,
+              "cues": 19,
+              "subtitle_coverage_pct": 81.48,
+              "max_gap_between_cues_s": 2.75,
+              "gaps_over_3s": 0
+            },
+            {
+              "clip_id": "clip-8434102adf5ac0f7",
+              "clip_duration_s": 69.42,
+              "cues": 24,
+              "subtitle_coverage_pct": 78.41,
+              "max_gap_between_cues_s": 9.19,
+              "gaps_over_3s": 2
+            },
+            {
+              "clip_id": "clip-4e4915601e3478cd",
+              "clip_duration_s": 87.79,
+              "cues": 23,
+              "subtitle_coverage_pct": 70.32,
+              "max_gap_between_cues_s": 19.18,
+              "gaps_over_3s": 2
+            },
+            {
+              "clip_id": "clip-49dc474c362362cc",
+              "clip_duration_s": 63.99,
+              "cues": 29,
+              "subtitle_coverage_pct": 95.75,
+              "max_gap_between_cues_s": 1.08,
+              "gaps_over_3s": 0
+            }
+          ]
+        },
+        "post_edit": {
+          "cues": 165,
+          "subtitle_coverage_pct_of_clip_time": 78.33,
+          "cue_duration_s": {
+            "min": 0.27,
+            "median": 1.8,
+            "p90": 3.172,
+            "max": 21.07
+          },
+          "characters_per_second": {
+            "median": 12.5,
+            "p90": 18.209,
+            "max": 38.16
+          },
+          "gaps_between_consecutive_cues": {
+            "count": 157,
+            "zero_gap_back_to_back": 112,
+            "over_1s": 22,
+            "over_3s": 9,
+            "over_5s": 4,
+            "max_s": 19.18
+          },
+          "first_cue_start_s_max": 0.0,
+          "last_cue_end_to_clip_end_s_max": -0.0,
+          "per_clip": [
+            {
+              "clip_id": "clip-20fea4ac5fc44118",
+              "clip_duration_s": 40.79,
+              "cues": 13,
+              "subtitle_coverage_pct": 53.81,
+              "max_gap_between_cues_s": 5.35,
+              "gaps_over_3s": 3
+            },
+            {
+              "clip_id": "clip-dba963507d5396cc",
+              "clip_duration_s": 38.65,
+              "cues": 16,
+              "subtitle_coverage_pct": 78.91,
+              "max_gap_between_cues_s": 4.2,
+              "gaps_over_3s": 1
+            },
+            {
+              "clip_id": "clip-392e42bdf024f65d",
+              "clip_duration_s": 62.98,
+              "cues": 22,
+              "subtitle_coverage_pct": 76.96,
+              "max_gap_between_cues_s": 4.81,
+              "gaps_over_3s": 1
+            },
+            {
+              "clip_id": "clip-578c9bebed35613e",
+              "clip_duration_s": 48.02,
+              "cues": 23,
+              "subtitle_coverage_pct": 89.67,
+              "max_gap_between_cues_s": 1.56,
+              "gaps_over_3s": 0
+            },
+            {
+              "clip_id": "clip-6cd35422cf2b54e6",
+              "clip_duration_s": 33.31,
+              "cues": 17,
+              "subtitle_coverage_pct": 81.48,
+              "max_gap_between_cues_s": 2.75,
+              "gaps_over_3s": 0
+            },
+            {
+              "clip_id": "clip-8434102adf5ac0f7",
+              "clip_duration_s": 69.42,
+              "cues": 25,
+              "subtitle_coverage_pct": 78.41,
+              "max_gap_between_cues_s": 9.19,
+              "gaps_over_3s": 2
+            },
+            {
+              "clip_id": "clip-4e4915601e3478cd",
+              "clip_duration_s": 87.79,
+              "cues": 21,
+              "subtitle_coverage_pct": 70.32,
+              "max_gap_between_cues_s": 19.18,
+              "gaps_over_3s": 2
+            },
+            {
+              "clip_id": "clip-49dc474c362362cc",
+              "clip_duration_s": 63.99,
+              "cues": 28,
+              "subtitle_coverage_pct": 95.75,
+              "max_gap_between_cues_s": 1.08,
+              "gaps_over_3s": 0
+            }
+          ]
+        }
+      }
+    },
+    "suber": "not computable: no aligned reference subtitles exist for these clips"
+  },
+  "task2_corrections": {
+    "counts": {
+      "automatic_m1_outputs_reviewed": 160,
+      "material_corrections": 70,
+      "retained_automatic": 90,
+      "material_share_pct": 43.75,
+      "recorded_material_correction_count": 70,
+      "recorded_retained_automatic_count": 90,
+      "decision_values": {
+        "retain_automatic_cosmetic_or_uncertain_difference": 90,
+        "material_semantic_correction": 70
+      }
+    },
+    "review_passes": {
+      "pass1_source_only_proposals": {
+        "file": "<PROJECT_ROOT>\\outputs\\validation\\more-clips-subtitle-review.json",
+        "proposed_corrections": 63,
+        "automatic_translation_available_at_review": false,
+        "recorded_interpretation_confidence": {
+          "medium": 12,
+          "low": 10,
+          "high": 41
+        },
+        "confidence_is_calibrated": false
+      },
+      "pass2_comparison_with_actual_automatic_output": {
+        "file": "<PROJECT_ROOT>\\outputs\\validation\\more-clips-subtitle-actual-qa.json",
+        "pass1_proposals_applied": 45,
+        "pass1_proposals_not_applied_automatic_retained": 18,
+        "additional_corrections_without_pass1_proposal": 25,
+        "decisions_hard_coded_in": "<PROJECT_ROOT>\\outputs\\validation\\_review_story_translations.py"
+      },
+      "cross_tab_proposal_source_by_apply": {
+        "existing_source_risk_proposal|apply=False": 18,
+        "additional_live_source_review|apply=True": 25,
+        "existing_source_risk_proposal|apply=True": 45,
+        "additional_live_source_review|apply=False": 72
+      }
+    },
+    "retained_reason_types": {
+      "generic_batch_reason_count": 64,
+      "generic_batch_reason": "Source and genuine automatic target were inspected together; the short continuation, filler, or idiomatic variation does not materially change the story meaning.",
+      "segment_specific_reason_count": 26
+    },
+    "application_check": {
+      "stored_project_review_edits": 70,
+      "stored_edits_equal_material_corrections": true,
+      "application_qa_status": "passed",
+      "raw_automatic_unchanged_recorded": true
+    },
+    "per_clip": [
+      {
+        "clip_id": "clip-20fea4ac5fc44118",
+        "source_interval_s": [
+          725.6,
+          766.39
+        ],
+        "targets": 13,
+        "material_corrections": 7,
+        "retained": 6
+      },
+      {
+        "clip_id": "clip-dba963507d5396cc",
+        "source_interval_s": [
+          1021.97,
+          1060.62
+        ],
+        "targets": 15,
+        "material_corrections": 4,
+        "retained": 11
+      },
+      {
+        "clip_id": "clip-392e42bdf024f65d",
+        "source_interval_s": [
+          1804.97,
+          1867.95
+        ],
+        "targets": 22,
+        "material_corrections": 8,
+        "retained": 14
+      },
+      {
+        "clip_id": "clip-578c9bebed35613e",
+        "source_interval_s": [
+          2472.39,
+          2520.41
+        ],
+        "targets": 23,
+        "material_corrections": 9,
+        "retained": 14
+      },
+      {
+        "clip_id": "clip-6cd35422cf2b54e6",
+        "source_interval_s": [
+          3855.13,
+          3888.44
+        ],
+        "targets": 15,
+        "material_corrections": 9,
+        "retained": 6
+      },
+      {
+        "clip_id": "clip-8434102adf5ac0f7",
+        "source_interval_s": [
+          4231.26,
+          4300.68
+        ],
+        "targets": 24,
+        "material_corrections": 13,
+        "retained": 11
+      },
+      {
+        "clip_id": "clip-4e4915601e3478cd",
+        "source_interval_s": [
+          4918.4,
+          5006.19
+        ],
+        "targets": 21,
+        "material_corrections": 10,
+        "retained": 11
+      },
+      {
+        "clip_id": "clip-49dc474c362362cc",
+        "source_interval_s": [
+          6410.58,
+          6474.57
+        ],
+        "targets": 27,
+        "material_corrections": 10,
+        "retained": 17
+      }
+    ],
+    "categories": {
+      "recorded_as_structured_field": false,
+      "recorded_summary": [
+        "Some genuine outputs borrow upcoming utterances, reverse the intended subject, or treat ambiguous titles/names literally. Corrections are source-grounded assistant opinions, with explicit uncertainty where ASR is malformed."
+      ],
+      "indicative_primary_counts_from_keyword_rules": {
+        "borrowed_from_neighbouring_context": 4,
+        "reversed_or_wrong_subject_or_addressee": 18,
+        "name_or_title_rendered_literally_or_wrongly": 13,
+        "other": 35
+      },
+      "method": "deterministic keyword rules over each recorded reason (see RULES in script); primary label by priority borrowed_from_neighbouring_context > reversed_or_wrong_subject_or_addressee > name_or_title_rendered_literally_or_wrongly > other; single AI annotator, post hoc, not validated",
+      "multi_label_corrections": 1,
+      "other_subtypes_multilabel": {
+        "literal_idiom_or_colloquialism": 4,
+        "malformed_or_unclear_asr_or_lyric": 10,
+        "invented_or_unsupported_content": 8,
+        "modality_or_certainty_changed": 4
+      },
+      "examples_paraphrased": {
+        "borrowed_from_neighbouring_context": {
+          "segment_number": 394,
+          "paraphrase": "While recalling a concert, the streamer first describes only her vague expectations before arriving; the automatic M1 output for that segment already stated the surprise about the performers not talking, which is said only in later segments. The reviewer replaced it with a rendering of the expectation alone."
+        },
+        "reversed_or_wrong_subject_or_addressee": {
+          "segment_number": 1306,
+          "paraphrase": "In a recommendation addressed to potential viewers (roughly: watch it if you can stomach intense scenes and feel up to it), the automatic output turned the condition into a first-person statement about the streamer's own well-being; the reviewer restored the second-person condition."
+        },
+        "name_or_title_rendered_literally_or_wrongly": {
+          "segment_number": 229,
+          "paraphrase": "While the streamer searched a song list for a song whose one-word title is an English loanword, the automatic outputs translated the search results literally (as spray products, theatre plays, or a person owning several kinds of rays); the reviewer rendered them as quoted search hits."
+        },
+        "other": {
+          "segment_number": 555,
+          "paraphrase": "A colloquial expression for getting angry while watching a show was rendered literally as watching 'while cutting'; the reviewer replaced it with the idiomatic meaning."
+        }
+      }
+    },
+    "edit_shape": {
+      "reviewed_texts_with_bracketed_uncertainty_marker": 8,
+      "material_corrections_whose_raw_output_had_model_uncertainty_note": 11,
+      "automatic_chars_of_70": 2180,
+      "reviewed_chars_of_70": 1915,
+      "median_automatic_vs_reviewed_similarity": 0.3805,
+      "reviewed_shorter_than_automatic": 39,
+      "reviewed_longer_than_automatic": 27
+    },
+    "neighbour_duplication_indicator": {
+      "definition": "max difflib ratio between a target's automatic M1 text and the automatic text of any of the 3 preceding/3 following targets in the same clip (lower-cased); the Japanese source ratio of the same pair is reported to separate genuine repetition",
+      "en_ge_0.8": {
+        "english_similarity_threshold": 0.8,
+        "japanese_similarity_below": null,
+        "automatic_outputs": 13,
+        "distinct_pairs": 7,
+        "of_which_materially_corrected": 6,
+        "pairs_with_at_least_one_side_corrected": 4,
+        "exact_english_duplicates": 6
+      },
+      "en_ge_0.8_and_ja_lt_0.5": {
+        "english_similarity_threshold": 0.8,
+        "japanese_similarity_below": 0.5,
+        "automatic_outputs": 2,
+        "distinct_pairs": 1,
+        "of_which_materially_corrected": 2,
+        "pairs_with_at_least_one_side_corrected": 1,
+        "exact_english_duplicates": 2
+      },
+      "en_ge_0.6": {
+        "english_similarity_threshold": 0.6,
+        "japanese_similarity_below": null,
+        "automatic_outputs": 31,
+        "distinct_pairs": 16,
+        "of_which_materially_corrected": 17,
+        "pairs_with_at_least_one_side_corrected": 12,
+        "exact_english_duplicates": 6
+      },
+      "en_ge_0.6_and_ja_lt_0.5": {
+        "english_similarity_threshold": 0.6,
+        "japanese_similarity_below": 0.5,
+        "automatic_outputs": 17,
+        "distinct_pairs": 9,
+        "of_which_materially_corrected": 11,
+        "pairs_with_at_least_one_side_corrected": 8,
+        "exact_english_duplicates": 2
+      }
+    },
+    "figure3_cue": {
+      "segment_id": "video_e5d8005471cdccc8_850a0554:s0000150",
+      "decision": "retain_automatic_cosmetic_or_uncertain_difference",
+      "apply": false,
+      "pass1_proposal_existed": true,
+      "recorded_uncertainty": "pronoun in the ASR may be an ASR error; no audio verification"
+    }
+  },
+  "task3_pilot_table2": {
+    "source_records": [
+      "<PROJECT_ROOT>\\outputs\\validation\\real_exports.json",
+      "pilot exports/{segment,context,context_glossary}/clip-9c2ddfb59d97df48/quality_report.json"
+    ],
+    "preset": "base export, 42 chars/line, 2 lines, 20 cps, 0.5 s (not the 38/24 delivery presets)",
+    "modes": {
+      "M0": {
+        "model": "qwen3:8b",
+        "edits_json": {
+          "translations": {}
+        },
+        "edited_texts_identical_to_automatic": true,
+        "targets": 11,
+        "base_42": {
+          "cues": 11,
+          "reading_speed": 1,
+          "reading_speed_pct": 9.09,
+          "other_warnings": 0,
+          "matches_stored_quality_report": true,
+          "matches_validation_real_exports_json": true
+        },
+        "recomputed_landscape_38": {
+          "cue_count": 11,
+          "warning_counts": {
+            "reading_speed": 1,
+            "layout": 0,
+            "invalid_interval": 0,
+            "overlap": 0,
+            "empty_text": 0,
+            "too_short": 0
+          },
+          "estimated_timing_cues": 0
+        },
+        "recomputed_vertical_24": {
+          "cue_count": 15,
+          "warning_counts": {
+            "reading_speed": 2,
+            "layout": 0,
+            "invalid_interval": 0,
+            "overlap": 0,
+            "empty_text": 0,
+            "too_short": 1
+          },
+          "estimated_timing_cues": 8
+        },
+        "uncertainty_notes": 0,
+        "applied_glossary_terms_nonempty": 0
+      },
+      "M1": {
+        "model": "qwen3:8b",
+        "edits_json": {
+          "translations": {}
+        },
+        "edited_texts_identical_to_automatic": true,
+        "targets": 11,
+        "base_42": {
+          "cues": 11,
+          "reading_speed": 2,
+          "reading_speed_pct": 18.18,
+          "other_warnings": 0,
+          "matches_stored_quality_report": true,
+          "matches_validation_real_exports_json": true
+        },
+        "recomputed_landscape_38": {
+          "cue_count": 11,
+          "warning_counts": {
+            "reading_speed": 2,
+            "layout": 0,
+            "invalid_interval": 0,
+            "overlap": 0,
+            "empty_text": 0,
+            "too_short": 0
+          },
+          "estimated_timing_cues": 0
+        },
+        "recomputed_vertical_24": {
+          "cue_count": 15,
+          "warning_counts": {
+            "reading_speed": 2,
+            "layout": 0,
+            "invalid_interval": 0,
+            "overlap": 0,
+            "empty_text": 0,
+            "too_short": 1
+          },
+          "estimated_timing_cues": 8
+        },
+        "uncertainty_notes": 0,
+        "applied_glossary_terms_nonempty": 0
+      },
+      "M2": {
+        "model": "qwen3:8b",
+        "edits_json": {
+          "translations": {}
+        },
+        "edited_texts_identical_to_automatic": true,
+        "targets": 11,
+        "base_42": {
+          "cues": 11,
+          "reading_speed": 2,
+          "reading_speed_pct": 18.18,
+          "other_warnings": 0,
+          "matches_stored_quality_report": true,
+          "matches_validation_real_exports_json": true
+        },
+        "recomputed_landscape_38": {
+          "cue_count": 11,
+          "warning_counts": {
+            "reading_speed": 2,
+            "layout": 0,
+            "invalid_interval": 0,
+            "overlap": 0,
+            "empty_text": 0,
+            "too_short": 0
+          },
+          "estimated_timing_cues": 0
+        },
+        "recomputed_vertical_24": {
+          "cue_count": 16,
+          "warning_counts": {
+            "reading_speed": 4,
+            "layout": 0,
+            "invalid_interval": 0,
+            "overlap": 0,
+            "empty_text": 0,
+            "too_short": 1
+          },
+          "estimated_timing_cues": 10
+        },
+        "uncertainty_notes": 0,
+        "applied_glossary_terms_nonempty": 0
+      }
+    },
+    "confirmed": true
+  },
+  "task4_delivery_checks": {
+    "scripted_check_16_new_files": {
+      "script": "<PROJECT_ROOT>\\outputs\\validation\\qa_more_creator_exports.py",
+      "script_sha256": "c7fc7a28e00a44a70a280b0a12c30772a8a1bbfe32ff81e8781fa31d79d15175",
+      "result_file": "<PROJECT_ROOT>\\outputs\\validation\\more-creator-media\\qa.json",
+      "status": "passed",
+      "checked_at_utc": "2026-10-02T05:30:08.870820+00:00",
+      "recorded_scope": "Integrity, dimensions, codecs, frame rate, bounds and reviewed posting. Visual inspection follows separately; this is not a translation benchmark.",
+      "files_checked": 16,
+      "stories": 8,
+      "asserts": [
+        {
+          "line": 16,
+          "code": "assert len(clips) == 8",
+          "class": "scope",
+          "meaning": "exactly eight new stories are checked"
+        },
+        {
+          "line": 25,
+          "code": "assert all(posting[k] == expected[k] for k in ('title_id', 'caption_id', 'essence_id', 'evidence_segment_ids'))",
+          "class": "posting_text_provenance",
+          "meaning": "posting title/caption/essence/evidence IDs equal the stored editorial review"
+        },
+        {
+          "line": 26,
+          "code": "assert posting['needs_review'] is True",
+          "class": "review_state",
+          "meaning": "posting draft still marked needs_review"
+        },
+        {
+          "line": 27,
+          "code": "assert not posting['stale_warnings'], posting['stale_warnings']",
+          "class": "review_state",
+          "meaning": "no stale-evidence warnings on the posting draft"
+        },
+        {
+          "line": 28,
+          "code": "assert metadata['clip']['start_s'] == clip['start_s']",
+          "class": "source_bounds_record",
+          "meaning": "export metadata start equals clips.json start (record-level, not a media comparison)"
+        },
+        {
+          "line": 29,
+          "code": "assert metadata['clip']['end_s'] == clip['end_s']",
+          "class": "source_bounds_record",
+          "meaning": "export metadata end equals clips.json end (record-level)"
+        },
+        {
+          "line": 31,
+          "code": "assert file_sha256(folder / name) == digest, name",
+          "class": "file_integrity_hash",
+          "meaning": "every file listed in metadata output_sha256 (MP4s, ASS/SRT, quality reports, translations, posting files) matches its recorded SHA-256"
+        },
+        {
+          "line": 35,
+          "code": "assert variant['status'] == 'completed'",
+          "class": "render_status",
+          "meaning": "both YouTube variants recorded as completed"
+        },
+        {
+          "line": 38,
+          "code": "assert (probe['width'],probe['height']) == dimensions",
+          "class": "container_dimensions",
+          "meaning": "1920x1080 landscape / 1080x1920 vertical"
+        },
+        {
+          "line": 39,
+          "code": "assert probe['frame_rate'] == 60",
+          "class": "container_frame_rate",
+          "meaning": "60 fps"
+        },
+        {
+          "line": 40,
+          "code": "assert abs(probe['duration_s']-(clip['end_s']-clip['start_s'])) < 0.15",
+          "class": "container_duration",
+          "meaning": "probed duration within 0.15 s of the clip interval length"
+        },
+        {
+          "line": 41,
+          "code": "assert {stream['codec_name'] for stream in probe['streams']} == {'h264','aac'}",
+          "class": "codecs",
+          "meaning": "streams are exactly H.264 video + AAC audio"
+        },
+        {
+          "line": 42,
+          "code": "assert variant['subtitle_font_size'] == font",
+          "class": "subtitle_style_record",
+          "meaning": "recorded subtitle font size 60 px / 72 px"
+        }
+      ],
+      "uses_probe_media_only_for_media": true,
+      "full_decode_in_this_script": false,
+      "full_decode_note": "a full decode of both streams ran at render time inside export (media.verify_media), not in this QA script",
+      "frames_extracted_not_inspected_by_script": 32,
+      "frame_rule": "per variant, midpoints of the cue closest to 4.0 s and the cue closest to 65% of the clip duration (PNG files in more-creator-media/)",
+      "max_abs_probe_duration_minus_interval_s": 0.013334,
+      "not_checked": [
+        "whether burned-in subtitle pixels match the reviewed text (only the ASS file hash and sampled frames)",
+        "audio/video synchronisation inside the file and against the source (no correlation or frame alignment in this script)",
+        "subtitle timing relative to actual speech onsets/offsets (cue times are ASR segment times; no forced alignment or human timing review)",
+        "reading speed, minimum duration, layout (recorded separately by the formatter quality reports, not asserted here)",
+        "translation accuracy, bilingual readability, comprehension by viewers (no human bilingual reviewer or viewer study)",
+        "whether the clip interval contains the story evidence (checked elsewhere at record level only: more-clips-review-application-qa.json)",
+        "loudness, clipping or audio quality",
+        "the delivered copies in outputs/deliveries (the script hashes the export folder; delivery copies were hashed by package_creator_youtube.py)"
+      ]
+    },
+    "visual_check_32_frames": {
+      "file": "<PROJECT_ROOT>\\outputs\\validation\\more-creator-visual-agent\\visual-review.json",
+      "performed_by": "assistant_manual_image_inspection",
+      "performed_by_plain": "the cloud AI assistant inspecting extracted PNG frames (observations passed as text to record_review.py); no human viewer",
+      "model_calls_by_project_pipeline": false,
+      "status": "complete_sampled_composition_and_legibility_passed",
+      "reviewed_clip_count": 8,
+      "reviewed_variant_count": 16,
+      "reviewed_frame_count": 32,
+      "frames_per_variant": 2,
+      "frame_selection_rule": "extract_ready.py: per variant, the first cue lasting >= 0.7 s that is not the longest, and the cue with the longest line; sampled at the cue midpoint (cues < 0.35 s ignored)",
+      "recorded_scope": "Composition, subtitle legibility and source-frame retention on sampled actual burned-subtitle images only.",
+      "recorded_limits": [
+        "Static sampled frames do not validate full-video playback, subtitle reading speed, audio or semantics.",
+        "ASR and translation uncertainty remains; this visual inspection is not a human bilingual reference.",
+        "Shorts preserves the full wide frame, so source chat is scaled down together with the avatar."
+      ],
+      "frames_manifest_scope": "Actual burned-subtitle frame composition and legibility only; no semantic, audio or human bilingual validation.",
+      "all_frame_image_hashes_still_match": true,
+      "covers": [
+        "subtitle legibility (font size, outline, glyph clipping) on still frames",
+        "safe margins",
+        "composition: uncropped source frame, face/chat/set list retained, vertical blur background"
+      ],
+      "does_not_cover": [
+        "playback",
+        "reading speed",
+        "timing against speech",
+        "audio",
+        "translation meaning",
+        "bilingual comprehension"
+      ]
+    },
+    "delivered_pilot_story_smoke_check": {
+      "file": "<PROJECT_ROOT>\\outputs\\validation\\youtube-formats\\qa.json",
+      "status": "passed",
+      "probes": {
+        "landscape": {
+          "width": 1920,
+          "height": 1080,
+          "duration_s": 37.116667,
+          "frame_rate": 60.0,
+          "audio_start_s": 0.0,
+          "video_start_s": 0.0
+        },
+        "shorts": {
+          "width": 1080,
+          "height": 1920,
+          "duration_s": 37.116667,
+          "frame_rate": 60.0,
+          "audio_start_s": 0.0,
+          "video_start_s": 0.0
+        }
+      },
+      "visual_qa": {
+        "status": "passed",
+        "review_origin": "assistant_visual_review",
+        "frames_reviewed": 4,
+        "landscape": "Large bold pale-pink text with dark outline remains readable at 10s and 21.5s. Full frame, face, chat and set list are visible. Text sits below the face in two lines.",
+        "shorts": "The sharp complete source frame is centered above large two-line captions. A blurred background fills the portrait canvas. At 10s the question is legible and does not cover the creator face. Right and bottom safe space is present.",
+        "scope": "Staticvisualcomposition andlegibility checks only; not humanbilingual validation orwholevideo timingreview."
+      },
+      "readability_warnings": {
+        "landscape": {
+          "reading_speed": 2,
+          "layout": 0,
+          "invalid_interval": 0,
+          "overlap": 0,
+          "empty_text": 0,
+          "too_short": 0
+        },
+        "shorts": {
+          "reading_speed": 4,
+          "layout": 0,
+          "invalid_interval": 0,
+          "overlap": 0,
+          "empty_text": 0,
+          "too_short": 1
+        }
+      },
+      "note": "covers delivered story 01 (pilot M2 export, 2 files): probe dims/fps/duration within 0.1 s/codecs and 4 assistant-reviewed frames"
+    },
+    "delivered_summary": {
+      "files": 18,
+      "all_bytes_match_manifest": true,
+      "all_manifest_hashes_match_export_metadata": true,
+      "all_ass_hashes_match_export_metadata": true,
+      "all_ass_event_counts_equal_quality_report_cue_counts": true,
+      "ass_events_new_16_landscape": 160,
+      "ass_events_new_16_vertical": 165,
+      "ass_events_all_18_landscape": 171,
+      "ass_events_all_18_vertical": 181
+    },
+    "check_matrix": [
+      {
+        "check": "file integrity (SHA-256 vs metadata/manifest)",
+        "kind": "integrity",
+        "who": "script",
+        "coverage": "16 new files (qa.json); all 18 re-verified here",
+        "result": "pass"
+      },
+      {
+        "check": "codecs H.264+AAC, dimensions, 60 fps",
+        "kind": "container",
+        "who": "script (ffprobe)",
+        "coverage": "16 new + 2 pilot (youtube-formats/qa.json); all 18 re-probed in sync_extended.json",
+        "result": "pass"
+      },
+      {
+        "check": "duration vs clip interval",
+        "kind": "container",
+        "who": "script",
+        "coverage": "16 new (|diff| < 0.15 s; max 0.013 s)",
+        "result": "pass"
+      },
+      {
+        "check": "source bounds",
+        "kind": "record-level",
+        "who": "script",
+        "coverage": "metadata start/end == clips.json",
+        "result": "pass"
+      },
+      {
+        "check": "full decode of both streams",
+        "kind": "container",
+        "who": "export pipeline (verify_media) at render time",
+        "coverage": "every rendered output",
+        "result": "recorded pass"
+      },
+      {
+        "check": "reading speed, min duration, layout, overlap",
+        "kind": "formatter heuristic on cue text/timing",
+        "who": "formatter",
+        "coverage": "all cues; pre- and post-edit in this analysis",
+        "result": "warnings counted, not pass/fail"
+      },
+      {
+        "check": "subtitle legibility and composition",
+        "kind": "visual, static",
+        "who": "cloud AI assistant (not human)",
+        "coverage": "32 frames of 16 new files + 4 frames of pilot story",
+        "result": "recorded pass"
+      },
+      {
+        "check": "audio sync vs source",
+        "kind": "signal",
+        "who": "this analysis (script)",
+        "coverage": "24 files, 72 windows (10 distinct audio streams)",
+        "result": "lag 0 samples everywhere"
+      },
+      {
+        "check": "video frame alignment vs source",
+        "kind": "signal",
+        "who": "this analysis (script)",
+        "coverage": "24 files, 72 windows",
+        "result": "best-matching source frame within 6.67 ms of nominal time in all windows (0.0 ms for frame-aligned cuts)"
+      },
+      {
+        "check": "subtitle timing vs speech",
+        "kind": "timing accuracy",
+        "who": "nobody",
+        "coverage": "none (cue times = ASR segment times)",
+        "result": "not evaluated"
+      },
+      {
+        "check": "translation accuracy",
+        "kind": "semantic",
+        "who": "cloud AI assistant, non-blind, text only",
+        "coverage": "160 M1 targets",
+        "result": "70 corrected / 90 retained (edit count, not accuracy)"
+      },
+      {
+        "check": "bilingual readability and comprehension",
+        "kind": "human perception",
+        "who": "nobody",
+        "coverage": "none",
+        "result": "not evaluated"
+      }
+    ]
+  },
+  "task5_media_sync": {
+    "file": "<PROJECT_ROOT>\\outputs\\revision57\\analysis\\A5_delivery_quality\\sync_extended.json",
+    "summary": {
+      "all": {
+        "files": 24,
+        "distinct_decoded_audio_streams": 10,
+        "max_abs_video_start_minus_audio_start_s": 0.016667,
+        "files_with_nonzero_video_start_offset": 6,
+        "windows": 72,
+        "max_abs_lag_s": 0.0,
+        "mean_lag_s": 0.0,
+        "windows_with_nonzero_lag": 0,
+        "windows_abs_lag_gt_1ms": 0,
+        "windows_abs_lag_gt_one_video_frame_16.7ms": 0,
+        "min_peak_correlation": 0.991116,
+        "median_peak_correlation": 0.999787,
+        "windows_peak_below_0.9": 0,
+        "windows_peak_below_0.99": 0
+      },
+      "delivered_18": {
+        "files": 18,
+        "distinct_decoded_audio_streams": 9,
+        "max_abs_video_start_minus_audio_start_s": 0.016667,
+        "files_with_nonzero_video_start_offset": 6,
+        "windows": 54,
+        "max_abs_lag_s": 0.0,
+        "mean_lag_s": 0.0,
+        "windows_with_nonzero_lag": 0,
+        "windows_abs_lag_gt_1ms": 0,
+        "windows_abs_lag_gt_one_video_frame_16.7ms": 0,
+        "min_peak_correlation": 0.991116,
+        "median_peak_correlation": 0.999787,
+        "windows_peak_below_0.9": 0,
+        "windows_peak_below_0.99": 0
+      },
+      "delivered_new_16": {
+        "files": 16,
+        "distinct_decoded_audio_streams": 8,
+        "max_abs_video_start_minus_audio_start_s": 0.016667,
+        "files_with_nonzero_video_start_offset": 6,
+        "windows": 48,
+        "max_abs_lag_s": 0.0,
+        "mean_lag_s": 0.0,
+        "windows_with_nonzero_lag": 0,
+        "windows_abs_lag_gt_1ms": 0,
+        "windows_abs_lag_gt_one_video_frame_16.7ms": 0,
+        "min_peak_correlation": 0.991116,
+        "median_peak_correlation": 0.9998045,
+        "windows_peak_below_0.9": 0,
+        "windows_peak_below_0.99": 0
+      },
+      "pilot_exports_6": {
+        "files": 6,
+        "distinct_decoded_audio_streams": 2,
+        "max_abs_video_start_minus_audio_start_s": 0.0,
+        "files_with_nonzero_video_start_offset": 0,
+        "windows": 18,
+        "max_abs_lag_s": 0.0,
+        "mean_lag_s": 0.0,
+        "windows_with_nonzero_lag": 0,
+        "windows_abs_lag_gt_1ms": 0,
+        "windows_abs_lag_gt_one_video_frame_16.7ms": 0,
+        "min_peak_correlation": 0.993716,
+        "median_peak_correlation": 0.9997780000000001,
+        "windows_peak_below_0.9": 0,
+        "windows_peak_below_0.99": 0
+      },
+      "landscape_delivered": {
+        "files": 9,
+        "distinct_decoded_audio_streams": 9,
+        "max_abs_video_start_minus_audio_start_s": 0.016667,
+        "files_with_nonzero_video_start_offset": 3,
+        "windows": 27,
+        "max_abs_lag_s": 0.0,
+        "mean_lag_s": 0.0,
+        "windows_with_nonzero_lag": 0,
+        "windows_abs_lag_gt_1ms": 0,
+        "windows_abs_lag_gt_one_video_frame_16.7ms": 0,
+        "min_peak_correlation": 0.991116,
+        "median_peak_correlation": 0.999787,
+        "windows_peak_below_0.9": 0,
+        "windows_peak_below_0.99": 0
+      },
+      "shorts_delivered": {
+        "files": 9,
+        "distinct_decoded_audio_streams": 9,
+        "max_abs_video_start_minus_audio_start_s": 0.016667,
+        "files_with_nonzero_video_start_offset": 3,
+        "windows": 27,
+        "max_abs_lag_s": 0.0,
+        "mean_lag_s": 0.0,
+        "windows_with_nonzero_lag": 0,
+        "windows_abs_lag_gt_1ms": 0,
+        "windows_abs_lag_gt_one_video_frame_16.7ms": 0,
+        "min_peak_correlation": 0.991116,
+        "median_peak_correlation": 0.999787,
+        "windows_peak_below_0.9": 0,
+        "windows_peak_below_0.99": 0
+      },
+      "rendered_before_input_seek_change": {
+        "files": 16,
+        "distinct_decoded_audio_streams": 6,
+        "max_abs_video_start_minus_audio_start_s": 0.016667,
+        "files_with_nonzero_video_start_offset": 6,
+        "windows": 48,
+        "max_abs_lag_s": 0.0,
+        "mean_lag_s": 0.0,
+        "windows_with_nonzero_lag": 0,
+        "windows_abs_lag_gt_1ms": 0,
+        "windows_abs_lag_gt_one_video_frame_16.7ms": 0,
+        "min_peak_correlation": 0.991116,
+        "median_peak_correlation": 0.999784,
+        "windows_peak_below_0.9": 0,
+        "windows_peak_below_0.99": 0
+      },
+      "rendered_after_input_seek_change": {
+        "files": 8,
+        "distinct_decoded_audio_streams": 4,
+        "max_abs_video_start_minus_audio_start_s": 0.0,
+        "files_with_nonzero_video_start_offset": 0,
+        "windows": 24,
+        "max_abs_lag_s": 0.0,
+        "mean_lag_s": 0.0,
+        "windows_with_nonzero_lag": 0,
+        "windows_abs_lag_gt_1ms": 0,
+        "windows_abs_lag_gt_one_video_frame_16.7ms": 0,
+        "min_peak_correlation": 0.99478,
+        "median_peak_correlation": 0.999851,
+        "windows_peak_below_0.9": 0,
+        "windows_peak_below_0.99": 0
+      }
+    },
+    "self_test_max_abs_error_samples": 0,
+    "self_test_seek_vs_linear_decode": {
+      "window_s": [
+        305.0,
+        313.0
+      ],
+      "lag_s_seek_vs_linear": 0.0,
+      "peak_correlation": 0.999917,
+      "samples_bit_identical": false
+    },
+    "previous_single_check": {
+      "method": "first 8s source-versus-encoded mono16k waveform FFT correlation",
+      "lag_s": 0.0,
+      "correlation_at_lag": 0.9998140082105184,
+      "source_clip_start_s": 305.0,
+      "source_clip_end_s": 342.11,
+      "not_a_semantic_or_ASR_accuracy_metric": true
+    },
+    "video_frame_alignment_supplementary": {
+      "file": "<PROJECT_ROOT>\\outputs\\revision57\\analysis\\A5_delivery_quality\\video_alignment.json",
+      "summary": {
+        "files": 24,
+        "windows": 72,
+        "windows_distinct_match": 44,
+        "max_abs_delta_ms": 6.67,
+        "windows_abs_delta_le_8.4ms": 72,
+        "windows_abs_delta_le_16.7ms": 72,
+        "windows_abs_delta_gt_16.7ms": 0,
+        "frame_aligned_cut_windows": 36,
+        "frame_aligned_cut_max_abs_delta_ms": 0.0,
+        "delta_ms_values": [
+          -6.7,
+          -3.3,
+          0.0,
+          3.3,
+          6.7
+        ]
+      },
+      "per_story_delta_ms": [
+        [
+          1,
+          0.0,
+          0.0
+        ],
+        [
+          2,
+          0.0,
+          0.0
+        ],
+        [
+          3,
+          0.2,
+          -3.33
+        ],
+        [
+          4,
+          0.2,
+          -3.33
+        ],
+        [
+          5,
+          0.4,
+          -6.67
+        ],
+        [
+          6,
+          0.8,
+          3.33
+        ],
+        [
+          7,
+          0.6,
+          6.67
+        ],
+        [
+          8,
+          0.0,
+          0.0
+        ],
+        [
+          9,
+          0.8,
+          3.33
+        ]
+      ],
+      "interpretation": "Per story the offset is constant across windows and variants and equals the sub-frame position of the cut start on the 60 fps source grid (|delta| < half a frame); no drift, dropped or repeated frames were detected in the sampled windows."
+    }
+  },
+  "task6_chunk_edges": {
+    "file": "<PROJECT_ROOT>\\outputs\\revision57\\analysis\\A5_delivery_quality\\chunk_edges.json",
+    "summary": {
+      "internal_edges": 8,
+      "edges_s": [
+        900.0,
+        1800.0,
+        2700.0,
+        3600.0,
+        4500.0,
+        5400.0,
+        6300.0,
+        7200.0
+      ],
+      "segments_total": 1458,
+      "segments_crossing_any_edge": 0,
+      "max_overlap_across_edge_s": 0.0,
+      "edges_with_exact_duplicate_text": 0,
+      "max_cross_edge_similarity_ratio": 0.314,
+      "gap_across_edge_s_by_edge": {
+        "900.0": 1.93,
+        "1800.0": 6.11,
+        "2700.0": 9.99,
+        "3600.0": 0.03,
+        "4500.0": 35.94,
+        "5400.0": 76.63,
+        "6300.0": 13.01,
+        "7200.0": 6.57
+      },
+      "min_gap_across_edge_s": 0.03,
+      "max_gap_across_edge_s": 76.63,
+      "edges_with_segment_within_0.25s": 4,
+      "chunk_boundary_review_flags_total": 5,
+      "chunk_boundary_review_flags_by_edge": {
+        "900.0": 1,
+        "1800.0": 0,
+        "2700.0": 0,
+        "3600.0": 2,
+        "4500.0": 0,
+        "5400.0": 0,
+        "6300.0": 1,
+        "7200.0": 1
+      },
+      "delivered_clips_containing_an_edge": 0,
+      "delivered_clips_within_5s_of_an_edge": 1
+    },
+    "note": "The task text lists edges 900..6300 s; chunk 8 starts at 7200 s (duration 226.07 s), so 7200 s is also an internal edge and is included."
+  },
+  "paper_claims_checked": {
+    "landscape_cues": 160,
+    "landscape_reading_speed": 12,
+    "landscape_too_short": 3,
+    "vertical_cues": 165,
+    "vertical_reading_speed": 10,
+    "vertical_too_short": 6,
+    "vertical_estimated_timing": 10,
+    "layout_or_overlap": 0,
+    "pilot_cues_per_mode": 11,
+    "pilot_reading_speed_M0_M1_M2": [
+      1,
+      2,
+      2
+    ],
+    "material_corrections": 70,
+    "retained": 90,
+    "new_video_files_checked": 16,
+    "visual_frames": 32,
+    "sync_lag_s": 0.0,
+    "sync_corr": 0.9998,
+    "chunk_boundary_flags": 5
+  }
+}

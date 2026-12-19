@@ -1,0 +1,33 @@
+flowchart TD
+  A[Local permitted video and metadata] --> B[FFprobe validation and normalized source timeline]
+  B --> C[FFmpeg mono 16 kHz audio for preregistered sample]
+  C --> D[Faster Whisper ASR worker]
+  D --> E[Japanese transcript with stable segment IDs]
+  E --> F[Chunk summaries with evidence IDs]
+  E --> G[ID based highlight selection and validation]
+  G --> H[Frozen clip manifest]
+  E --> I[M0 target only]
+  E --> J[M1 target and neighboring ASR context]
+  E --> K[M2 target and context and frozen glossary]
+  H --> I
+  H --> J
+  H --> K
+  L[Development curated glossary with provenance] --> K
+  I --> M[Validated raw translations and request logs]
+  J --> M
+  K --> M
+  M --> N[Shared subtitle formatter with estimated subcue timing]
+  N --> O[SRT ASS and source media render]
+  B --> O
+  M --> P[Automatic output evaluation]
+  Q[Independent bilingual references and blinded human ratings] --> P
+  O --> P
+  P --> R[Metrics runtime errors and measured figures]
+  E --> S[Human review stored separately]
+  O --> S
+  S --> T[Edited export]
+  U[Atomic cache digest config provenance and stage status] -.-> D
+  U -.-> F
+  U -.-> G
+  U -.-> M
+  U -.-> O

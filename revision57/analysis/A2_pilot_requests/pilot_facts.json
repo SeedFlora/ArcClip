@@ -1,0 +1,450 @@
+{
+  "script": "<PROJECT_ROOT>/outputs/revision57/analysis/A2_pilot_requests/pilot_facts.py",
+  "generated_utc": "2026-11-07T17:09:50Z",
+  "python": "3.11.16",
+  "root": "<PROJECT_ROOT>",
+  "read_only_inputs": true,
+  "task": "TASK 4 - pilot sample facts used in the paper (main.tex Sections 2.7 and 3.1, Table 2)",
+  "vtubeclip_importable": true,
+  "mode_stats": {
+    "M0": {
+      "requests": 11,
+      "mean_prompt_eval_count": 291.55,
+      "sum_prompt_eval_count": 3207,
+      "mean_eval_count": 51.91,
+      "sum_eval_count": 571,
+      "median_latency_s": 1.8982,
+      "median_ollama_total_s": 1.8967,
+      "failed_requests": 0
+    },
+    "M1": {
+      "requests": 11,
+      "mean_prompt_eval_count": 593.27,
+      "sum_prompt_eval_count": 6526,
+      "mean_eval_count": 52.18,
+      "sum_eval_count": 574,
+      "median_latency_s": 1.2153,
+      "median_ollama_total_s": 1.2154,
+      "failed_requests": 0
+    },
+    "M2_final": {
+      "requests": 11,
+      "mean_prompt_eval_count": 709.27,
+      "sum_prompt_eval_count": 7802,
+      "mean_eval_count": 51.91,
+      "sum_eval_count": 571,
+      "median_latency_s": 1.1372,
+      "median_ollama_total_s": 1.1363,
+      "failed_requests": 0
+    },
+    "M2_initial": {
+      "requests": 11,
+      "mean_prompt_eval_count": 705.27,
+      "sum_prompt_eval_count": 7758,
+      "mean_eval_count": 57.27,
+      "sum_eval_count": 630,
+      "median_latency_s": 1.1324,
+      "median_ollama_total_s": 1.131,
+      "failed_requests": 0
+    }
+  },
+  "facts": [
+    {
+      "topic": "ASR wall time",
+      "paper_claim": "ASR took 24.2 s",
+      "value_from_files": {
+        "duration_s": 24.19668709999678,
+        "rounded": 24.2,
+        "worker_wall_duration_s": 24.12697570000455,
+        "worker_inference_s": 17.051766299999144
+      },
+      "status": "confirmed",
+      "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/runtime.jsonl line 4 :: duration_s; <PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/transcript.json :: metadata.wall_duration_s, metadata.chunks[0].inference_s",
+      "note": "A preceding ASR attempt failed (runtime.jsonl line 2, 7.9 s, 'ASR worker failed with exit 1'); its stderr.log was overwritten by the successful retry in the same worker-job folder, so the cause is not recoverable."
+    },
+    {
+      "topic": "ASR model load",
+      "paper_claim": "including 3.9 s of model loading",
+      "value_from_files": {
+        "model_load_s": 3.895138100000622,
+        "rounded": 3.9
+      },
+      "status": "confirmed",
+      "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/runtime.jsonl line 4 :: model_load_s; transcript.json :: metadata.chunks[0].model_load_s = 3.895138100000622"
+    },
+    {
+      "topic": "ASR RTF",
+      "paper_claim": "RTF 0.081",
+      "value_from_files": {
+        "rtf": 0.08065562366665593,
+        "rounded": 0.081,
+        "recomputed": 0.0807,
+        "processed_audio_s": 300.0
+      },
+      "status": "confirmed",
+      "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/runtime.jsonl line 4 :: rtf = duration_s / processed_audio_s"
+    },
+    {
+      "topic": "ASR segments and no-speech flags",
+      "paper_claim": "74 segments, 22 of which carried the no-speech flag",
+      "value_from_files": {
+        "segments": 74,
+        "flagged_high_no_speech": 22,
+        "distinct_flag_types": [
+          "high_no_speech_indicator"
+        ],
+        "min_no_speech_prob_flagged": 0.810546875,
+        "max_no_speech_prob_unflagged": 0.468017578125,
+        "threshold_in_code": ">= 0.6 (src/vtubeclip/asr.py line 166)",
+        "time_range_s": [
+          300.24,
+          599.98
+        ]
+      },
+      "status": "confirmed",
+      "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/transcript.json :: segments[].review_flags, segments[].no_speech_prob"
+    },
+    {
+      "topic": "summary first attempt",
+      "paper_claim": "a first attempt had failed on three truncated responses and was recorded as a failure",
+      "value_from_files": {
+        "request": "summary-chunk-0",
+        "request_start_utc": "2026-10-01T17:02:45.144961Z",
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "failed",
+            "error": "ValueError: incomplete/truncated response",
+            "done_reason": "length",
+            "prompt_eval_count": 3565,
+            "eval_count": 531,
+            "prompt_plus_output_tokens": 4096,
+            "num_ctx": 4096,
+            "num_predict": 1024,
+            "record_has_token_estimator_field": false
+          },
+          {
+            "attempt": 2,
+            "status": "failed",
+            "error": "ValueError: incomplete/truncated response",
+            "done_reason": "length",
+            "prompt_eval_count": 3588,
+            "eval_count": 508,
+            "prompt_plus_output_tokens": 4096,
+            "num_ctx": 4096,
+            "num_predict": 1024,
+            "record_has_token_estimator_field": false
+          },
+          {
+            "attempt": 3,
+            "status": "failed",
+            "error": "ValueError: incomplete/truncated response",
+            "done_reason": "length",
+            "prompt_eval_count": 3588,
+            "eval_count": 508,
+            "prompt_plus_output_tokens": 4096,
+            "num_ctx": 4096,
+            "num_predict": 1024,
+            "record_has_token_estimator_field": false
+          }
+        ],
+        "runtime_row": {
+          "status": "failed",
+          "error": "LLMError: Request summary-chunk-0 failed after 3 attempts: ValueError: incomplete/truncated response. Needs review; no substitute output created.",
+          "llm_requests_total(attempts)": 3,
+          "failed_attempts": 3
+        }
+      },
+      "status": "confirmed_with_nuance",
+      "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/baa56485102088a5-1790874165144961400-2/attempt-1..3.json :: raw_response.done_reason, ollama_runtime; <PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/runtime.jsonl line 5",
+      "note": "One logical request (summary-chunk-0) with 3 attempts; every response stopped with done_reason 'length' because prompt + output reached num_ctx ([4096] of 4096) while num_predict (1024) was not reached. These records lack the token_estimator field written by later code (has field: [False, False, False]); the successful run that followed used 2 chunk requests with prompts of [1988, 1939] tokens plus one merge request."
+    },
+    {
+      "topic": "summary content",
+      "paper_claim": "The summary contained three points whose five evidence identifiers all exist in the transcript",
+      "value_from_files": {
+        "points": 3,
+        "evidence_ids": 5,
+        "distinct_evidence_ids": 5,
+        "all_exist_in_transcript": true,
+        "successful_run_requests": [
+          "summary-chunk-0",
+          "summary-chunk-1",
+          "summary-merge-0-0"
+        ],
+        "successful_run_prompt_tokens": [
+          1988,
+          1939,
+          702
+        ],
+        "runtime_row": "line 8: status completed, requests_total 3, failed 0"
+      },
+      "status": "confirmed",
+      "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/summary.json :: points[].evidence_segment_ids; <PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/runtime.jsonl line 8",
+      "note": "ID existence only; support of each point by its cited segments was not judged."
+    },
+    {
+      "topic": "selected clip",
+      "paper_claim": "its top-ranked 7.0 s exchange became a 37.11 s clip of 11 target segments, which all three modes translated",
+      "value_from_files": {
+        "model_span": "s0000004-s0000005",
+        "model_span_s": [
+          314.39,
+          321.39
+        ],
+        "model_span_duration_s": 7.0,
+        "clip_s": [
+          305.0,
+          342.11
+        ],
+        "clip_duration_s": 37.11,
+        "clip_segments": 11,
+        "summed_target_segment_duration_s": 35.39,
+        "top_k": 1
+      },
+      "status": "confirmed",
+      "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/clips.json; <PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/73ed8e1d459501b5-1790874620305751900-5/attempt-1.json :: validated_response.candidates[1]; <PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/transcript.json",
+      "note": "See selector_versions.json for the padding reproduction."
+    },
+    {
+      "topic": "mean prompt tokens per mode",
+      "paper_claim": "291.5 / 593.3 / 709.3",
+      "value_from_files": {
+        "M0": 291.55,
+        "M1": 593.27,
+        "M2_final": 709.27,
+        "M2_initial": 705.27
+      },
+      "status": "confirmed",
+      "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/*/attempt-1.json :: ollama_runtime.prompt_eval_count, ollama_runtime.eval_count, latency_s (request_id 'translation-<mode>-...'; M2 = repeat run after the glossary repair)",
+      "note": "Ratios M1/M0 = 2.035, M2/M0 = 2.433, M2-M1 = 116.0 tokens. These are Ollama's full prompt token counts (system prompt + payload), not only new tokens: llama-server reused a cached prefix (260 tokens for M1) but Ollama still reports the whole prompt."
+    },
+    {
+      "topic": "mean output tokens per mode",
+      "paper_claim": "51.9 / 52.2 / 51.9",
+      "value_from_files": {
+        "M0": 51.91,
+        "M1": 52.18,
+        "M2_final": 51.91,
+        "M2_initial": 57.27
+      },
+      "status": "confirmed",
+      "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/*/attempt-1.json :: ollama_runtime.prompt_eval_count, ollama_runtime.eval_count, latency_s (request_id 'translation-<mode>-...'; M2 = repeat run after the glossary repair)",
+      "note": "Output tokens include the JSON wrapper and the repeated segment ID, so they are not an English length measure."
+    },
+    {
+      "topic": "median latency per mode",
+      "paper_claim": "1.90 / 1.22 / 1.14 s",
+      "value_from_files": {
+        "M0": 1.8982,
+        "M1": 1.2153,
+        "M2_final": 1.1372,
+        "M2_initial": 1.1324
+      },
+      "status": "confirmed_with_nuance",
+      "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/*/attempt-1.json :: ollama_runtime.prompt_eval_count, ollama_runtime.eval_count, latency_s (request_id 'translation-<mode>-...'; M2 = repeat run after the glossary repair)",
+      "note": "Values match (client latency_s; Ollama total_duration medians differ by at most 1.5 ms). M0 is slowest although its prompts are the shortest because 7 of its 11 requests decoded below 40 tok/s (median M0 decode 30.0 tok/s vs 67.4 tok/s in final M2) under device contention (see outlier.json); the ordering is not a mode effect."
+    },
+    {
+      "topic": "failed requests per mode",
+      "paper_claim": "Failed requests 0 / 0 / 0",
+      "value_from_files": {
+        "M0": 0,
+        "M1": 0,
+        "M2_final": 0,
+        "M2_initial": 0
+      },
+      "status": "confirmed",
+      "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/*/attempt-1.json :: ollama_runtime.prompt_eval_count, ollama_runtime.eval_count, latency_s (request_id 'translation-<mode>-...'; M2 = repeat run after the glossary repair)"
+    },
+    {
+      "topic": "M1 outlier",
+      "paper_claim": "One M1 request took 134.4 s",
+      "value_from_files": {
+        "segment": "s0000011",
+        "latency_s": 134.4094
+      },
+      "status": "confirmed",
+      "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/e0e63a9449425a7e-1790874672362429000-11/attempt-1.json :: latency_s",
+      "note": "See outlier.json."
+    },
+    {
+      "topic": "reading-speed warnings (pilot, automatic output)",
+      "paper_claim": "1 (9.1%) / 2 (18.2%) / 2 (18.2%); other formatter warnings 0; English cues 11 / 11 / 11",
+      "value_from_files": {
+        "stored_quality_reports": {
+          "M0": {
+            "cue_count": 11,
+            "reading_speed": 1,
+            "reading_speed_pct": 9.09,
+            "other_warnings": {
+              "layout": 0,
+              "invalid_interval": 0,
+              "overlap": 0,
+              "empty_text": 0,
+              "too_short": 0
+            },
+            "cues_flagged_reading_speed": [
+              "s0000009"
+            ],
+            "cue_text_equals_final_translation_file": true,
+            "edits_present": false,
+            "cues_containing_japanese": [],
+            "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/exports/segment/clip-9c2ddfb59d97df48/quality_report.json :: english.warning_counts, english.cues[].flags"
+          },
+          "M1": {
+            "cue_count": 11,
+            "reading_speed": 2,
+            "reading_speed_pct": 18.18,
+            "other_warnings": {
+              "layout": 0,
+              "invalid_interval": 0,
+              "overlap": 0,
+              "empty_text": 0,
+              "too_short": 0
+            },
+            "cues_flagged_reading_speed": [
+              "s0000004",
+              "s0000009"
+            ],
+            "cue_text_equals_final_translation_file": true,
+            "edits_present": false,
+            "cues_containing_japanese": [
+              "s0000006",
+              "s0000011"
+            ],
+            "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/exports/context/clip-9c2ddfb59d97df48/quality_report.json :: english.warning_counts, english.cues[].flags"
+          },
+          "M2": {
+            "cue_count": 11,
+            "reading_speed": 2,
+            "reading_speed_pct": 18.18,
+            "other_warnings": {
+              "layout": 0,
+              "invalid_interval": 0,
+              "overlap": 0,
+              "empty_text": 0,
+              "too_short": 0
+            },
+            "cues_flagged_reading_speed": [
+              "s0000004",
+              "s0000009"
+            ],
+            "cue_text_equals_final_translation_file": true,
+            "edits_present": false,
+            "cues_containing_japanese": [],
+            "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/exports/context_glossary/clip-9c2ddfb59d97df48/quality_report.json :: english.warning_counts, english.cues[].flags"
+          }
+        },
+        "formatter_recomputation": {
+          "method": "vtubeclip.subtitles.build_subtitles(transcript, clip, TranslationSet, SubtitleConfig(config.json subtitle)) on CPU; english.warning_counts",
+          "results": {
+            "M0": {
+              "cue_count": 11,
+              "reading_speed": 1,
+              "layout": 0,
+              "invalid_interval": 0,
+              "overlap": 0,
+              "empty_text": 0,
+              "too_short": 0
+            },
+            "M1": {
+              "cue_count": 11,
+              "reading_speed": 2,
+              "layout": 0,
+              "invalid_interval": 0,
+              "overlap": 0,
+              "empty_text": 0,
+              "too_short": 0
+            },
+            "M2_final": {
+              "cue_count": 11,
+              "reading_speed": 2,
+              "layout": 0,
+              "invalid_interval": 0,
+              "overlap": 0,
+              "empty_text": 0,
+              "too_short": 0
+            },
+            "M2_initial_superseded": {
+              "cue_count": 12,
+              "reading_speed": 5,
+              "layout": 0,
+              "invalid_interval": 0,
+              "overlap": 0,
+              "empty_text": 0,
+              "too_short": 0,
+              "note": "never exported; computed here from the audit records"
+            }
+          },
+          "matches_stored_reports": true
+        }
+      },
+      "status": "confirmed_with_nuance",
+      "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/exports/segment/clip-9c2ddfb59d97df48/quality_report.json :: english.warning_counts, english.cues[].flags; <PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/exports/context/clip-9c2ddfb59d97df48/quality_report.json :: english.warning_counts, english.cues[].flags; <PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/exports/context_glossary/clip-9c2ddfb59d97df48/quality_report.json :: english.warning_counts, english.cues[].flags",
+      "note": "Counts confirmed for the unedited automatic outputs (edits.json empty in all three exports) with the 42-char / 20 cps project settings. Two of the 11 M1 'English' cues are the untranslated Japanese source copied by the model (s0000006, s0000011); the formatter does not check language."
+    },
+    {
+      "topic": "pilot glossary",
+      "paper_claim": "two entries, a technical term from the sample's own ASR and the streamer's name from the file name; the model reported applying no glossary term; only M2 was rerun after the repair",
+      "value_from_files": {
+        "entries": 2,
+        "entity_types": [
+          "term",
+          "name"
+        ],
+        "provenance_fields_mention": [
+          true,
+          true
+        ],
+        "M2_outputs_with_applied_terms": 0,
+        "M2_outputs_checked": 22,
+        "modes_rerun_after_repair": [
+          "M2"
+        ]
+      },
+      "status": "confirmed",
+      "source": "<PROJECT_ROOT>/outputs/pilot/glossary.csv (columns entity_type, provenance; names not reproduced); audit records :: validated_response.applied_glossary_terms; reconciliation.json :: glossary_repair_timeline"
+    },
+    {
+      "topic": "repaired glossary adds about 116 tokens",
+      "paper_claim": "the repaired glossary added about 116 tokens",
+      "value_from_files": {
+        "M2_final_minus_M1_mean_prompt_tokens": 116.0,
+        "M2_initial_minus_M1": 112.0
+      },
+      "status": "confirmed",
+      "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/*/attempt-1.json :: ollama_runtime.prompt_eval_count, ollama_runtime.eval_count, latency_s (request_id 'translation-<mode>-...'; M2 = repeat run after the glossary repair)"
+    },
+    {
+      "topic": "audio sync check",
+      "paper_claim": "lag of 0.0 s and a correlation of 0.9998 over the first 8 s",
+      "value_from_files": {
+        "lag_s": 0.0,
+        "correlation_at_lag": 0.9998140082105184,
+        "method": "first 8s source-versus-encoded mono16k waveform FFT correlation"
+      },
+      "status": "confirmed",
+      "source": "<PROJECT_ROOT>/outputs/validation/real_audio_sync.json :: lag_s, correlation_at_lag"
+    },
+    {
+      "topic": "pilot environment",
+      "paper_claim": "Python 3.11, RTX 3070 Ti Laptop GPU 8 GB, faster-whisper 1.2.1, Ollama 0.31.2, Qwen3 8B Q4_K_M",
+      "value_from_files": {
+        "python": "3.11.16",
+        "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU, 8192 MiB, 595.79",
+        "faster_whisper": "1.2.1",
+        "ollama": "0.31.2",
+        "model": "qwen3:8b",
+        "quantization": "Q4_K_M",
+        "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+      },
+      "status": "confirmed",
+      "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/environment.json; <PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/llm_model.json"
+    }
+  ],
+  "status_counts": {
+    "confirmed": 14,
+    "confirmed_with_nuance": 3
+  }
+}

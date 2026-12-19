@@ -1,0 +1,9 @@
+{
+    "cpu":  "12th Gen Intel(R) Core(TM) i7-12700H",
+    "cores":  14,
+    "logical":  20,
+    "ram_gib":  31.7,
+    "gpu":  "NVIDIA GeForce RTX 3070 Ti Laptop GPU, 8192 MiB, 595.79",
+    "os":  "Microsoft Windows 11 Home Single Language",
+    "recorded":  "2026-11-08"
+}

@@ -1,0 +1,14 @@
+profile: cpu
+research: false
+asr:
+  model: medium
+  device: cpu
+  compute_type: int8
+  local_files_only: true
+llm:
+  model: qwen3:4b
+  num_ctx: 2048
+  temperature: 0
+  seed: 42
+  think: false
+

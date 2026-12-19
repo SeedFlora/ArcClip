@@ -1,0 +1,30 @@
+profile: laptop
+research: false
+asr:
+  model: medium
+  device: cuda
+  compute_type: int8_float16
+  language: ja
+  task: transcribe
+  beam_size: 5
+  vad_filter: true
+  word_timestamps: true
+  chunk_seconds: 900
+  local_files_only: true
+  download_root: models/asr
+llm:
+  model: qwen3:8b
+  num_ctx: 4096
+  temperature: 0
+  seed: 42
+  think: false
+  retries: 2
+  timeout_s: 300
+highlight:
+  top_k: 3
+  min_seconds: 30
+  max_seconds: 90
+  padding_segments: 1
+context_before: 3
+context_after: 3
+

@@ -1,0 +1,1020 @@
+{
+  "script": "<PROJECT_ROOT>\\outputs\\revision57\\analysis\\A5_delivery_quality\\a5_delivery_checks.py",
+  "scripted_check_16_new_files": {
+    "script": "<PROJECT_ROOT>\\outputs\\validation\\qa_more_creator_exports.py",
+    "script_sha256": "c7fc7a28e00a44a70a280b0a12c30772a8a1bbfe32ff81e8781fa31d79d15175",
+    "result_file": "<PROJECT_ROOT>\\outputs\\validation\\more-creator-media\\qa.json",
+    "status": "passed",
+    "checked_at_utc": "2026-10-02T05:30:08.870820+00:00",
+    "recorded_scope": "Integrity, dimensions, codecs, frame rate, bounds and reviewed posting. Visual inspection follows separately; this is not a translation benchmark.",
+    "files_checked": 16,
+    "stories": 8,
+    "asserts": [
+      {
+        "line": 16,
+        "code": "assert len(clips) == 8",
+        "class": "scope",
+        "meaning": "exactly eight new stories are checked"
+      },
+      {
+        "line": 25,
+        "code": "assert all(posting[k] == expected[k] for k in ('title_id', 'caption_id', 'essence_id', 'evidence_segment_ids'))",
+        "class": "posting_text_provenance",
+        "meaning": "posting title/caption/essence/evidence IDs equal the stored editorial review"
+      },
+      {
+        "line": 26,
+        "code": "assert posting['needs_review'] is True",
+        "class": "review_state",
+        "meaning": "posting draft still marked needs_review"
+      },
+      {
+        "line": 27,
+        "code": "assert not posting['stale_warnings'], posting['stale_warnings']",
+        "class": "review_state",
+        "meaning": "no stale-evidence warnings on the posting draft"
+      },
+      {
+        "line": 28,
+        "code": "assert metadata['clip']['start_s'] == clip['start_s']",
+        "class": "source_bounds_record",
+        "meaning": "export metadata start equals clips.json start (record-level, not a media comparison)"
+      },
+      {
+        "line": 29,
+        "code": "assert metadata['clip']['end_s'] == clip['end_s']",
+        "class": "source_bounds_record",
+        "meaning": "export metadata end equals clips.json end (record-level)"
+      },
+      {
+        "line": 31,
+        "code": "assert file_sha256(folder / name) == digest, name",
+        "class": "file_integrity_hash",
+        "meaning": "every file listed in metadata output_sha256 (MP4s, ASS/SRT, quality reports, translations, posting files) matches its recorded SHA-256"
+      },
+      {
+        "line": 35,
+        "code": "assert variant['status'] == 'completed'",
+        "class": "render_status",
+        "meaning": "both YouTube variants recorded as completed"
+      },
+      {
+        "line": 38,
+        "code": "assert (probe['width'],probe['height']) == dimensions",
+        "class": "container_dimensions",
+        "meaning": "1920x1080 landscape / 1080x1920 vertical"
+      },
+      {
+        "line": 39,
+        "code": "assert probe['frame_rate'] == 60",
+        "class": "container_frame_rate",
+        "meaning": "60 fps"
+      },
+      {
+        "line": 40,
+        "code": "assert abs(probe['duration_s']-(clip['end_s']-clip['start_s'])) < 0.15",
+        "class": "container_duration",
+        "meaning": "probed duration within 0.15 s of the clip interval length"
+      },
+      {
+        "line": 41,
+        "code": "assert {stream['codec_name'] for stream in probe['streams']} == {'h264','aac'}",
+        "class": "codecs",
+        "meaning": "streams are exactly H.264 video + AAC audio"
+      },
+      {
+        "line": 42,
+        "code": "assert variant['subtitle_font_size'] == font",
+        "class": "subtitle_style_record",
+        "meaning": "recorded subtitle font size 60 px / 72 px"
+      }
+    ],
+    "uses_probe_media_only_for_media": true,
+    "full_decode_in_this_script": false,
+    "full_decode_note": "a full decode of both streams ran at render time inside export (media.verify_media), not in this QA script",
+    "frames_extracted_not_inspected_by_script": 32,
+    "frame_rule": "per variant, midpoints of the cue closest to 4.0 s and the cue closest to 65% of the clip duration (PNG files in more-creator-media/)",
+    "max_abs_probe_duration_minus_interval_s": 0.013334,
+    "per_variant": [
+      {
+        "clip_id": "clip-20fea4ac5fc44118",
+        "variant": "landscape",
+        "probe": {
+          "width": 1920,
+          "height": 1080,
+          "duration_s": 40.8,
+          "frame_rate": 60.0
+        },
+        "nominal_s": 40.79,
+        "abs_duration_diff_s": 0.01,
+        "frames_extracted": 2
+      },
+      {
+        "clip_id": "clip-20fea4ac5fc44118",
+        "variant": "shorts",
+        "probe": {
+          "width": 1080,
+          "height": 1920,
+          "duration_s": 40.8,
+          "frame_rate": 60.0
+        },
+        "nominal_s": 40.79,
+        "abs_duration_diff_s": 0.01,
+        "frames_extracted": 2
+      },
+      {
+        "clip_id": "clip-dba963507d5396cc",
+        "variant": "landscape",
+        "probe": {
+          "width": 1920,
+          "height": 1080,
+          "duration_s": 38.65,
+          "frame_rate": 60.0
+        },
+        "nominal_s": 38.65,
+        "abs_duration_diff_s": 0.0,
+        "frames_extracted": 2
+      },
+      {
+        "clip_id": "clip-dba963507d5396cc",
+        "variant": "shorts",
+        "probe": {
+          "width": 1080,
+          "height": 1920,
+          "duration_s": 38.65,
+          "frame_rate": 60.0
+        },
+        "nominal_s": 38.65,
+        "abs_duration_diff_s": 0.0,
+        "frames_extracted": 2
+      },
+      {
+        "clip_id": "clip-392e42bdf024f65d",
+        "variant": "landscape",
+        "probe": {
+          "width": 1920,
+          "height": 1080,
+          "duration_s": 62.983334,
+          "frame_rate": 60.0
+        },
+        "nominal_s": 62.98,
+        "abs_duration_diff_s": 0.003334,
+        "frames_extracted": 2
+      },
+      {
+        "clip_id": "clip-392e42bdf024f65d",
+        "variant": "shorts",
+        "probe": {
+          "width": 1080,
+          "height": 1920,
+          "duration_s": 62.983334,
+          "frame_rate": 60.0
+        },
+        "nominal_s": 62.98,
+        "abs_duration_diff_s": 0.003334,
+        "frames_extracted": 2
+      },
+      {
+        "clip_id": "clip-578c9bebed35613e",
+        "variant": "landscape",
+        "probe": {
+          "width": 1920,
+          "height": 1080,
+          "duration_s": 48.033333999999996,
+          "frame_rate": 60.0
+        },
+        "nominal_s": 48.02,
+        "abs_duration_diff_s": 0.013334,
+        "frames_extracted": 2
+      },
+      {
+        "clip_id": "clip-578c9bebed35613e",
+        "variant": "shorts",
+        "probe": {
+          "width": 1080,
+          "height": 1920,
+          "duration_s": 48.033333999999996,
+          "frame_rate": 60.0
+        },
+        "nominal_s": 48.02,
+        "abs_duration_diff_s": 0.013334,
+        "frames_extracted": 2
+      },
+      {
+        "clip_id": "clip-6cd35422cf2b54e6",
+        "variant": "landscape",
+        "probe": {
+          "width": 1920,
+          "height": 1080,
+          "duration_s": 33.316667,
+          "frame_rate": 60.0
+        },
+        "nominal_s": 33.31,
+        "abs_duration_diff_s": 0.006667,
+        "frames_extracted": 2
+      },
+      {
+        "clip_id": "clip-6cd35422cf2b54e6",
+        "variant": "shorts",
+        "probe": {
+          "width": 1080,
+          "height": 1920,
+          "duration_s": 33.316667,
+          "frame_rate": 60.0
+        },
+        "nominal_s": 33.31,
+        "abs_duration_diff_s": 0.006667,
+        "frames_extracted": 2
+      },
+      {
+        "clip_id": "clip-8434102adf5ac0f7",
+        "variant": "landscape",
+        "probe": {
+          "width": 1920,
+          "height": 1080,
+          "duration_s": 69.42,
+          "frame_rate": 60.0
+        },
+        "nominal_s": 69.42,
+        "abs_duration_diff_s": 0.0,
+        "frames_extracted": 2
+      },
+      {
+        "clip_id": "clip-8434102adf5ac0f7",
+        "variant": "shorts",
+        "probe": {
+          "width": 1080,
+          "height": 1920,
+          "duration_s": 69.42,
+          "frame_rate": 60.0
+        },
+        "nominal_s": 69.42,
+        "abs_duration_diff_s": 0.0,
+        "frames_extracted": 2
+      },
+      {
+        "clip_id": "clip-4e4915601e3478cd",
+        "variant": "landscape",
+        "probe": {
+          "width": 1920,
+          "height": 1080,
+          "duration_s": 87.8,
+          "frame_rate": 60.0
+        },
+        "nominal_s": 87.79,
+        "abs_duration_diff_s": 0.01,
+        "frames_extracted": 2
+      },
+      {
+        "clip_id": "clip-4e4915601e3478cd",
+        "variant": "shorts",
+        "probe": {
+          "width": 1080,
+          "height": 1920,
+          "duration_s": 87.8,
+          "frame_rate": 60.0
+        },
+        "nominal_s": 87.79,
+        "abs_duration_diff_s": 0.01,
+        "frames_extracted": 2
+      },
+      {
+        "clip_id": "clip-49dc474c362362cc",
+        "variant": "landscape",
+        "probe": {
+          "width": 1920,
+          "height": 1080,
+          "duration_s": 64.0,
+          "frame_rate": 60.0
+        },
+        "nominal_s": 63.99,
+        "abs_duration_diff_s": 0.01,
+        "frames_extracted": 2
+      },
+      {
+        "clip_id": "clip-49dc474c362362cc",
+        "variant": "shorts",
+        "probe": {
+          "width": 1080,
+          "height": 1920,
+          "duration_s": 64.0,
+          "frame_rate": 60.0
+        },
+        "nominal_s": 63.99,
+        "abs_duration_diff_s": 0.01,
+        "frames_extracted": 2
+      }
+    ],
+    "not_checked": [
+      "whether burned-in subtitle pixels match the reviewed text (only the ASS file hash and sampled frames)",
+      "audio/video synchronisation inside the file and against the source (no correlation or frame alignment in this script)",
+      "subtitle timing relative to actual speech onsets/offsets (cue times are ASR segment times; no forced alignment or human timing review)",
+      "reading speed, minimum duration, layout (recorded separately by the formatter quality reports, not asserted here)",
+      "translation accuracy, bilingual readability, comprehension by viewers (no human bilingual reviewer or viewer study)",
+      "whether the clip interval contains the story evidence (checked elsewhere at record level only: more-clips-review-application-qa.json)",
+      "loudness, clipping or audio quality",
+      "the delivered copies in outputs/deliveries (the script hashes the export folder; delivery copies were hashed by package_creator_youtube.py)"
+    ]
+  },
+  "visual_check_32_frames": {
+    "file": "<PROJECT_ROOT>\\outputs\\validation\\more-creator-visual-agent\\visual-review.json",
+    "performed_by": "assistant_manual_image_inspection",
+    "performed_by_plain": "the cloud AI assistant inspecting extracted PNG frames (observations passed as text to record_review.py); no human viewer",
+    "model_calls_by_project_pipeline": false,
+    "status": "complete_sampled_composition_and_legibility_passed",
+    "reviewed_clip_count": 8,
+    "reviewed_variant_count": 16,
+    "reviewed_frame_count": 32,
+    "frames_per_variant": 2,
+    "frame_selection_rule": "extract_ready.py: per variant, the first cue lasting >= 0.7 s that is not the longest, and the cue with the longest line; sampled at the cue midpoint (cues < 0.35 s ignored)",
+    "recorded_scope": "Composition, subtitle legibility and source-frame retention on sampled actual burned-subtitle images only.",
+    "recorded_limits": [
+      "Static sampled frames do not validate full-video playback, subtitle reading speed, audio or semantics.",
+      "ASR and translation uncertainty remains; this visual inspection is not a human bilingual reference.",
+      "Shorts preserves the full wide frame, so source chat is scaled down together with the avatar."
+    ],
+    "frames_manifest_scope": "Actual burned-subtitle frame composition and legibility only; no semantic, audio or human bilingual validation.",
+    "all_frame_image_hashes_still_match": true,
+    "frames": [
+      {
+        "clip_id": "clip-20fea4ac5fc44118",
+        "variant": "landscape",
+        "sample_time_s": 1.095,
+        "cue_interval_s": [
+          0.0,
+          2.19
+        ],
+        "cue_lines": 1,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-20fea4ac5fc44118",
+        "variant": "landscape",
+        "sample_time_s": 30.25,
+        "cue_interval_s": [
+          28.85,
+          31.65
+        ],
+        "cue_lines": 2,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-20fea4ac5fc44118",
+        "variant": "shorts",
+        "sample_time_s": 1.095,
+        "cue_interval_s": [
+          0.0,
+          2.19
+        ],
+        "cue_lines": 2,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-20fea4ac5fc44118",
+        "variant": "shorts",
+        "sample_time_s": 4.7,
+        "cue_interval_s": [
+          4.13,
+          5.27
+        ],
+        "cue_lines": 1,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-dba963507d5396cc",
+        "variant": "landscape",
+        "sample_time_s": 0.98,
+        "cue_interval_s": [
+          0.0,
+          1.96
+        ],
+        "cue_lines": 1,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-dba963507d5396cc",
+        "variant": "landscape",
+        "sample_time_s": 24.79,
+        "cue_interval_s": [
+          23.21,
+          26.37
+        ],
+        "cue_lines": 1,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-dba963507d5396cc",
+        "variant": "shorts",
+        "sample_time_s": 0.98,
+        "cue_interval_s": [
+          0.0,
+          1.96
+        ],
+        "cue_lines": 1,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-dba963507d5396cc",
+        "variant": "shorts",
+        "sample_time_s": 24.79,
+        "cue_interval_s": [
+          23.21,
+          26.37
+        ],
+        "cue_lines": 2,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-392e42bdf024f65d",
+        "variant": "landscape",
+        "sample_time_s": 0.93,
+        "cue_interval_s": [
+          0.0,
+          1.86
+        ],
+        "cue_lines": 1,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-392e42bdf024f65d",
+        "variant": "landscape",
+        "sample_time_s": 50.86,
+        "cue_interval_s": [
+          49.84,
+          51.88
+        ],
+        "cue_lines": 1,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-392e42bdf024f65d",
+        "variant": "shorts",
+        "sample_time_s": 0.93,
+        "cue_interval_s": [
+          0.0,
+          1.86
+        ],
+        "cue_lines": 1,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-392e42bdf024f65d",
+        "variant": "shorts",
+        "sample_time_s": 39.94,
+        "cue_interval_s": [
+          38.93,
+          40.95
+        ],
+        "cue_lines": 2,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-578c9bebed35613e",
+        "variant": "landscape",
+        "sample_time_s": 0.76,
+        "cue_interval_s": [
+          0.0,
+          1.52
+        ],
+        "cue_lines": 1,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-578c9bebed35613e",
+        "variant": "landscape",
+        "sample_time_s": 4.19,
+        "cue_interval_s": [
+          3.08,
+          5.3
+        ],
+        "cue_lines": 1,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-578c9bebed35613e",
+        "variant": "shorts",
+        "sample_time_s": 0.76,
+        "cue_interval_s": [
+          0.0,
+          1.52
+        ],
+        "cue_lines": 1,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-578c9bebed35613e",
+        "variant": "shorts",
+        "sample_time_s": 25.3,
+        "cue_interval_s": [
+          24.48,
+          26.12
+        ],
+        "cue_lines": 1,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-6cd35422cf2b54e6",
+        "variant": "landscape",
+        "sample_time_s": 0.82,
+        "cue_interval_s": [
+          0.0,
+          1.64
+        ],
+        "cue_lines": 1,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-6cd35422cf2b54e6",
+        "variant": "landscape",
+        "sample_time_s": 18.49,
+        "cue_interval_s": [
+          16.73,
+          20.25
+        ],
+        "cue_lines": 2,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-6cd35422cf2b54e6",
+        "variant": "shorts",
+        "sample_time_s": 0.82,
+        "cue_interval_s": [
+          0.0,
+          1.64
+        ],
+        "cue_lines": 1,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-6cd35422cf2b54e6",
+        "variant": "shorts",
+        "sample_time_s": 31.38,
+        "cue_interval_s": [
+          30.75,
+          32.01
+        ],
+        "cue_lines": 2,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-8434102adf5ac0f7",
+        "variant": "landscape",
+        "sample_time_s": 1.26,
+        "cue_interval_s": [
+          0.0,
+          2.52
+        ],
+        "cue_lines": 1,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-8434102adf5ac0f7",
+        "variant": "landscape",
+        "sample_time_s": 4.02,
+        "cue_interval_s": [
+          2.52,
+          5.52
+        ],
+        "cue_lines": 2,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-8434102adf5ac0f7",
+        "variant": "shorts",
+        "sample_time_s": 1.26,
+        "cue_interval_s": [
+          0.0,
+          2.52
+        ],
+        "cue_lines": 2,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-8434102adf5ac0f7",
+        "variant": "shorts",
+        "sample_time_s": 3.845,
+        "cue_interval_s": [
+          2.52,
+          5.17
+        ],
+        "cue_lines": 2,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-4e4915601e3478cd",
+        "variant": "landscape",
+        "sample_time_s": 1.75,
+        "cue_interval_s": [
+          0.0,
+          3.5
+        ],
+        "cue_lines": 1,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-4e4915601e3478cd",
+        "variant": "landscape",
+        "sample_time_s": 85.35,
+        "cue_interval_s": [
+          84.27,
+          86.43
+        ],
+        "cue_lines": 1,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-4e4915601e3478cd",
+        "variant": "shorts",
+        "sample_time_s": 1.75,
+        "cue_interval_s": [
+          0.0,
+          3.5
+        ],
+        "cue_lines": 2,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-4e4915601e3478cd",
+        "variant": "shorts",
+        "sample_time_s": 85.35,
+        "cue_interval_s": [
+          84.27,
+          86.43
+        ],
+        "cue_lines": 2,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-49dc474c362362cc",
+        "variant": "landscape",
+        "sample_time_s": 1.56,
+        "cue_interval_s": [
+          0.0,
+          3.12
+        ],
+        "cue_lines": 1,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-49dc474c362362cc",
+        "variant": "landscape",
+        "sample_time_s": 9.095,
+        "cue_interval_s": [
+          6.32,
+          11.87
+        ],
+        "cue_lines": 2,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-49dc474c362362cc",
+        "variant": "shorts",
+        "sample_time_s": 1.56,
+        "cue_interval_s": [
+          0.0,
+          3.12
+        ],
+        "cue_lines": 2,
+        "image_sha256_matches": true
+      },
+      {
+        "clip_id": "clip-49dc474c362362cc",
+        "variant": "shorts",
+        "sample_time_s": 21.535,
+        "cue_interval_s": [
+          20.52,
+          22.55
+        ],
+        "cue_lines": 2,
+        "image_sha256_matches": true
+      }
+    ],
+    "covers": [
+      "subtitle legibility (font size, outline, glyph clipping) on still frames",
+      "safe margins",
+      "composition: uncropped source frame, face/chat/set list retained, vertical blur background"
+    ],
+    "does_not_cover": [
+      "playback",
+      "reading speed",
+      "timing against speech",
+      "audio",
+      "translation meaning",
+      "bilingual comprehension"
+    ]
+  },
+  "delivered_pilot_story_smoke_check": {
+    "file": "<PROJECT_ROOT>\\outputs\\validation\\youtube-formats\\qa.json",
+    "status": "passed",
+    "probes": {
+      "landscape": {
+        "width": 1920,
+        "height": 1080,
+        "duration_s": 37.116667,
+        "frame_rate": 60.0,
+        "audio_start_s": 0.0,
+        "video_start_s": 0.0
+      },
+      "shorts": {
+        "width": 1080,
+        "height": 1920,
+        "duration_s": 37.116667,
+        "frame_rate": 60.0,
+        "audio_start_s": 0.0,
+        "video_start_s": 0.0
+      }
+    },
+    "visual_qa": {
+      "status": "passed",
+      "review_origin": "assistant_visual_review",
+      "frames_reviewed": 4,
+      "landscape": "Large bold pale-pink text with dark outline remains readable at 10s and 21.5s. Full frame, face, chat and set list are visible. Text sits below the face in two lines.",
+      "shorts": "The sharp complete source frame is centered above large two-line captions. A blurred background fills the portrait canvas. At 10s the question is legible and does not cover the creator face. Right and bottom safe space is present.",
+      "scope": "Staticvisualcomposition andlegibility checks only; not humanbilingual validation orwholevideo timingreview."
+    },
+    "readability_warnings": {
+      "landscape": {
+        "reading_speed": 2,
+        "layout": 0,
+        "invalid_interval": 0,
+        "overlap": 0,
+        "empty_text": 0,
+        "too_short": 0
+      },
+      "shorts": {
+        "reading_speed": 4,
+        "layout": 0,
+        "invalid_interval": 0,
+        "overlap": 0,
+        "empty_text": 0,
+        "too_short": 1
+      }
+    },
+    "note": "covers delivered story 01 (pilot M2 export, 2 files): probe dims/fps/duration within 0.1 s/codecs and 4 assistant-reviewed frames"
+  },
+  "delivered_files": [
+    {
+      "story_index": 1,
+      "clip_id": "clip-9c2ddfb59d97df48",
+      "variant": "landscape",
+      "origin": "pilot project, M2 (context_glossary) export, Qwen3 8B, automatic text (no edits)",
+      "edited_segments": 0,
+      "file": "outputs/deliveries/<delivery>/video-biasa/<story 01>.mp4",
+      "sha256_actual_equals_manifest": true,
+      "manifest_equals_export_metadata": true,
+      "ass_sha256_equals_export_metadata": true,
+      "ass_dialogue_events": 11,
+      "quality_report_cue_count": 11,
+      "covered_by": "youtube-formats/qa.json (smoke check, 4 frames)"
+    },
+    {
+      "story_index": 1,
+      "clip_id": "clip-9c2ddfb59d97df48",
+      "variant": "shorts",
+      "origin": "pilot project, M2 (context_glossary) export, Qwen3 8B, automatic text (no edits)",
+      "edited_segments": 0,
+      "file": "outputs/deliveries/<delivery>/shorts/<story 01>.mp4",
+      "sha256_actual_equals_manifest": true,
+      "manifest_equals_export_metadata": true,
+      "ass_sha256_equals_export_metadata": true,
+      "ass_dialogue_events": 16,
+      "quality_report_cue_count": 16,
+      "covered_by": "youtube-formats/qa.json (smoke check, 4 frames)"
+    },
+    {
+      "story_index": 2,
+      "clip_id": "clip-20fea4ac5fc44118",
+      "variant": "landscape",
+      "origin": "full-stream project, M1 (context) export with assistant review edits, Qwen3 4B",
+      "edited_segments": 7,
+      "file": "outputs/deliveries/<delivery>/video-biasa/<story 02>.mp4",
+      "sha256_actual_equals_manifest": true,
+      "manifest_equals_export_metadata": true,
+      "ass_sha256_equals_export_metadata": true,
+      "ass_dialogue_events": 13,
+      "quality_report_cue_count": 13,
+      "covered_by": "more-creator-media/qa.json + visual-review.json"
+    },
+    {
+      "story_index": 2,
+      "clip_id": "clip-20fea4ac5fc44118",
+      "variant": "shorts",
+      "origin": "full-stream project, M1 (context) export with assistant review edits, Qwen3 4B",
+      "edited_segments": 7,
+      "file": "outputs/deliveries/<delivery>/shorts/<story 02>.mp4",
+      "sha256_actual_equals_manifest": true,
+      "manifest_equals_export_metadata": true,
+      "ass_sha256_equals_export_metadata": true,
+      "ass_dialogue_events": 13,
+      "quality_report_cue_count": 13,
+      "covered_by": "more-creator-media/qa.json + visual-review.json"
+    },
+    {
+      "story_index": 3,
+      "clip_id": "clip-dba963507d5396cc",
+      "variant": "landscape",
+      "origin": "full-stream project, M1 (context) export with assistant review edits, Qwen3 4B",
+      "edited_segments": 4,
+      "file": "outputs/deliveries/<delivery>/video-biasa/<story 03>.mp4",
+      "sha256_actual_equals_manifest": true,
+      "manifest_equals_export_metadata": true,
+      "ass_sha256_equals_export_metadata": true,
+      "ass_dialogue_events": 15,
+      "quality_report_cue_count": 15,
+      "covered_by": "more-creator-media/qa.json + visual-review.json"
+    },
+    {
+      "story_index": 3,
+      "clip_id": "clip-dba963507d5396cc",
+      "variant": "shorts",
+      "origin": "full-stream project, M1 (context) export with assistant review edits, Qwen3 4B",
+      "edited_segments": 4,
+      "file": "outputs/deliveries/<delivery>/shorts/<story 03>.mp4",
+      "sha256_actual_equals_manifest": true,
+      "manifest_equals_export_metadata": true,
+      "ass_sha256_equals_export_metadata": true,
+      "ass_dialogue_events": 16,
+      "quality_report_cue_count": 16,
+      "covered_by": "more-creator-media/qa.json + visual-review.json"
+    },
+    {
+      "story_index": 4,
+      "clip_id": "clip-392e42bdf024f65d",
+      "variant": "landscape",
+      "origin": "full-stream project, M1 (context) export with assistant review edits, Qwen3 4B",
+      "edited_segments": 8,
+      "file": "outputs/deliveries/<delivery>/video-biasa/<story 04>.mp4",
+      "sha256_actual_equals_manifest": true,
+      "manifest_equals_export_metadata": true,
+      "ass_sha256_equals_export_metadata": true,
+      "ass_dialogue_events": 22,
+      "quality_report_cue_count": 22,
+      "covered_by": "more-creator-media/qa.json + visual-review.json"
+    },
+    {
+      "story_index": 4,
+      "clip_id": "clip-392e42bdf024f65d",
+      "variant": "shorts",
+      "origin": "full-stream project, M1 (context) export with assistant review edits, Qwen3 4B",
+      "edited_segments": 8,
+      "file": "outputs/deliveries/<delivery>/shorts/<story 04>.mp4",
+      "sha256_actual_equals_manifest": true,
+      "manifest_equals_export_metadata": true,
+      "ass_sha256_equals_export_metadata": true,
+      "ass_dialogue_events": 22,
+      "quality_report_cue_count": 22,
+      "covered_by": "more-creator-media/qa.json + visual-review.json"
+    },
+    {
+      "story_index": 5,
+      "clip_id": "clip-578c9bebed35613e",
+      "variant": "landscape",
+      "origin": "full-stream project, M1 (context) export with assistant review edits, Qwen3 4B",
+      "edited_segments": 9,
+      "file": "outputs/deliveries/<delivery>/video-biasa/<story 05>.mp4",
+      "sha256_actual_equals_manifest": true,
+      "manifest_equals_export_metadata": true,
+      "ass_sha256_equals_export_metadata": true,
+      "ass_dialogue_events": 23,
+      "quality_report_cue_count": 23,
+      "covered_by": "more-creator-media/qa.json + visual-review.json"
+    },
+    {
+      "story_index": 5,
+      "clip_id": "clip-578c9bebed35613e",
+      "variant": "shorts",
+      "origin": "full-stream project, M1 (context) export with assistant review edits, Qwen3 4B",
+      "edited_segments": 9,
+      "file": "outputs/deliveries/<delivery>/shorts/<story 05>.mp4",
+      "sha256_actual_equals_manifest": true,
+      "manifest_equals_export_metadata": true,
+      "ass_sha256_equals_export_metadata": true,
+      "ass_dialogue_events": 23,
+      "quality_report_cue_count": 23,
+      "covered_by": "more-creator-media/qa.json + visual-review.json"
+    },
+    {
+      "story_index": 6,
+      "clip_id": "clip-6cd35422cf2b54e6",
+      "variant": "landscape",
+      "origin": "full-stream project, M1 (context) export with assistant review edits, Qwen3 4B",
+      "edited_segments": 9,
+      "file": "outputs/deliveries/<delivery>/video-biasa/<story 06>.mp4",
+      "sha256_actual_equals_manifest": true,
+      "manifest_equals_export_metadata": true,
+      "ass_sha256_equals_export_metadata": true,
+      "ass_dialogue_events": 15,
+      "quality_report_cue_count": 15,
+      "covered_by": "more-creator-media/qa.json + visual-review.json"
+    },
+    {
+      "story_index": 6,
+      "clip_id": "clip-6cd35422cf2b54e6",
+      "variant": "shorts",
+      "origin": "full-stream project, M1 (context) export with assistant review edits, Qwen3 4B",
+      "edited_segments": 9,
+      "file": "outputs/deliveries/<delivery>/shorts/<story 06>.mp4",
+      "sha256_actual_equals_manifest": true,
+      "manifest_equals_export_metadata": true,
+      "ass_sha256_equals_export_metadata": true,
+      "ass_dialogue_events": 17,
+      "quality_report_cue_count": 17,
+      "covered_by": "more-creator-media/qa.json + visual-review.json"
+    },
+    {
+      "story_index": 7,
+      "clip_id": "clip-8434102adf5ac0f7",
+      "variant": "landscape",
+      "origin": "full-stream project, M1 (context) export with assistant review edits, Qwen3 4B",
+      "edited_segments": 13,
+      "file": "outputs/deliveries/<delivery>/video-biasa/<story 07>.mp4",
+      "sha256_actual_equals_manifest": true,
+      "manifest_equals_export_metadata": true,
+      "ass_sha256_equals_export_metadata": true,
+      "ass_dialogue_events": 24,
+      "quality_report_cue_count": 24,
+      "covered_by": "more-creator-media/qa.json + visual-review.json"
+    },
+    {
+      "story_index": 7,
+      "clip_id": "clip-8434102adf5ac0f7",
+      "variant": "shorts",
+      "origin": "full-stream project, M1 (context) export with assistant review edits, Qwen3 4B",
+      "edited_segments": 13,
+      "file": "outputs/deliveries/<delivery>/shorts/<story 07>.mp4",
+      "sha256_actual_equals_manifest": true,
+      "manifest_equals_export_metadata": true,
+      "ass_sha256_equals_export_metadata": true,
+      "ass_dialogue_events": 25,
+      "quality_report_cue_count": 25,
+      "covered_by": "more-creator-media/qa.json + visual-review.json"
+    },
+    {
+      "story_index": 8,
+      "clip_id": "clip-4e4915601e3478cd",
+      "variant": "landscape",
+      "origin": "full-stream project, M1 (context) export with assistant review edits, Qwen3 4B",
+      "edited_segments": 10,
+      "file": "outputs/deliveries/<delivery>/video-biasa/<story 08>.mp4",
+      "sha256_actual_equals_manifest": true,
+      "manifest_equals_export_metadata": true,
+      "ass_sha256_equals_export_metadata": true,
+      "ass_dialogue_events": 21,
+      "quality_report_cue_count": 21,
+      "covered_by": "more-creator-media/qa.json + visual-review.json"
+    },
+    {
+      "story_index": 8,
+      "clip_id": "clip-4e4915601e3478cd",
+      "variant": "shorts",
+      "origin": "full-stream project, M1 (context) export with assistant review edits, Qwen3 4B",
+      "edited_segments": 10,
+      "file": "outputs/deliveries/<delivery>/shorts/<story 08>.mp4",
+      "sha256_actual_equals_manifest": true,
+      "manifest_equals_export_metadata": true,
+      "ass_sha256_equals_export_metadata": true,
+      "ass_dialogue_events": 21,
+      "quality_report_cue_count": 21,
+      "covered_by": "more-creator-media/qa.json + visual-review.json"
+    },
+    {
+      "story_index": 9,
+      "clip_id": "clip-49dc474c362362cc",
+      "variant": "landscape",
+      "origin": "full-stream project, M1 (context) export with assistant review edits, Qwen3 4B",
+      "edited_segments": 10,
+      "file": "outputs/deliveries/<delivery>/video-biasa/<story 09>.mp4",
+      "sha256_actual_equals_manifest": true,
+      "manifest_equals_export_metadata": true,
+      "ass_sha256_equals_export_metadata": true,
+      "ass_dialogue_events": 27,
+      "quality_report_cue_count": 27,
+      "covered_by": "more-creator-media/qa.json + visual-review.json"
+    },
+    {
+      "story_index": 9,
+      "clip_id": "clip-49dc474c362362cc",
+      "variant": "shorts",
+      "origin": "full-stream project, M1 (context) export with assistant review edits, Qwen3 4B",
+      "edited_segments": 10,
+      "file": "outputs/deliveries/<delivery>/shorts/<story 09>.mp4",
+      "sha256_actual_equals_manifest": true,
+      "manifest_equals_export_metadata": true,
+      "ass_sha256_equals_export_metadata": true,
+      "ass_dialogue_events": 28,
+      "quality_report_cue_count": 28,
+      "covered_by": "more-creator-media/qa.json + visual-review.json"
+    }
+  ],
+  "delivered_summary": {
+    "files": 18,
+    "all_bytes_match_manifest": true,
+    "all_manifest_hashes_match_export_metadata": true,
+    "all_ass_hashes_match_export_metadata": true,
+    "all_ass_event_counts_equal_quality_report_cue_counts": true,
+    "ass_events_new_16_landscape": 160,
+    "ass_events_new_16_vertical": 165,
+    "ass_events_all_18_landscape": 171,
+    "ass_events_all_18_vertical": 181
+  }
+}

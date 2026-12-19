@@ -1,0 +1,1653 @@
+{
+  "script": "<PROJECT_ROOT>/outputs/revision57/analysis/A2_pilot_requests/selector_versions.py",
+  "generated_utc": "2026-11-07T17:09:50Z",
+  "python": "3.11.16",
+  "root": "<PROJECT_ROOT>",
+  "read_only_inputs": true,
+  "task": "TASK 3 - selector versions on the pilot sample (reviewer comment 2)",
+  "vtubeclip_importable": true,
+  "prompt_version_field": {
+    "pilot_config": "v1",
+    "meaningful_config": "v1",
+    "full_stream_config": "v1",
+    "finding": "prompt_version stayed 'v1' in every config and plan although the selection prompt changed five times; versions are identified here by system-prompt SHA-256 and the plan's selection_policy field."
+  },
+  "versions": [
+    {
+      "version": "v1",
+      "identifier": "first selector of the pilot run; no selection_policy field in its plan file; padded top-k selection (config prompt_version 'v1')",
+      "label_evidence": "engineering_review.json numbers the later arc attempts v2-v4; the pilot plan file has no selection_policy key",
+      "date_time_utc": [
+        "2026-10-01T17:10:20.305752Z",
+        "2026-10-01T17:10:57.613884Z"
+      ],
+      "model": {
+        "name": "qwen3:8b",
+        "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "options": {
+          "num_ctx": 4096,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_predict": 1024
+        },
+        "placement": "Ollama default (GPU)"
+      },
+      "prompt": {
+        "system_prompt_sha256": "774367b45414f03795485771c6da0865934485df914f97a432bd6ad3d8f08606",
+        "system_prompt_chars": 1163,
+        "distinct_system_prompts_on_attempt_1": 1,
+        "response_schema_sha256": "643f6173959eff55c6c0bde908bd1ad90ac78a811db4807c78bc054c8bd1f25b",
+        "candidate_schema_fields": [
+          "category",
+          "end_segment_id",
+          "evidence_segment_ids",
+          "rubric_score",
+          "selection_reason",
+          "start_segment_id",
+          "title_en"
+        ],
+        "max_candidates_in_schema": 3,
+        "payload_top_level_keys": [
+          "segments"
+        ],
+        "payload_segment_fields": [
+          "segment_id",
+          "text_ja"
+        ],
+        "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/73ed8e1d459501b5-1790874620305751900-5/attempt-1.json :: request.messages[0].content, request.format, request.messages[1].content"
+      },
+      "config_highlight": {
+        "top_k": 1,
+        "min_seconds": 30.0,
+        "max_seconds": 90.0,
+        "padding_segments": 1
+      },
+      "inputs": {
+        "transcript": "74 ASR segments, source 300.24-599.98 s",
+        "chunks": 3,
+        "segments_per_chunk": [
+          30,
+          36,
+          14
+        ],
+        "timing_given_to_model": false
+      },
+      "requests": {
+        "logical_requests": 3,
+        "http_attempts": 4,
+        "failed_attempts": 1,
+        "failed_attempts_by_class": {
+          "validation_rejected": 1
+        },
+        "final_failures": [],
+        "requests": [
+          {
+            "request_id": "highlights-chunk-0",
+            "start_utc": "2026-10-01T17:10:20.305752Z",
+            "attempts": 1,
+            "final_status": "completed",
+            "segments_in_payload": 30,
+            "errors": []
+          },
+          {
+            "request_id": "highlights-chunk-1",
+            "start_utc": "2026-10-01T17:10:30.625702Z",
+            "attempts": 1,
+            "final_status": "completed",
+            "segments_in_payload": 36,
+            "errors": []
+          },
+          {
+            "request_id": "highlights-chunk-2",
+            "start_utc": "2026-10-01T17:10:41.432937Z",
+            "attempts": 2,
+            "final_status": "completed",
+            "segments_in_payload": 14,
+            "errors": [
+              "ValueError: highlight title must be <=12 words, reason <=30 words, and evidence must contain 1-2 IDs"
+            ]
+          }
+        ]
+      },
+      "candidates": {
+        "returned_by_accepted_responses": 8,
+        "returned_in_rejected_attempts": 2,
+        "model_spans_within_30_90_s_before_padding": 0,
+        "model_span_durations_s": [
+          9.39,
+          7.0,
+          6.92,
+          5.08,
+          4.62,
+          5.72,
+          6.44,
+          3.59
+        ],
+        "rejected_by_code": 0,
+        "candidates_before_selection_after_padding": 8,
+        "detail": [
+          {
+            "request_id": "highlights-chunk-0",
+            "attempt": 1,
+            "attempt_status": "completed",
+            "start": "s0000002",
+            "setup": null,
+            "payoff": null,
+            "end": "s0000003",
+            "evidence_count": 2,
+            "model_span_s": 9.39,
+            "model_span_source_s": [
+              305.0,
+              314.39
+            ],
+            "segments_in_span": 2,
+            "within_duration_bounds": false,
+            "rubric_score": 4,
+            "setup_equals_payoff": null,
+            "setup_equals_start_and_payoff_equals_end": null
+          },
+          {
+            "request_id": "highlights-chunk-0",
+            "attempt": 1,
+            "attempt_status": "completed",
+            "start": "s0000004",
+            "setup": null,
+            "payoff": null,
+            "end": "s0000005",
+            "evidence_count": 2,
+            "model_span_s": 7.0,
+            "model_span_source_s": [
+              314.39,
+              321.39
+            ],
+            "segments_in_span": 2,
+            "within_duration_bounds": false,
+            "rubric_score": 5,
+            "setup_equals_payoff": null,
+            "setup_equals_start_and_payoff_equals_end": null
+          },
+          {
+            "request_id": "highlights-chunk-0",
+            "attempt": 1,
+            "attempt_status": "completed",
+            "start": "s0000006",
+            "setup": null,
+            "payoff": null,
+            "end": "s0000007",
+            "evidence_count": 2,
+            "model_span_s": 6.92,
+            "model_span_source_s": [
+              321.39,
+              328.31
+            ],
+            "segments_in_span": 2,
+            "within_duration_bounds": false,
+            "rubric_score": 4,
+            "setup_equals_payoff": null,
+            "setup_equals_start_and_payoff_equals_end": null
+          },
+          {
+            "request_id": "highlights-chunk-1",
+            "attempt": 1,
+            "attempt_status": "completed",
+            "start": "s0000033",
+            "setup": null,
+            "payoff": null,
+            "end": "s0000034",
+            "evidence_count": 2,
+            "model_span_s": 5.08,
+            "model_span_source_s": [
+              446.31,
+              451.39
+            ],
+            "segments_in_span": 2,
+            "within_duration_bounds": false,
+            "rubric_score": 4,
+            "setup_equals_payoff": null,
+            "setup_equals_start_and_payoff_equals_end": null
+          },
+          {
+            "request_id": "highlights-chunk-1",
+            "attempt": 1,
+            "attempt_status": "completed",
+            "start": "s0000041",
+            "setup": null,
+            "payoff": null,
+            "end": "s0000042",
+            "evidence_count": 2,
+            "model_span_s": 4.62,
+            "model_span_source_s": [
+              485.35,
+              489.97
+            ],
+            "segments_in_span": 2,
+            "within_duration_bounds": false,
+            "rubric_score": 5,
+            "setup_equals_payoff": null,
+            "setup_equals_start_and_payoff_equals_end": null
+          },
+          {
+            "request_id": "highlights-chunk-1",
+            "attempt": 1,
+            "attempt_status": "completed",
+            "start": "s0000049",
+            "setup": null,
+            "payoff": null,
+            "end": "s0000052",
+            "evidence_count": 2,
+            "model_span_s": 5.72,
+            "model_span_source_s": [
+              500.16999999999996,
+              505.89
+            ],
+            "segments_in_span": 4,
+            "within_duration_bounds": false,
+            "rubric_score": 4,
+            "setup_equals_payoff": null,
+            "setup_equals_start_and_payoff_equals_end": null
+          },
+          {
+            "request_id": "highlights-chunk-2",
+            "attempt": 2,
+            "attempt_status": "completed",
+            "start": "s0000071",
+            "setup": null,
+            "payoff": null,
+            "end": "s0000073",
+            "evidence_count": 2,
+            "model_span_s": 6.44,
+            "model_span_source_s": [
+              588.0699999999999,
+              594.51
+            ],
+            "segments_in_span": 3,
+            "within_duration_bounds": false,
+            "rubric_score": 4,
+            "setup_equals_payoff": null,
+            "setup_equals_start_and_payoff_equals_end": null
+          },
+          {
+            "request_id": "highlights-chunk-2",
+            "attempt": 2,
+            "attempt_status": "completed",
+            "start": "s0000063",
+            "setup": null,
+            "payoff": null,
+            "end": "s0000064",
+            "evidence_count": 2,
+            "model_span_s": 3.59,
+            "model_span_source_s": [
+              567.15,
+              570.74
+            ],
+            "segments_in_span": 2,
+            "within_duration_bounds": false,
+            "rubric_score": 3,
+            "setup_equals_payoff": null,
+            "setup_equals_start_and_payoff_equals_end": null
+          }
+        ]
+      },
+      "selected": {
+        "clip_id": "clip-9c2ddfb59d97df48",
+        "model_span": "s0000004-s0000005",
+        "model_span_s": [
+          314.39,
+          321.39
+        ],
+        "model_span_duration_s": 7.0,
+        "clip_span": "s0000002-s0000012",
+        "clip_s": [
+          305.0,
+          342.11
+        ],
+        "clip_duration_s": 37.11,
+        "clip_segments": 11,
+        "rubric_score": 5.0,
+        "tie": "two candidates had rubric 5.0; deduplicate_and_select orders by (-score, start_s, ...) so the earlier one won",
+        "padding_reproduction": {
+          "method": "Re-run the deterministic legacy branch of vtubeclip.highlights.build_clip (padding_segments=1, then grow by the shorter neighbouring extension until >= min_seconds) and deduplicate_and_select(top_k=1) on the 8 accepted v1 model candidates, using the pilot config.highlight. CPU only, no inference.",
+          "rebuilt_candidates": 8,
+          "identical_to_plan_candidates_before_selection": true,
+          "selected_by_rerun": [
+            "clip-9c2ddfb59d97df48"
+          ],
+          "selected_in_clips_json": "clip-9c2ddfb59d97df48",
+          "selection_reproduced": true,
+          "padded_spans": [
+            {
+              "model_span": "s0000002-s0000003",
+              "clip_span": "s0000001-s0000008",
+              "clip_s": [
+                300.24,
+                330.43
+              ],
+              "clip_duration_s": 30.19,
+              "rubric": 4.0
+            },
+            {
+              "model_span": "s0000004-s0000005",
+              "clip_span": "s0000002-s0000012",
+              "clip_s": [
+                305.0,
+                342.11
+              ],
+              "clip_duration_s": 37.11,
+              "rubric": 5.0
+            },
+            {
+              "model_span": "s0000006-s0000007",
+              "clip_span": "s0000002-s0000012",
+              "clip_s": [
+                305.0,
+                342.11
+              ],
+              "clip_duration_s": 37.11,
+              "rubric": 4.0
+            },
+            {
+              "model_span": "s0000033-s0000034",
+              "clip_span": "s0000028-s0000035",
+              "clip_s": [
+                429.27,
+                459.68
+              ],
+              "clip_duration_s": 30.41,
+              "rubric": 4.0
+            },
+            {
+              "model_span": "s0000041-s0000042",
+              "clip_span": "s0000037-s0000044",
+              "clip_s": [
+                463.94,
+                494.47
+              ],
+              "clip_duration_s": 30.53,
+              "rubric": 5.0
+            },
+            {
+              "model_span": "s0000049-s0000052",
+              "clip_span": "s0000041-s0000057",
+              "clip_s": [
+                485.35,
+                515.43
+              ],
+              "clip_duration_s": 30.08,
+              "rubric": 4.0
+            },
+            {
+              "model_span": "s0000071-s0000073",
+              "clip_span": "s0000064-s0000074",
+              "clip_s": [
+                569.7,
+                599.98
+              ],
+              "clip_duration_s": 30.28,
+              "rubric": 4.0
+            },
+            {
+              "model_span": "s0000063-s0000064",
+              "clip_span": "s0000060-s0000073",
+              "clip_s": [
+                563.87,
+                594.51
+              ],
+              "clip_duration_s": 30.64,
+              "rubric": 3.0
+            }
+          ],
+          "note": "The current build_clip keeps the legacy padding branch only for candidates without essence/setup/payoff (src/vtubeclip/highlights.py lines 187-203); fresh v5 inference never enters it."
+        }
+      },
+      "setup_payoff_check": "not applicable: the v1 schema had no setup/payoff fields",
+      "outcome": "Delivered: the 37.11 s clip was translated in M0/M1/M2 and exported; the model's own span was the 7.00 s exchange.",
+      "evidence_files": [
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/highlights-plan-109ed95fd0c7a9c3.json",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/clips.json",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/config.json",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/runtime.jsonl line 9",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/73ed8e1d459501b5-1790874620305751900-5/attempt-1.json",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/e09bb6600f7aa63f-1790874630625701800-6/attempt-1.json",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/873498a408880a0e-1790874641432936700-7/attempt-1.json",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/873498a408880a0e-1790874641432936700-7/attempt-2.json"
+      ]
+    },
+    {
+      "version": "v2",
+      "identifier": "v2 per engineering_review.json (no plan file survives; the shared plan filename was overwritten by v4)",
+      "date_time_utc": [
+        "2026-10-01T19:15:19.823749Z",
+        "2026-10-01T19:16:55.5559718Z"
+      ],
+      "model": {
+        "name": "qwen3:8b",
+        "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "options": {
+          "num_ctx": 4096,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_predict": 1024
+        },
+        "placement": "Ollama default (GPU)"
+      },
+      "prompt": {
+        "system_prompt_sha256": "5d1e40bf838c1c401e49166c249599c1a90626bb762e8151ecdf5594634a3a65",
+        "system_prompt_chars": 1867,
+        "distinct_system_prompts_on_attempt_1": 1,
+        "response_schema_sha256": "7261ebeded2671ebfb8b10f7a8ad10543a7ebdd6b1ba788e9c109523e71abca2",
+        "candidate_schema_fields": [
+          "category",
+          "completeness_note",
+          "end_segment_id",
+          "essence_en",
+          "evidence_segment_ids",
+          "payoff_segment_id",
+          "rubric_score",
+          "selection_reason",
+          "setup_segment_id",
+          "start_segment_id",
+          "title_en"
+        ],
+        "max_candidates_in_schema": 2,
+        "payload_top_level_keys": [
+          "duration_bounds_s",
+          "segments"
+        ],
+        "payload_segment_fields": [
+          "duration_s",
+          "elapsed_s",
+          "segment_id",
+          "text_ja"
+        ],
+        "source": "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/73ed8e1d459501b5-1790882119823748900-5/attempt-1.json :: request.messages[0].content, request.format, request.messages[1].content"
+      },
+      "repair_prompt": null,
+      "config_highlight": {
+        "top_k": 1,
+        "min_seconds": 30.0,
+        "max_seconds": 90.0,
+        "padding_segments": 1
+      },
+      "inputs": {
+        "transcript": "same 74-segment pilot transcript (meaningful folder copy; transcript model_digest 47eef718fe12...)",
+        "chunks_requested": 6,
+        "segments_per_chunk": [
+          12,
+          15,
+          16,
+          16,
+          17,
+          13
+        ],
+        "timing_given_to_model": true,
+        "planned_chunks_v4_plan": null
+      },
+      "requests": {
+        "logical_requests": 6,
+        "http_attempts": 6,
+        "failed_attempts": 0,
+        "failed_attempts_by_class": {},
+        "final_failures": [],
+        "requests": [
+          {
+            "request_id": "highlights-chunk-0",
+            "start_utc": "2026-10-01T19:15:19.823749Z",
+            "attempts": 1,
+            "final_status": "completed",
+            "segments_in_payload": 12,
+            "errors": []
+          },
+          {
+            "request_id": "highlights-chunk-1",
+            "start_utc": "2026-10-01T19:15:44.536125Z",
+            "attempts": 1,
+            "final_status": "completed",
+            "segments_in_payload": 15,
+            "errors": []
+          },
+          {
+            "request_id": "highlights-chunk-2",
+            "start_utc": "2026-10-01T19:16:07.778833Z",
+            "attempts": 1,
+            "final_status": "completed",
+            "segments_in_payload": 16,
+            "errors": []
+          },
+          {
+            "request_id": "highlights-chunk-3",
+            "start_utc": "2026-10-01T19:16:20.934522Z",
+            "attempts": 1,
+            "final_status": "completed",
+            "segments_in_payload": 16,
+            "errors": []
+          },
+          {
+            "request_id": "highlights-chunk-4",
+            "start_utc": "2026-10-01T19:16:33.689923Z",
+            "attempts": 1,
+            "final_status": "completed",
+            "segments_in_payload": 17,
+            "errors": []
+          },
+          {
+            "request_id": "highlights-chunk-5",
+            "start_utc": "2026-10-01T19:16:44.861985Z",
+            "attempts": 1,
+            "final_status": "completed",
+            "segments_in_payload": 13,
+            "errors": []
+          }
+        ]
+      },
+      "candidates": {
+        "returned_incl_failed_attempts": 8,
+        "returned_by_accepted_responses": 8,
+        "accepted_model_spans_within_30_90_s": 2,
+        "accepted_model_span_durations_s": [
+          12.35,
+          6.92,
+          9.2,
+          11.86,
+          35.95,
+          27.35,
+          47.34,
+          6.44
+        ],
+        "detail": [
+          {
+            "request_id": "highlights-chunk-0",
+            "attempt": 1,
+            "attempt_status": "completed",
+            "start": "s0000002",
+            "setup": "s0000002",
+            "payoff": "s0000004",
+            "end": "s0000004",
+            "evidence_count": 2,
+            "model_span_s": 12.35,
+            "model_span_source_s": [
+              305.0,
+              317.35
+            ],
+            "segments_in_span": 3,
+            "within_duration_bounds": false,
+            "rubric_score": 4,
+            "setup_equals_payoff": false,
+            "setup_equals_start_and_payoff_equals_end": true
+          },
+          {
+            "request_id": "highlights-chunk-0",
+            "attempt": 1,
+            "attempt_status": "completed",
+            "start": "s0000006",
+            "setup": "s0000006",
+            "payoff": "s0000007",
+            "end": "s0000007",
+            "evidence_count": 2,
+            "model_span_s": 6.92,
+            "model_span_source_s": [
+              321.39,
+              328.31
+            ],
+            "segments_in_span": 2,
+            "within_duration_bounds": false,
+            "rubric_score": 4,
+            "setup_equals_payoff": false,
+            "setup_equals_start_and_payoff_equals_end": true
+          },
+          {
+            "request_id": "highlights-chunk-1",
+            "attempt": 1,
+            "attempt_status": "completed",
+            "start": "s0000010",
+            "setup": "s0000010",
+            "payoff": "s0000012",
+            "end": "s0000012",
+            "evidence_count": 2,
+            "model_span_s": 9.2,
+            "model_span_source_s": [
+              332.90999999999997,
+              342.11
+            ],
+            "segments_in_span": 3,
+            "within_duration_bounds": false,
+            "rubric_score": 4,
+            "setup_equals_payoff": false,
+            "setup_equals_start_and_payoff_equals_end": true
+          },
+          {
+            "request_id": "highlights-chunk-1",
+            "attempt": 1,
+            "attempt_status": "completed",
+            "start": "s0000014",
+            "setup": "s0000014",
+            "payoff": "s0000016",
+            "end": "s0000016",
+            "evidence_count": 2,
+            "model_span_s": 11.86,
+            "model_span_source_s": [
+              353.38,
+              365.24
+            ],
+            "segments_in_span": 3,
+            "within_duration_bounds": false,
+            "rubric_score": 4,
+            "setup_equals_payoff": false,
+            "setup_equals_start_and_payoff_equals_end": true
+          },
+          {
+            "request_id": "highlights-chunk-2",
+            "attempt": 1,
+            "attempt_status": "completed",
+            "start": "s0000026",
+            "setup": "s0000026",
+            "payoff": "s0000035",
+            "end": "s0000035",
+            "evidence_count": 2,
+            "model_span_s": 35.95,
+            "model_span_source_s": [
+              423.73,
+              459.68
+            ],
+            "segments_in_span": 10,
+            "within_duration_bounds": true,
+            "rubric_score": 4,
+            "setup_equals_payoff": false,
+            "setup_equals_start_and_payoff_equals_end": true
+          },
+          {
+            "request_id": "highlights-chunk-3",
+            "attempt": 1,
+            "attempt_status": "completed",
+            "start": "s0000036",
+            "setup": "s0000036",
+            "payoff": "s0000041",
+            "end": "s0000041",
+            "evidence_count": 2,
+            "model_span_s": 27.35,
+            "model_span_source_s": [
+              459.68,
+              487.03
+            ],
+            "segments_in_span": 6,
+            "within_duration_bounds": false,
+            "rubric_score": 4,
+            "setup_equals_payoff": false,
+            "setup_equals_start_and_payoff_equals_end": true
+          },
+          {
+            "request_id": "highlights-chunk-4",
+            "attempt": 1,
+            "attempt_status": "completed",
+            "start": "s0000058",
+            "setup": "s0000058",
+            "payoff": "s0000064",
+            "end": "s0000064",
+            "evidence_count": 2,
+            "model_span_s": 47.34,
+            "model_span_source_s": [
+              523.4,
+              570.74
+            ],
+            "segments_in_span": 7,
+            "within_duration_bounds": true,
+            "rubric_score": 4,
+            "setup_equals_payoff": false,
+            "setup_equals_start_and_payoff_equals_end": true
+          },
+          {
+            "request_id": "highlights-chunk-5",
+            "attempt": 1,
+            "attempt_status": "completed",
+            "start": "s0000071",
+            "setup": "s0000071",
+            "payoff": "s0000073",
+            "end": "s0000073",
+            "evidence_count": 2,
+            "model_span_s": 6.44,
+            "model_span_source_s": [
+              588.0699999999999,
+              594.51
+            ],
+            "segments_in_span": 3,
+            "within_duration_bounds": false,
+            "rubric_score": 4,
+            "setup_equals_payoff": false,
+            "setup_equals_start_and_payoff_equals_end": true
+          }
+        ]
+      },
+      "setup_payoff_check": {
+        "candidate_instances_with_setup_payoff": 8,
+        "distinct_anchor_tuples": 8,
+        "setup_equals_payoff_count": 0,
+        "setup_equals_start_and_payoff_equals_end_count": 8
+      },
+      "selected": {
+        "clip_id": "clip-0d1cc2a87e6544fe",
+        "span": "s0000026-s0000035",
+        "setup": "s0000026",
+        "payoff": "s0000035",
+        "clip_s": [
+          423.73,
+          459.68
+        ],
+        "clip_duration_s": 35.95,
+        "segments": 10,
+        "high_no_speech_flagged_segments": 7,
+        "rubric_score": 4.0,
+        "passed_code_validation_eq1": true,
+        "padding_applied": false
+      },
+      "stage_cache": {
+        "source": "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/stage_cache/highlights/5a6b4adce089e19ec22f69e5acb18f652129a7e74892fa64017e85e59cbcc7e4",
+        "status": "completed",
+        "mtime_utc": "2026-10-01T19:16:55.580107Z",
+        "error": null
+      },
+      "runtime_jsonl": {
+        "source": "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/runtime.jsonl line 4",
+        "status": "completed",
+        "duration_s": 95.83073909999803,
+        "requests_total_(attempts)": 6,
+        "failed_attempts": 0
+      },
+      "editorial_after_selection": {
+        "request": "editorial-clip-0d1cc2a87e6544fe",
+        "start_utc": "2026-10-01T19:17:40.538746Z",
+        "status": "completed"
+      },
+      "outcome": "Excluded in assistant engineering review: lyrics/ambiguous high-no-speech passage framed as a personal statement",
+      "evidence_files": [
+        "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/engineering_review.json :: reason",
+        "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/stage_cache/highlights/5a6b4adce089e19ec22f69e5acb18f652129a7e74892fa64017e85e59cbcc7e4",
+        "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/73ed8e1d459501b5-1790882119823748900-5/attempt-1.json",
+        "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/e09bb6600f7aa63f-1790882144536124700-6/attempt-1.json",
+        "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/873498a408880a0e-1790882167778833400-7/attempt-1.json",
+        "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/d80c548c7090d785-1790882180934521700-8/attempt-1.json",
+        "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/8d03fe64e4ca46e6-1790882193689923200-9/attempt-1.json",
+        "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/b8afffd9a87d89d4-1790882204861985200-10/attempt-1.json",
+        "<PROJECT_ROOT>/outputs/validation/story-first-attempt.json :: status, reason"
+      ],
+      "first_story_record": {
+        "status": "EXCLUDED_DURING_ENGINEERING_REVIEW",
+        "reason": "Lyrics/ambiguous high-no-speech passage incorrectly framed as a personal statement; selection policy and editorial QC repaired afterward",
+        "clip_id": "clip-0d1cc2a87e6544fe"
+      },
+      "inferred_code_behaviour": {
+        "duration_valid_model_spans": [
+          "s0000026-s0000035 (35.95 s, rubric 4)",
+          "s0000058-s0000064 (47.34 s, rubric 4)"
+        ],
+        "selected_after_top_k_1": "s0000026-s0000035",
+        "no_speech_gate": "inferred absent in v2: the selected span has 7 of 10 segments flagged high_no_speech, a strict majority that the v4/v5 dialogue gate ('exclude a strict majority of high_no_speech_indicator segments', v4 plan :: dialogue_gate) would reject",
+        "caveat": "v2's own plan file was overwritten by the later runs (same filename), so per-candidate rejection reasons for v2 are not on disk; the counts above are recomputed from the returned spans and the transcript."
+      }
+    },
+    {
+      "version": "v3",
+      "identifier": "v3 per engineering_review.json (no plan file survives; the shared plan filename was overwritten by v4)",
+      "date_time_utc": [
+        "2026-10-01T19:26:39.531117Z",
+        "2026-10-01T19:26:55.7603824Z"
+      ],
+      "model": {
+        "name": "qwen3:8b",
+        "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "options": {
+          "num_ctx": 4096,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_predict": 1024
+        },
+        "placement": "Ollama default (GPU)"
+      },
+      "prompt": {
+        "system_prompt_sha256": "352cd731a6179ba45cf6f6fbac95725b4fe99916e99293db1654d729dc82916b",
+        "system_prompt_chars": 1580,
+        "distinct_system_prompts_on_attempt_1": 1,
+        "response_schema_sha256": "7261ebeded2671ebfb8b10f7a8ad10543a7ebdd6b1ba788e9c109523e71abca2",
+        "candidate_schema_fields": [
+          "category",
+          "completeness_note",
+          "end_segment_id",
+          "essence_en",
+          "evidence_segment_ids",
+          "payoff_segment_id",
+          "rubric_score",
+          "selection_reason",
+          "setup_segment_id",
+          "start_segment_id",
+          "title_en"
+        ],
+        "max_candidates_in_schema": 2,
+        "payload_top_level_keys": [
+          "duration_bounds_s",
+          "segments"
+        ],
+        "payload_segment_fields": [
+          "duration_s",
+          "elapsed_s",
+          "segment_id",
+          "text_ja"
+        ],
+        "source": "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/73ed8e1d459501b5-1790882799531117300-2/attempt-1.json :: request.messages[0].content, request.format, request.messages[1].content"
+      },
+      "repair_prompt": null,
+      "config_highlight": {
+        "top_k": 1,
+        "min_seconds": 30.0,
+        "max_seconds": 90.0,
+        "padding_segments": 1
+      },
+      "inputs": {
+        "transcript": "same 74-segment pilot transcript (meaningful folder copy; transcript model_digest 47eef718fe12...)",
+        "chunks_requested": 5,
+        "segments_per_chunk": [
+          14,
+          18,
+          19,
+          19,
+          16
+        ],
+        "timing_given_to_model": true,
+        "planned_chunks_v4_plan": null
+      },
+      "requests": {
+        "logical_requests": 5,
+        "http_attempts": 5,
+        "failed_attempts": 0,
+        "failed_attempts_by_class": {},
+        "final_failures": [],
+        "requests": [
+          {
+            "request_id": "highlights-chunk-0",
+            "start_utc": "2026-10-01T19:26:39.531117Z",
+            "attempts": 1,
+            "final_status": "completed",
+            "segments_in_payload": 14,
+            "errors": []
+          },
+          {
+            "request_id": "highlights-chunk-1",
+            "start_utc": "2026-10-01T19:26:49.422325Z",
+            "attempts": 1,
+            "final_status": "completed",
+            "segments_in_payload": 18,
+            "errors": []
+          },
+          {
+            "request_id": "highlights-chunk-2",
+            "start_utc": "2026-10-01T19:26:51.043387Z",
+            "attempts": 1,
+            "final_status": "completed",
+            "segments_in_payload": 19,
+            "errors": []
+          },
+          {
+            "request_id": "highlights-chunk-3",
+            "start_utc": "2026-10-01T19:26:52.628383Z",
+            "attempts": 1,
+            "final_status": "completed",
+            "segments_in_payload": 19,
+            "errors": []
+          },
+          {
+            "request_id": "highlights-chunk-4",
+            "start_utc": "2026-10-01T19:26:54.280300Z",
+            "attempts": 1,
+            "final_status": "completed",
+            "segments_in_payload": 16,
+            "errors": []
+          }
+        ]
+      },
+      "candidates": {
+        "returned_incl_failed_attempts": 1,
+        "returned_by_accepted_responses": 1,
+        "accepted_model_spans_within_30_90_s": 1,
+        "accepted_model_span_durations_s": [
+          55.52
+        ],
+        "detail": [
+          {
+            "request_id": "highlights-chunk-0",
+            "attempt": 1,
+            "attempt_status": "completed",
+            "start": "s0000001",
+            "setup": "s0000001",
+            "payoff": "s0000014",
+            "end": "s0000014",
+            "evidence_count": 2,
+            "model_span_s": 55.52,
+            "model_span_source_s": [
+              300.24,
+              355.76
+            ],
+            "segments_in_span": 14,
+            "within_duration_bounds": true,
+            "rubric_score": 3,
+            "setup_equals_payoff": false,
+            "setup_equals_start_and_payoff_equals_end": true
+          }
+        ]
+      },
+      "setup_payoff_check": {
+        "candidate_instances_with_setup_payoff": 1,
+        "distinct_anchor_tuples": 1,
+        "setup_equals_payoff_count": 0,
+        "setup_equals_start_and_payoff_equals_end_count": 1
+      },
+      "selected": {
+        "clip_id": "clip-a3bcce26f5fdc21b",
+        "span": "s0000001-s0000014",
+        "setup": "s0000001",
+        "payoff": "s0000014",
+        "clip_s": [
+          300.24,
+          355.76
+        ],
+        "clip_duration_s": 55.52,
+        "segments": 14,
+        "high_no_speech_flagged_segments": 0,
+        "rubric_score": 3.0,
+        "passed_code_validation_eq1": true,
+        "padding_applied": false
+      },
+      "stage_cache": {
+        "source": "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/stage_cache/highlights/d7249557d2425f0100f0a0c234ea3a6601431a5a121393dba832335be33c500b",
+        "status": "completed",
+        "mtime_utc": "2026-10-01T19:26:55.787357Z",
+        "error": null
+      },
+      "runtime_jsonl": {
+        "source": "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/runtime.jsonl line 10",
+        "status": "completed",
+        "duration_s": 16.330176300005405,
+        "requests_total_(attempts)": 5,
+        "failed_attempts": 0
+      },
+      "editorial_after_selection": {
+        "request": "editorial-clip-a3bcce26f5fdc21b",
+        "start_utc": "2026-10-01T19:27:40.621547Z",
+        "status": "completed"
+      },
+      "outcome": "Excluded in assistant engineering review: generic PC discussion plus song transition",
+      "evidence_files": [
+        "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/engineering_review.json :: reason",
+        "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/stage_cache/highlights/d7249557d2425f0100f0a0c234ea3a6601431a5a121393dba832335be33c500b",
+        "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/73ed8e1d459501b5-1790882799531117300-2/attempt-1.json",
+        "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/e09bb6600f7aa63f-1790882809422324700-3/attempt-1.json",
+        "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/873498a408880a0e-1790882811043387100-4/attempt-1.json",
+        "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/d80c548c7090d785-1790882812628383600-5/attempt-1.json",
+        "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/8d03fe64e4ca46e6-1790882814280300100-6/attempt-1.json"
+      ]
+    },
+    {
+      "version": "v4",
+      "identifier": "complete_arc_v4 (plan file selection_policy)",
+      "date_time_utc": [
+        "2026-10-01T19:35:09.528394Z",
+        "2026-10-01T19:37:19.5941615Z"
+      ],
+      "model": {
+        "name": "qwen3:8b",
+        "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "options": {
+          "num_ctx": 4096,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_predict": 1024
+        },
+        "placement": "Ollama default (GPU)"
+      },
+      "prompt": {
+        "system_prompt_sha256": "49218240f9498f3898f32839ee81dee8824ef614b79f0a6175536610a8756e86",
+        "system_prompt_chars": 1579,
+        "distinct_system_prompts_on_attempt_1": 1,
+        "response_schema_sha256": "7261ebeded2671ebfb8b10f7a8ad10543a7ebdd6b1ba788e9c109523e71abca2",
+        "candidate_schema_fields": [
+          "category",
+          "completeness_note",
+          "end_segment_id",
+          "essence_en",
+          "evidence_segment_ids",
+          "payoff_segment_id",
+          "rubric_score",
+          "selection_reason",
+          "setup_segment_id",
+          "start_segment_id",
+          "title_en"
+        ],
+        "max_candidates_in_schema": 2,
+        "payload_top_level_keys": [
+          "duration_bounds_s",
+          "segments"
+        ],
+        "payload_segment_fields": [
+          "duration_s",
+          "elapsed_s",
+          "segment_id",
+          "text_ja"
+        ],
+        "source": "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/73ed8e1d459501b5-1790883309528394100-2/attempt-1.json :: request.messages[0].content, request.format, request.messages[1].content"
+      },
+      "repair_prompt": {
+        "system_prompt_sha256": "98661df734b8dd7a4750b53a9093f6aa2f59ca8a653de999e5a355bf90c4bf10",
+        "system_prompt_chars": 1149,
+        "distinct_system_prompts_on_attempt_1": 1,
+        "response_schema_sha256": "412ca6b088daf3acb4a57b19f8acabe3027d7dd75d124da8f7154aedf8379ef7",
+        "candidate_schema_fields": [
+          "category",
+          "completeness_note",
+          "end_segment_id",
+          "essence_en",
+          "evidence_segment_ids",
+          "payoff_segment_id",
+          "rubric_score",
+          "selection_reason",
+          "setup_segment_id",
+          "start_segment_id",
+          "title_en"
+        ],
+        "max_candidates_in_schema": 1,
+        "payload_top_level_keys": [
+          "duration_bounds_s",
+          "segments",
+          "unverified_short_hint"
+        ],
+        "payload_segment_fields": [
+          "duration_s",
+          "elapsed_s",
+          "segment_id",
+          "text_ja"
+        ],
+        "source": "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/6ba2ecc40bec83bf-1790883322552367500-3/attempt-1.json :: request.messages[0].content, request.format, request.messages[1].content"
+      },
+      "config_highlight": {
+        "top_k": 1,
+        "min_seconds": 30.0,
+        "max_seconds": 90.0,
+        "padding_segments": 1
+      },
+      "inputs": {
+        "transcript": "same 74-segment pilot transcript (meaningful folder copy; transcript model_digest 47eef718fe12...)",
+        "chunks_requested": 4,
+        "segments_per_chunk": [
+          14,
+          18,
+          19,
+          19
+        ],
+        "timing_given_to_model": true,
+        "planned_chunks_v4_plan": [
+          14,
+          18,
+          19,
+          19,
+          16
+        ]
+      },
+      "requests": {
+        "logical_requests": 5,
+        "http_attempts": 9,
+        "failed_attempts": 6,
+        "failed_attempts_by_class": {
+          "validation_rejected": 6
+        },
+        "final_failures": [
+          "highlights-repair-chunk-0 @ 2026-10-01T19:35:22.552368Z",
+          "highlights-chunk-3 @ 2026-10-01T19:36:07.678827Z"
+        ],
+        "requests": [
+          {
+            "request_id": "highlights-chunk-0",
+            "start_utc": "2026-10-01T19:35:09.528394Z",
+            "attempts": 1,
+            "final_status": "completed",
+            "segments_in_payload": 14,
+            "errors": []
+          },
+          {
+            "request_id": "highlights-repair-chunk-0",
+            "start_utc": "2026-10-01T19:35:22.552368Z",
+            "attempts": 3,
+            "final_status": "failed",
+            "segments_in_payload": 14,
+            "errors": [
+              "ValueError: complete narrative is below minimum duration; needs_review without unrelated padding",
+              "ValueError: complete narrative is below minimum duration; needs_review without unrelated padding",
+              "ValueError: complete narrative is below minimum duration; needs_review without unrelated padding"
+            ]
+          },
+          {
+            "request_id": "highlights-chunk-1",
+            "start_utc": "2026-10-01T19:35:56.076652Z",
+            "attempts": 1,
+            "final_status": "completed",
+            "segments_in_payload": 18,
+            "errors": []
+          },
+          {
+            "request_id": "highlights-chunk-2",
+            "start_utc": "2026-10-01T19:36:06.230414Z",
+            "attempts": 1,
+            "final_status": "completed",
+            "segments_in_payload": 19,
+            "errors": []
+          },
+          {
+            "request_id": "highlights-chunk-3",
+            "start_utc": "2026-10-01T19:36:07.678827Z",
+            "attempts": 3,
+            "final_status": "failed",
+            "segments_in_payload": 19,
+            "errors": [
+              "ValueError: highlight title <=12 words, reason <=20, essence <=24, completeness <=15; evidence 1-2 IDs",
+              "ValueError: highlight title <=12 words, reason <=20, essence <=24, completeness <=15; evidence 1-2 IDs",
+              "ValueError: highlight title <=12 words, reason <=20, essence <=24, completeness <=15; evidence 1-2 IDs"
+            ]
+          }
+        ]
+      },
+      "candidates": {
+        "returned_incl_failed_attempts": 8,
+        "returned_by_accepted_responses": 2,
+        "accepted_model_spans_within_30_90_s": 0,
+        "accepted_model_span_durations_s": [
+          7.0,
+          91.8
+        ],
+        "detail": [
+          {
+            "request_id": "highlights-chunk-0",
+            "attempt": 1,
+            "attempt_status": "completed",
+            "start": "s0000004",
+            "setup": "s0000004",
+            "payoff": "s0000005",
+            "end": "s0000005",
+            "evidence_count": 2,
+            "model_span_s": 7.0,
+            "model_span_source_s": [
+              314.39,
+              321.39
+            ],
+            "segments_in_span": 2,
+            "within_duration_bounds": false,
+            "rubric_score": 3,
+            "setup_equals_payoff": false,
+            "setup_equals_start_and_payoff_equals_end": true
+          },
+          {
+            "request_id": "highlights-repair-chunk-0",
+            "attempt": 1,
+            "attempt_status": "failed",
+            "start": "s0000004",
+            "setup": "s0000004",
+            "payoff": "s0000005",
+            "end": "s0000005",
+            "evidence_count": 2,
+            "model_span_s": 7.0,
+            "model_span_source_s": [
+              314.39,
+              321.39
+            ],
+            "segments_in_span": 2,
+            "within_duration_bounds": false,
+            "rubric_score": 3,
+            "setup_equals_payoff": false,
+            "setup_equals_start_and_payoff_equals_end": true
+          },
+          {
+            "request_id": "highlights-repair-chunk-0",
+            "attempt": 2,
+            "attempt_status": "failed",
+            "start": "s0000004",
+            "setup": "s0000004",
+            "payoff": "s0000005",
+            "end": "s0000005",
+            "evidence_count": 2,
+            "model_span_s": 7.0,
+            "model_span_source_s": [
+              314.39,
+              321.39
+            ],
+            "segments_in_span": 2,
+            "within_duration_bounds": false,
+            "rubric_score": 3,
+            "setup_equals_payoff": false,
+            "setup_equals_start_and_payoff_equals_end": true
+          },
+          {
+            "request_id": "highlights-repair-chunk-0",
+            "attempt": 3,
+            "attempt_status": "failed",
+            "start": "s0000004",
+            "setup": "s0000004",
+            "payoff": "s0000005",
+            "end": "s0000005",
+            "evidence_count": 2,
+            "model_span_s": 7.0,
+            "model_span_source_s": [
+              314.39,
+              321.39
+            ],
+            "segments_in_span": 2,
+            "within_duration_bounds": false,
+            "rubric_score": 3,
+            "setup_equals_payoff": false,
+            "setup_equals_start_and_payoff_equals_end": true
+          },
+          {
+            "request_id": "highlights-chunk-1",
+            "attempt": 1,
+            "attempt_status": "completed",
+            "start": "s0000012",
+            "setup": "s0000012",
+            "payoff": "s0000028",
+            "end": "s0000028",
+            "evidence_count": 2,
+            "model_span_s": 91.8,
+            "model_span_source_s": [
+              339.49,
+              431.28999999999996
+            ],
+            "segments_in_span": 17,
+            "within_duration_bounds": false,
+            "rubric_score": 3,
+            "setup_equals_payoff": false,
+            "setup_equals_start_and_payoff_equals_end": true
+          },
+          {
+            "request_id": "highlights-chunk-3",
+            "attempt": 1,
+            "attempt_status": "failed",
+            "start": "s0000043",
+            "setup": "s0000043",
+            "payoff": "s0000056",
+            "end": "s0000056",
+            "evidence_count": 14,
+            "model_span_s": 23.26,
+            "model_span_source_s": [
+              489.97,
+              513.23
+            ],
+            "segments_in_span": 14,
+            "within_duration_bounds": false,
+            "rubric_score": 3,
+            "setup_equals_payoff": false,
+            "setup_equals_start_and_payoff_equals_end": true
+          },
+          {
+            "request_id": "highlights-chunk-3",
+            "attempt": 2,
+            "attempt_status": "failed",
+            "start": "s0000043",
+            "setup": "s0000043",
+            "payoff": "s0000056",
+            "end": "s0000056",
+            "evidence_count": 14,
+            "model_span_s": 23.26,
+            "model_span_source_s": [
+              489.97,
+              513.23
+            ],
+            "segments_in_span": 14,
+            "within_duration_bounds": false,
+            "rubric_score": 4,
+            "setup_equals_payoff": false,
+            "setup_equals_start_and_payoff_equals_end": true
+          },
+          {
+            "request_id": "highlights-chunk-3",
+            "attempt": 3,
+            "attempt_status": "failed",
+            "start": "s0000043",
+            "setup": "s0000043",
+            "payoff": "s0000056",
+            "end": "s0000056",
+            "evidence_count": 14,
+            "model_span_s": 23.26,
+            "model_span_source_s": [
+              489.97,
+              513.23
+            ],
+            "segments_in_span": 14,
+            "within_duration_bounds": false,
+            "rubric_score": 4,
+            "setup_equals_payoff": false,
+            "setup_equals_start_and_payoff_equals_end": true
+          }
+        ]
+      },
+      "setup_payoff_check": {
+        "candidate_instances_with_setup_payoff": 8,
+        "distinct_anchor_tuples": 3,
+        "setup_equals_payoff_count": 0,
+        "setup_equals_start_and_payoff_equals_end_count": 8
+      },
+      "selected": null,
+      "stage_cache": {
+        "source": "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/stage_cache/highlights/d1a009820a5837d933415d0cf926ccfdee0b156bbc599c7d121c21829d2ef066",
+        "status": "failed",
+        "mtime_utc": "2026-10-01T19:37:19.598114Z",
+        "error": "LLMError: Request highlights-chunk-3 failed after 3 attempts: ValueError: highlight title <=12 words, reason <=20, essence <=24, completeness <=15; evidence 1-2 IDs. Needs review; no substitute output created."
+      },
+      "runtime_jsonl": {
+        "source": "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/runtime.jsonl line 16",
+        "status": "failed",
+        "duration_s": 130.11871560000145,
+        "requests_total_(attempts)": 9,
+        "failed_attempts": 6
+      },
+      "editorial_after_selection": null,
+      "outcome": "No clip: stage failed. Chunk-0 returned the same 7.00 s exchange as v1 (below 30 s, rejected; repair failed 3x with the same span); chunk-1 returned a 91.8 s span (above 90 s, rejected); chunk-2 returned []; chunk-3 failed strict validation 3x (14 evidence IDs) and the LLMError stopped the stage before chunk-4.",
+      "evidence_files": [
+        "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/engineering_review.json :: reason",
+        "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/stage_cache/highlights/d1a009820a5837d933415d0cf926ccfdee0b156bbc599c7d121c21829d2ef066",
+        "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/73ed8e1d459501b5-1790883309528394100-2/attempt-1.json",
+        "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/6ba2ecc40bec83bf-1790883322552367500-3/attempt-1.json",
+        "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/6ba2ecc40bec83bf-1790883322552367500-3/attempt-2.json",
+        "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/6ba2ecc40bec83bf-1790883322552367500-3/attempt-3.json",
+        "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/e09bb6600f7aa63f-1790883356076651900-4/attempt-1.json",
+        "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/873498a408880a0e-1790883366230414300-5/attempt-1.json",
+        "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/d80c548c7090d785-1790883367678826500-6/attempt-1.json",
+        "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/d80c548c7090d785-1790883367678826500-6/attempt-2.json",
+        "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/d80c548c7090d785-1790883367678826500-6/attempt-3.json"
+      ],
+      "plan": {
+        "source": "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/highlights-plan-109ed95fd0c7a9c3.json",
+        "selection_policy": "complete_arc_v4",
+        "rejected_candidates": [
+          {
+            "chunk": 0,
+            "span": "s0000004-s0000005",
+            "reason": "complete narrative is below minimum duration; needs_review without unrelated padding"
+          },
+          {
+            "chunk": 1,
+            "span": "s0000012-s0000028",
+            "reason": "indivisible candidate exceeds maximum duration; needs_review"
+          }
+        ],
+        "repair_attempts": [
+          {
+            "chunk_index": 0,
+            "request_id": "highlights-repair-chunk-0",
+            "status": "failed"
+          }
+        ],
+        "has_failed_chunks_field": false,
+        "has_status_field": false
+      }
+    },
+    {
+      "version": "v5",
+      "identifier": "complete_arc_v5",
+      "label_evidence": [
+        "<PROJECT_ROOT>/src/vtubeclip/highlights.py line 264 (plan['selection_policy'] = 'complete_arc_v5')",
+        "<PROJECT_ROOT>/src/vtubeclip/pipeline.py line 417 ('selection_policy_version': 'complete_arc_v5')",
+        "<PROJECT_ROOT>/tests/test_highlights.py line 329 (fixture test asserts complete_arc_v5)"
+      ],
+      "prompt": {
+        "system_prompt_file": "<PROJECT_ROOT>/src/vtubeclip/prompts/highlights.txt",
+        "system_prompt_sha256": "04d9bcd592cd826823cc73077829976a26fdddc68bbaaed1aff3ddc96c48b350",
+        "repair_prompt_file": "<PROJECT_ROOT>/src/vtubeclip/prompts/highlights_repair.txt",
+        "repair_prompt_sha256": "48cdc67a8717b9472ab4cb5cc6732f99d814e37c585ec210a30c126c3e0b18b4",
+        "diff_vs_v4_system_prompt": [
+          "-essence_en: concrete event/outcome, max24 words. selection_reason: why interesting,",
+          "-max20. completeness_note: why setup AND payoff are present, max15. These three",
+          "-must not repeat one topic label. title_en specific, max12. rubric_score is",
+          "+essence_en: concrete event/outcome, max40 words. selection_reason: why interesting,",
+          "+max40. completeness_note: why setup AND payoff are present, max30. These three",
+          "+must not repeat one topic label. title_en specific, max16. rubric_score is"
+        ],
+        "diff_vs_v4_repair_prompt": [
+          "-title_en max12 words, essence_en concrete event/outcome max24, selection_reason",
+          "-max20, completeness_note max15. rubric_score is heuristic 0-5, not confidence.",
+          "+title_en max16 words, essence_en concrete event/outcome max40, selection_reason",
+          "+max40, completeness_note max30. rubric_score is heuristic 0-5, not confidence."
+        ],
+        "code_changes_vs_v4_observable_in_plans": "v5 plans add 'status' (completed / completed_partial / no_complete_story), 'failed_chunks', 'output_word_caps'; in application mode a failed chunk is recorded and the loop continues (src/vtubeclip/highlights.py lines 335-350), whereas the v4 run stopped at its first failed chunk"
+      },
+      "applied_to_pilot_sample": false,
+      "applied_to_pilot_sample_evidence": {
+        "audit_requests_on_pilot_transcript_with_v5_prompt": 0,
+        "engineering_review": "v2 interpreted lyrics as personal dialogue; v3 generic PC discussion and song transition; v4 failed strict validation. Canonical user-accepted clip retained instead. v5 not live verified.",
+        "validation_md": "<PROJECT_ROOT>/VALIDATION.md lines 221-230 (v5 tested with fixtures only, not proven by new inference)",
+        "pilot_segment_ids": 74,
+        "pilot_or_meaningful_selection_attempts_checked": 24
+      },
+      "first_live_use": {
+        "where": "full stream, 8 assistant-marked windows (outside the pilot sample)",
+        "date_time_utc": [
+          "2026-10-02T03:39:49.403923Z",
+          "2026-10-02T03:59:26.138645Z"
+        ],
+        "model": {
+          "name": "qwen3:4b",
+          "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "options": {
+            "num_ctx": 4096,
+            "temperature": 0.0,
+            "seed": 42,
+            "num_predict": 1024
+          }
+        },
+        "system_prompt_sha256_seen": [
+          "04d9bcd592cd826823cc73077829976a26fdddc68bbaaed1aff3ddc96c48b350"
+        ],
+        "repair_prompt_sha256_seen": [
+          "48cdc67a8717b9472ab4cb5cc6732f99d814e37c585ec210a30c126c3e0b18b4"
+        ],
+        "requests": {
+          "logical_requests": 19,
+          "http_attempts": 27,
+          "failed_attempts": 21,
+          "failed_attempts_by_class": {
+            "validation_rejected": 11,
+            "http_timeout": 9,
+            "interrupted_by_operator_recovery": 1
+          },
+          "final_failures": [
+            "highlights-repair-chunk-0 @ 2026-10-02T03:40:09.487969Z",
+            "highlights-repair-chunk-0 @ 2026-10-02T03:40:49.866948Z",
+            "highlights-repair-chunk-1 @ 2026-10-02T03:41:38.500941Z",
+            "highlights-chunk-0 @ 2026-10-02T03:42:10.125410Z",
+            "highlights-repair-chunk-0 @ 2026-10-02T03:50:31.234762Z",
+            "highlights-repair-chunk-1 @ 2026-10-02T03:52:21.551388Z",
+            "highlights-chunk-0 @ 2026-10-02T03:53:15.518365Z",
+            "highlights-chunk-0 @ 2026-10-02T03:54:15.615055Z",
+            "highlights-chunk-1 @ 2026-10-02T03:55:17.669450Z",
+            "highlights-chunk-0 @ 2026-10-02T03:56:19.807024Z",
+            "highlights-chunk-1 @ 2026-10-02T03:57:21.885774Z",
+            "highlights-chunk-0 @ 2026-10-02T03:58:24.038723Z",
+            "highlights-chunk-1 @ 2026-10-02T03:59:26.138645Z"
+          ]
+        },
+        "plan_files": [
+          {
+            "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/additional-stories/highlights-plan-1a92cf36cc692edf.json",
+            "selection_policy": "complete_arc_v5",
+            "status": "no_complete_story",
+            "rejected_candidates": 2,
+            "candidates_before_selection": 0,
+            "repair_attempts": 2,
+            "failed_chunks": 2,
+            "selected": 0
+          },
+          {
+            "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/additional-stories/highlights-plan-2603ac80bdf86325.json",
+            "selection_policy": "complete_arc_v5",
+            "status": "no_complete_story",
+            "rejected_candidates": 0,
+            "candidates_before_selection": 0,
+            "repair_attempts": 0,
+            "failed_chunks": 1,
+            "selected": 0
+          },
+          {
+            "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/additional-stories/highlights-plan-3552afa1d35693cd.json",
+            "selection_policy": "complete_arc_v5",
+            "status": "no_complete_story",
+            "rejected_candidates": 0,
+            "candidates_before_selection": 0,
+            "repair_attempts": 0,
+            "failed_chunks": 2,
+            "selected": 0
+          },
+          {
+            "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/additional-stories/highlights-plan-4e61a34d14dbdfd9.json",
+            "selection_policy": "complete_arc_v5",
+            "status": "no_complete_story",
+            "rejected_candidates": 1,
+            "candidates_before_selection": 0,
+            "repair_attempts": 1,
+            "failed_chunks": 1,
+            "selected": 0
+          },
+          {
+            "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/additional-stories/highlights-plan-886aa7882de5c310.json",
+            "selection_policy": "complete_arc_v5",
+            "status": "no_complete_story",
+            "rejected_candidates": 2,
+            "candidates_before_selection": 0,
+            "repair_attempts": 1,
+            "failed_chunks": 1,
+            "selected": 0
+          },
+          {
+            "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/additional-stories/highlights-plan-90494dd5d3d17f24.json",
+            "selection_policy": "complete_arc_v5",
+            "status": "no_complete_story",
+            "rejected_candidates": 0,
+            "candidates_before_selection": 0,
+            "repair_attempts": 0,
+            "failed_chunks": 2,
+            "selected": 0
+          },
+          {
+            "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/additional-stories/highlights-plan-9dbaa99acd70dad9.json",
+            "selection_policy": "complete_arc_v5",
+            "status": "completed_partial",
+            "rejected_candidates": 1,
+            "candidates_before_selection": 1,
+            "repair_attempts": 1,
+            "failed_chunks": 1,
+            "selected": 1
+          },
+          {
+            "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/additional-stories/highlights-plan-bd00b0d2918b1b22.json",
+            "selection_policy": "complete_arc_v5",
+            "status": "no_complete_story",
+            "rejected_candidates": 0,
+            "candidates_before_selection": 0,
+            "repair_attempts": 0,
+            "failed_chunks": 2,
+            "selected": 0
+          }
+        ],
+        "plan_status_counts": {
+          "no_complete_story": 7,
+          "completed_partial": 1
+        },
+        "setup_payoff_check": {
+          "candidate_instances_with_setup_payoff": 18,
+          "distinct_anchor_tuples": 6,
+          "setup_equals_payoff_count": 0,
+          "setup_equals_start_and_payoff_equals_end_count": 18
+        },
+        "note": "Window-level funnel details belong to the A1 analysis; these counts are only to place v5 in time."
+      }
+    }
+  ],
+  "setup_equals_payoff_overall": {
+    "scope": "all candidates returned by the model in v2, v3, v4 (pilot sample) and v5 (full-stream windows), including candidates inside rejected attempts; v1 had no setup/payoff fields",
+    "candidate_instances_with_setup_payoff": 35,
+    "distinct_anchor_tuples": 18,
+    "setup_equals_payoff_count": 0,
+    "setup_equals_start_and_payoff_equals_end_count": 35,
+    "reading": "No candidate ever had setup == payoff (a = p). Every candidate with anchors set setup == start and payoff == end, i.e. the anchors repeated the boundaries and located nothing inside the span."
+  },
+  "engineering_review": {
+    "source": "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/engineering_review.json",
+    "mtime_utc": "2026-10-01T19:56:06.520631Z",
+    "status": "EXCLUDED_FROM_DELIVERABLE_AND_RESEARCH",
+    "reason": "v2 interpreted lyrics as personal dialogue; v3 generic PC discussion and song transition; v4 failed strict validation. Canonical user-accepted clip retained instead. v5 not live verified.",
+    "canonical_project": "outputs/video_e5d8005471cdccc8_c4db33ee",
+    "human_research_rating": false
+  },
+  "summary_table_columns": {
+    "requests/attempts": "logical selection (+repair) requests / HTTP attempts",
+    "model_candidates": "candidates in accepted responses (excludes candidates inside rejected attempts)",
+    "model_spans_30_90_s": "of those, model spans already within the 30-90 s bounds (before any padding)",
+    "selected_clips": "clips kept after code validation, padding (v1 only) and top-k"
+  },
+  "summary_table": [
+    {
+      "version": "v1",
+      "when_utc": [
+        "2026-10-01T17:10:20.305752Z",
+        "2026-10-01T17:10:57.613884Z"
+      ],
+      "model": "qwen3:8b, GPU",
+      "requests/attempts": "3/4",
+      "model_candidates": 8,
+      "model_spans_30_90_s": 0,
+      "selected_clips": 1,
+      "outcome": "all 8 model spans were 3.59-9.39 s and were padded by code to >= 30 s; top-1 = 7.0 s exchange padded to 37.11 s (11 segments); delivered and translated"
+    },
+    {
+      "version": "v2",
+      "when_utc": [
+        "2026-10-01T19:15:19.823749Z",
+        "2026-10-01T19:16:55.5559718Z"
+      ],
+      "model": "qwen3:8b, GPU",
+      "requests/attempts": "6/6",
+      "model_candidates": 8,
+      "model_spans_30_90_s": 2,
+      "selected_clips": 1,
+      "outcome": "Excluded in assistant engineering review: lyrics/ambiguous high-no-speech passage framed as a personal statement"
+    },
+    {
+      "version": "v3",
+      "when_utc": [
+        "2026-10-01T19:26:39.531117Z",
+        "2026-10-01T19:26:55.7603824Z"
+      ],
+      "model": "qwen3:8b, GPU",
+      "requests/attempts": "5/5",
+      "model_candidates": 1,
+      "model_spans_30_90_s": 1,
+      "selected_clips": 1,
+      "outcome": "Excluded in assistant engineering review: generic PC discussion plus song transition"
+    },
+    {
+      "version": "v4",
+      "when_utc": [
+        "2026-10-01T19:35:09.528394Z",
+        "2026-10-01T19:37:19.5941615Z"
+      ],
+      "model": "qwen3:8b, GPU",
+      "requests/attempts": "5/9",
+      "model_candidates": 2,
+      "model_spans_30_90_s": 0,
+      "selected_clips": 0,
+      "outcome": "No clip: stage failed. Chunk-0 returned the same 7.00 s exchange as v1 (below 30 s, rejected; repair failed 3x with the same span); chunk-1 returned a 91.8 s span (above 90 s, rejected); chunk-2 returned []; chunk-3 failed strict validation 3x (14 evidence IDs) and the LLMError stopped the stage before chunk-4."
+    },
+    {
+      "version": "v5",
+      "when_utc": [
+        "2026-10-02T03:39:49.403923Z",
+        "2026-10-02T03:59:26.138645Z"
+      ],
+      "model": "qwen3:4b (full-stream windows only)",
+      "requests/attempts": "19/27",
+      "model_candidates": null,
+      "model_spans_30_90_s": null,
+      "selected_clips": 1,
+      "outcome": "never run on the pilot sample; on the 8 full-stream windows: no_complete_story x7, completed_partial x1"
+    }
+  ]
+}

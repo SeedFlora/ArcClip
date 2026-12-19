@@ -1,0 +1,2093 @@
+{
+  "script": "<PROJECT_ROOT>/outputs/revision57/analysis/A2_pilot_requests/outlier_analysis.py",
+  "generated_utc": "2026-11-07T17:09:49Z",
+  "python": "3.11.16",
+  "root": "<PROJECT_ROOT>",
+  "read_only_inputs": true,
+  "task": "TASK 2 - investigate the 134.4 s pilot M1 latency outlier (reviewer comment 7)",
+  "outlier_request": {
+    "request_id_suffix": "s0000011",
+    "mode": "M1 (context)",
+    "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/e0e63a9449425a7e-1790874672362429000-11/attempt-1.json",
+    "position_in_M1_sequence": "10 of 11 (source order s0000002..s0000012; this is target s0000011)",
+    "request_start_utc_from_folder_name": "2026-10-01T17:11:12.362429Z",
+    "ollama_response_created_at_utc": "2026-10-01T17:13:26.7935768Z",
+    "client_latency_s": 134.4094,
+    "ollama_runtime": {
+      "total_duration_s": 134.407684,
+      "load_duration_s": 0.30422,
+      "prompt_eval_count": 596,
+      "prompt_eval_duration_s": 0.14385,
+      "eval_count": 51,
+      "eval_duration_s": 133.909545,
+      "unaccounted_s(total-load-prompt-eval)": 0.050069,
+      "decode_ms_per_token": 2625.68,
+      "decode_tokens_per_s": 0.38,
+      "prompt_tokens_per_s": 4143.2
+    },
+    "attempts": 1,
+    "retries": 0,
+    "status": "completed",
+    "done_reason": "stop",
+    "http_status": 200,
+    "options": {
+      "num_ctx": 4096,
+      "temperature": 0.0,
+      "seed": 42,
+      "num_predict": 1024
+    },
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "prompt_budget_check": {
+      "actual_prompt_eval_count": 596,
+      "within_estimate": true,
+      "output_reserve_available": true
+    },
+    "output": {
+      "text_en_chars": 15,
+      "contains_japanese": true,
+      "identical_to_source_text_ja": true,
+      "note": "The accepted M1 output for this target is the untranslated Japanese source (15 characters) copied into text_en; schema validation accepted it. The other verbatim copy in the same run (s0000006) was decoded at normal speed (64.8 tok/s), so the copying is not explained by the slowdown."
+    }
+  },
+  "M1_sequence": [
+    {
+      "position": 1,
+      "segment": "s0000002",
+      "request_start_utc": "2026-10-01T17:11:00.275173Z",
+      "response_created_at_utc": "2026-10-01T17:11:01.5954941Z",
+      "latency_s": 1.317,
+      "load_duration_s": 0.228641,
+      "prompt_eval_count": 508,
+      "prompt_eval_duration_s": 0.320911,
+      "eval_count": 50,
+      "eval_duration_s": 0.757436,
+      "decode_ms_per_token": 15.15,
+      "decode_tokens_per_s": 66.01,
+      "attempts": 1,
+      "status": "completed",
+      "done_reason": "stop",
+      "output_is_untranslated_copy_of_source": false,
+      "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/9a7d4bd57d700f91-1790874660275172700-2/attempt-1.json"
+    },
+    {
+      "position": 2,
+      "segment": "s0000003",
+      "request_start_utc": "2026-10-01T17:11:01.619418Z",
+      "response_created_at_utc": "2026-10-01T17:11:02.7129666Z",
+      "latency_s": 1.09,
+      "load_duration_s": 0.193257,
+      "prompt_eval_count": 559,
+      "prompt_eval_duration_s": 0.144148,
+      "eval_count": 47,
+      "eval_duration_s": 0.715599,
+      "decode_ms_per_token": 15.23,
+      "decode_tokens_per_s": 65.68,
+      "attempts": 1,
+      "status": "completed",
+      "done_reason": "stop",
+      "output_is_untranslated_copy_of_source": false,
+      "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/3de5b7cfddc33e4a-1790874661619418000-3/attempt-1.json"
+    },
+    {
+      "position": 3,
+      "segment": "s0000004",
+      "request_start_utc": "2026-10-01T17:11:02.735811Z",
+      "response_created_at_utc": "2026-10-01T17:11:04.1198272Z",
+      "latency_s": 1.381,
+      "load_duration_s": 0.225915,
+      "prompt_eval_count": 612,
+      "prompt_eval_duration_s": 0.15843,
+      "eval_count": 62,
+      "eval_duration_s": 0.956387,
+      "decode_ms_per_token": 15.43,
+      "decode_tokens_per_s": 64.83,
+      "attempts": 1,
+      "status": "completed",
+      "done_reason": "stop",
+      "output_is_untranslated_copy_of_source": false,
+      "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/22eb6d5d4013f114-1790874662735811700-4/attempt-1.json"
+    },
+    {
+      "position": 4,
+      "segment": "s0000005",
+      "request_start_utc": "2026-10-01T17:11:04.148513Z",
+      "response_created_at_utc": "2026-10-01T17:11:05.3661881Z",
+      "latency_s": 1.215,
+      "load_duration_s": 0.228691,
+      "prompt_eval_count": 611,
+      "prompt_eval_duration_s": 0.159902,
+      "eval_count": 51,
+      "eval_duration_s": 0.781996,
+      "decode_ms_per_token": 15.33,
+      "decode_tokens_per_s": 65.22,
+      "attempts": 1,
+      "status": "completed",
+      "done_reason": "stop",
+      "output_is_untranslated_copy_of_source": false,
+      "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/6cd1023e0d14e5a6-1790874664148512400-5/attempt-1.json"
+    },
+    {
+      "position": 5,
+      "segment": "s0000006",
+      "request_start_utc": "2026-10-01T17:11:05.389803Z",
+      "response_created_at_utc": "2026-10-01T17:11:06.606732Z",
+      "latency_s": 1.215,
+      "load_duration_s": 0.204272,
+      "prompt_eval_count": 612,
+      "prompt_eval_duration_s": 0.159899,
+      "eval_count": 52,
+      "eval_duration_s": 0.802639,
+      "decode_ms_per_token": 15.44,
+      "decode_tokens_per_s": 64.79,
+      "attempts": 1,
+      "status": "completed",
+      "done_reason": "stop",
+      "output_is_untranslated_copy_of_source": true,
+      "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/524c04116ae9b672-1790874665389803400-6/attempt-1.json"
+    },
+    {
+      "position": 6,
+      "segment": "s0000007",
+      "request_start_utc": "2026-10-01T17:11:06.634826Z",
+      "response_created_at_utc": "2026-10-01T17:11:07.9276807Z",
+      "latency_s": 1.289,
+      "load_duration_s": 0.241738,
+      "prompt_eval_count": 615,
+      "prompt_eval_duration_s": 0.160861,
+      "eval_count": 54,
+      "eval_duration_s": 0.838526,
+      "decode_ms_per_token": 15.53,
+      "decode_tokens_per_s": 64.4,
+      "attempts": 1,
+      "status": "completed",
+      "done_reason": "stop",
+      "output_is_untranslated_copy_of_source": false,
+      "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/49d8febe5a894694-1790874666634826500-7/attempt-1.json"
+    },
+    {
+      "position": 7,
+      "segment": "s0000008",
+      "request_start_utc": "2026-10-01T17:11:07.952661Z",
+      "response_created_at_utc": "2026-10-01T17:11:09.1614511Z",
+      "latency_s": 1.206,
+      "load_duration_s": 0.203782,
+      "prompt_eval_count": 613,
+      "prompt_eval_duration_s": 0.160936,
+      "eval_count": 51,
+      "eval_duration_s": 0.794558,
+      "decode_ms_per_token": 15.58,
+      "decode_tokens_per_s": 64.19,
+      "attempts": 1,
+      "status": "completed",
+      "done_reason": "stop",
+      "output_is_untranslated_copy_of_source": false,
+      "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/f7598a9bc68f7791-1790874667952660900-8/attempt-1.json"
+    },
+    {
+      "position": 8,
+      "segment": "s0000009",
+      "request_start_utc": "2026-10-01T17:11:09.367437Z",
+      "response_created_at_utc": "2026-10-01T17:11:11.0565697Z",
+      "latency_s": 1.611,
+      "load_duration_s": 0.191949,
+      "prompt_eval_count": 610,
+      "prompt_eval_duration_s": 0.179152,
+      "eval_count": 54,
+      "eval_duration_s": 1.185776,
+      "decode_ms_per_token": 21.96,
+      "decode_tokens_per_s": 45.54,
+      "attempts": 1,
+      "status": "completed",
+      "done_reason": "stop",
+      "output_is_untranslated_copy_of_source": false,
+      "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/759bef3ee3a1a64e-1790874669367436800-9/attempt-1.json"
+    },
+    {
+      "position": 9,
+      "segment": "s0000010",
+      "request_start_utc": "2026-10-01T17:11:11.076605Z",
+      "response_created_at_utc": "2026-10-01T17:11:12.2215407Z",
+      "latency_s": 1.143,
+      "load_duration_s": 0.135193,
+      "prompt_eval_count": 602,
+      "prompt_eval_duration_s": 0.157143,
+      "eval_count": 53,
+      "eval_duration_s": 0.810583,
+      "decode_ms_per_token": 15.29,
+      "decode_tokens_per_s": 65.39,
+      "attempts": 1,
+      "status": "completed",
+      "done_reason": "stop",
+      "output_is_untranslated_copy_of_source": false,
+      "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/fcc598caf467d98b-1790874671076605200-10/attempt-1.json"
+    },
+    {
+      "position": 10,
+      "segment": "s0000011",
+      "request_start_utc": "2026-10-01T17:11:12.362429Z",
+      "response_created_at_utc": "2026-10-01T17:13:26.7935768Z",
+      "latency_s": 134.409,
+      "load_duration_s": 0.30422,
+      "prompt_eval_count": 596,
+      "prompt_eval_duration_s": 0.14385,
+      "eval_count": 51,
+      "eval_duration_s": 133.909545,
+      "decode_ms_per_token": 2625.68,
+      "decode_tokens_per_s": 0.38,
+      "attempts": 1,
+      "status": "completed",
+      "done_reason": "stop",
+      "output_is_untranslated_copy_of_source": true,
+      "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/e0e63a9449425a7e-1790874672362429000-11/attempt-1.json"
+    },
+    {
+      "position": 11,
+      "segment": "s0000012",
+      "request_start_utc": "2026-10-01T17:13:26.814991Z",
+      "response_created_at_utc": "2026-10-01T17:13:27.8781317Z",
+      "latency_s": 1.062,
+      "load_duration_s": 0.138841,
+      "prompt_eval_count": 588,
+      "prompt_eval_duration_s": 0.145504,
+      "eval_count": 49,
+      "eval_duration_s": 0.735019,
+      "decode_ms_per_token": 15.0,
+      "decode_tokens_per_s": 66.66,
+      "attempts": 1,
+      "status": "completed",
+      "done_reason": "stop",
+      "output_is_untranslated_copy_of_source": false,
+      "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/a6d9975376dad5d7-1790874806814991300-12/attempt-1.json"
+    }
+  ],
+  "what_ran_before": {
+    "same_client_session": "one capability probe, then M1 requests in source order; the 9 M1 requests before the outlier took 1.09-1.611 s each. Among them s0000009 already decoded slower (45.54 tok/s), while s0000010, immediately before the outlier, was normal (65.39 tok/s).",
+    "same_pipeline_process": "see runtime_jsonl_rows: audio and ASR cache hits, summary, highlights, then translation_context and render_context in one pipeline run (runtime.jsonl lines 6-12).",
+    "model_reload": "No. load_duration 0.304 s; other pilot translation requests 0.119-0.246 s; in the same audit set warm reloads of this model took 3.792-4.407 s and cold loads 40.86-46.594 s (capability probes / first request after unload).",
+    "options_change": "No. All M1 requests carry identical options {'num_ctx': 4096, 'temperature': 0.0, 'seed': 42, 'num_predict': 1024} (distinct option sets in the M1 run: 1), the same model digest 1 digest(s).",
+    "other_ollama_clients": "None logged: the Ollama server log has no API call from any client between the request start and its response (see ollama_server_log.api_calls_from_any_client_during_outlier).",
+    "other_project_activity": {
+      "files_modified_during_outlier_window": 2,
+      "outside_outputs_folder": [
+        {
+          "mtime_utc": "2026-10-01T17:11:19.290462Z",
+          "path": "research/protocol.md"
+        },
+        {
+          "mtime_utc": "2026-10-01T17:11:19.291967Z",
+          "path": "research/paper_outline.md"
+        }
+      ],
+      "note": "Only pipeline artifacts of the running M1 stage and two research notes changed; no media render, ASR worker or test run wrote files in the window (scan of project tree excluding .venv/.git/node_modules/.tools)."
+    }
+  },
+  "runtime_jsonl_rows_2026-10-01_16:59-17:45Z": [
+    {
+      "line": 1,
+      "stage": "audio",
+      "start_utc_derived(timestamp-duration)": "16:59:55",
+      "end_utc": "16:59:56",
+      "duration_s": 1.294,
+      "cache_hit": false,
+      "status": "completed",
+      "vram_peak_mb_device_wide": 567.0,
+      "ram_peak_mb_python_tree": 94.2
+    },
+    {
+      "line": 2,
+      "stage": "asr",
+      "start_utc_derived(timestamp-duration)": "17:00:01",
+      "end_utc": "17:00:09",
+      "duration_s": 7.903,
+      "cache_hit": false,
+      "status": "failed",
+      "vram_peak_mb_device_wide": 1655.0,
+      "ram_peak_mb_python_tree": 1625.0
+    },
+    {
+      "line": 3,
+      "stage": "audio",
+      "start_utc_derived(timestamp-duration)": "17:01:27",
+      "end_utc": "17:01:27",
+      "duration_s": 0.033,
+      "cache_hit": true,
+      "status": "completed",
+      "vram_peak_mb_device_wide": null,
+      "ram_peak_mb_python_tree": 186.5
+    },
+    {
+      "line": 4,
+      "stage": "asr",
+      "start_utc_derived(timestamp-duration)": "17:01:31",
+      "end_utc": "17:01:55",
+      "duration_s": 24.197,
+      "cache_hit": false,
+      "status": "completed",
+      "vram_peak_mb_device_wide": 2080.0,
+      "ram_peak_mb_python_tree": 1654.0
+    },
+    {
+      "line": 5,
+      "stage": "summary",
+      "start_utc_derived(timestamp-duration)": "17:02:45",
+      "end_utc": "17:03:58",
+      "duration_s": 73.895,
+      "cache_hit": false,
+      "status": "failed",
+      "vram_peak_mb_device_wide": 5979.0,
+      "ram_peak_mb_python_tree": 223.0
+    },
+    {
+      "line": 6,
+      "stage": "audio",
+      "start_utc_derived(timestamp-duration)": "17:09:56",
+      "end_utc": "17:09:56",
+      "duration_s": 0.02,
+      "cache_hit": true,
+      "status": "completed",
+      "vram_peak_mb_device_wide": null,
+      "ram_peak_mb_python_tree": 187.2
+    },
+    {
+      "line": 7,
+      "stage": "asr",
+      "start_utc_derived(timestamp-duration)": "17:10:00",
+      "end_utc": "17:10:00",
+      "duration_s": 0.03,
+      "cache_hit": true,
+      "status": "completed",
+      "vram_peak_mb_device_wide": null,
+      "ram_peak_mb_python_tree": 217.5
+    },
+    {
+      "line": 8,
+      "stage": "summary",
+      "start_utc_derived(timestamp-duration)": "17:10:03",
+      "end_utc": "17:10:20",
+      "duration_s": 16.351,
+      "cache_hit": false,
+      "status": "completed",
+      "vram_peak_mb_device_wide": 6063.0,
+      "ram_peak_mb_python_tree": 222.8
+    },
+    {
+      "line": 9,
+      "stage": "highlights",
+      "start_utc_derived(timestamp-duration)": "17:10:20",
+      "end_utc": "17:10:57",
+      "duration_s": 37.376,
+      "cache_hit": false,
+      "status": "completed",
+      "vram_peak_mb_device_wide": 6090.0,
+      "ram_peak_mb_python_tree": 223.3
+    },
+    {
+      "line": 10,
+      "stage": "translation_context",
+      "start_utc_derived(timestamp-duration)": "17:11:00",
+      "end_utc": "17:13:27",
+      "duration_s": 147.671,
+      "cache_hit": false,
+      "status": "completed",
+      "vram_peak_mb_device_wide": 7948.0,
+      "ram_peak_mb_python_tree": 223.9
+    },
+    {
+      "line": 11,
+      "stage": "render_context",
+      "start_utc_derived(timestamp-duration)": "17:13:37",
+      "end_utc": "17:14:29",
+      "duration_s": 51.795,
+      "cache_hit": false,
+      "status": "completed",
+      "vram_peak_mb_device_wide": 7552.0,
+      "ram_peak_mb_python_tree": 1370.2
+    },
+    {
+      "line": 12,
+      "stage": "total",
+      "start_utc_derived(timestamp-duration)": "17:09:55",
+      "end_utc": "17:14:29",
+      "duration_s": 274.031,
+      "cache_hit": false,
+      "status": "completed",
+      "vram_peak_mb_device_wide": null,
+      "ram_peak_mb_python_tree": null
+    },
+    {
+      "line": 13,
+      "stage": "translation_segment",
+      "start_utc_derived(timestamp-duration)": "17:15:27",
+      "end_utc": "17:15:46",
+      "duration_s": 18.53,
+      "cache_hit": false,
+      "status": "completed",
+      "vram_peak_mb_device_wide": 7616.0,
+      "ram_peak_mb_python_tree": 53.5
+    },
+    {
+      "line": 14,
+      "stage": "translation_context_glossary",
+      "start_utc_derived(timestamp-duration)": "17:17:23",
+      "end_utc": "17:17:36",
+      "duration_s": 13.626,
+      "cache_hit": false,
+      "status": "completed",
+      "vram_peak_mb_device_wide": 5588.0,
+      "ram_peak_mb_python_tree": 53.6
+    },
+    {
+      "line": 15,
+      "stage": "render_context",
+      "start_utc_derived(timestamp-duration)": "17:18:23",
+      "end_utc": "17:18:27",
+      "duration_s": 3.685,
+      "cache_hit": true,
+      "status": "completed",
+      "vram_peak_mb_device_wide": 5507.0,
+      "ram_peak_mb_python_tree": 43.8
+    },
+    {
+      "line": 16,
+      "stage": "render_segment",
+      "start_utc_derived(timestamp-duration)": "17:19:21",
+      "end_utc": "17:20:06",
+      "duration_s": 44.74,
+      "cache_hit": false,
+      "status": "completed",
+      "vram_peak_mb_device_wide": 5507.0,
+      "ram_peak_mb_python_tree": 1187.7
+    },
+    {
+      "line": 17,
+      "stage": "render_context_glossary",
+      "start_utc_derived(timestamp-duration)": "17:20:10",
+      "end_utc": "17:20:56",
+      "duration_s": 45.775,
+      "cache_hit": false,
+      "status": "completed",
+      "vram_peak_mb_device_wide": 5758.0,
+      "ram_peak_mb_python_tree": 1188.5
+    },
+    {
+      "line": 18,
+      "stage": "audio",
+      "start_utc_derived(timestamp-duration)": "17:30:04",
+      "end_utc": "17:30:04",
+      "duration_s": 0.017,
+      "cache_hit": true,
+      "status": "completed",
+      "vram_peak_mb_device_wide": null,
+      "ram_peak_mb_python_tree": 240.4
+    },
+    {
+      "line": 19,
+      "stage": "asr",
+      "start_utc_derived(timestamp-duration)": "17:30:06",
+      "end_utc": "17:30:06",
+      "duration_s": 0.019,
+      "cache_hit": true,
+      "status": "completed",
+      "vram_peak_mb_device_wide": null,
+      "ram_peak_mb_python_tree": 241.3
+    },
+    {
+      "line": 20,
+      "stage": "summary",
+      "start_utc_derived(timestamp-duration)": "17:30:50",
+      "end_utc": "17:30:50",
+      "duration_s": 0.026,
+      "cache_hit": true,
+      "status": "completed",
+      "vram_peak_mb_device_wide": null,
+      "ram_peak_mb_python_tree": 242.6
+    },
+    {
+      "line": 21,
+      "stage": "highlights",
+      "start_utc_derived(timestamp-duration)": "17:30:50",
+      "end_utc": "17:30:50",
+      "duration_s": 0.026,
+      "cache_hit": true,
+      "status": "completed",
+      "vram_peak_mb_device_wide": null,
+      "ram_peak_mb_python_tree": 242.6
+    },
+    {
+      "line": 22,
+      "stage": "translation_context_glossary",
+      "start_utc_derived(timestamp-duration)": "17:30:56",
+      "end_utc": "17:30:57",
+      "duration_s": 0.259,
+      "cache_hit": true,
+      "status": "completed",
+      "vram_peak_mb_device_wide": 5501.0,
+      "ram_peak_mb_python_tree": 243.1
+    },
+    {
+      "line": 23,
+      "stage": "render_context_glossary",
+      "start_utc_derived(timestamp-duration)": "17:31:00",
+      "end_utc": "17:31:04",
+      "duration_s": 3.717,
+      "cache_hit": true,
+      "status": "completed",
+      "vram_peak_mb_device_wide": 0,
+      "ram_peak_mb_python_tree": 246.3
+    },
+    {
+      "line": 24,
+      "stage": "total",
+      "start_utc_derived(timestamp-duration)": "17:30:03",
+      "end_utc": "17:31:04",
+      "duration_s": 61.559,
+      "cache_hit": false,
+      "status": "completed",
+      "vram_peak_mb_device_wide": null,
+      "ram_peak_mb_python_tree": null
+    },
+    {
+      "line": 25,
+      "stage": "translation_context_glossary",
+      "start_utc_derived(timestamp-duration)": "17:32:12",
+      "end_utc": "17:32:25",
+      "duration_s": 13.052,
+      "cache_hit": false,
+      "status": "completed",
+      "vram_peak_mb_device_wide": 5507.0,
+      "ram_peak_mb_python_tree": 53.6
+    },
+    {
+      "line": 26,
+      "stage": "render_context_glossary",
+      "start_utc_derived(timestamp-duration)": "17:33:39",
+      "end_utc": "17:34:24",
+      "duration_s": 45.003,
+      "cache_hit": false,
+      "status": "completed",
+      "vram_peak_mb_device_wide": 137.0,
+      "ram_peak_mb_python_tree": 1187.7
+    },
+    {
+      "line": 27,
+      "stage": "audio",
+      "start_utc_derived(timestamp-duration)": "17:36:52",
+      "end_utc": "17:36:52",
+      "duration_s": 0.018,
+      "cache_hit": true,
+      "status": "completed",
+      "vram_peak_mb_device_wide": null,
+      "ram_peak_mb_python_tree": 240.4
+    },
+    {
+      "line": 28,
+      "stage": "asr",
+      "start_utc_derived(timestamp-duration)": "17:36:54",
+      "end_utc": "17:36:54",
+      "duration_s": 0.023,
+      "cache_hit": true,
+      "status": "completed",
+      "vram_peak_mb_device_wide": null,
+      "ram_peak_mb_python_tree": 241.5
+    },
+    {
+      "line": 29,
+      "stage": "summary",
+      "start_utc_derived(timestamp-duration)": "17:37:38",
+      "end_utc": "17:37:38",
+      "duration_s": 0.018,
+      "cache_hit": true,
+      "status": "completed",
+      "vram_peak_mb_device_wide": null,
+      "ram_peak_mb_python_tree": 242.8
+    },
+    {
+      "line": 30,
+      "stage": "highlights",
+      "start_utc_derived(timestamp-duration)": "17:37:38",
+      "end_utc": "17:37:38",
+      "duration_s": 0.017,
+      "cache_hit": true,
+      "status": "completed",
+      "vram_peak_mb_device_wide": null,
+      "ram_peak_mb_python_tree": 243.1
+    },
+    {
+      "line": 31,
+      "stage": "translation_context_glossary",
+      "start_utc_derived(timestamp-duration)": "17:37:45",
+      "end_utc": "17:37:45",
+      "duration_s": 0.27,
+      "cache_hit": true,
+      "status": "completed",
+      "vram_peak_mb_device_wide": 5501.0,
+      "ram_peak_mb_python_tree": 243.8
+    },
+    {
+      "line": 32,
+      "stage": "render_context_glossary",
+      "start_utc_derived(timestamp-duration)": "17:37:50",
+      "end_utc": "17:37:54",
+      "duration_s": 3.83,
+      "cache_hit": true,
+      "status": "completed",
+      "vram_peak_mb_device_wide": 0,
+      "ram_peak_mb_python_tree": 246.8
+    },
+    {
+      "line": 33,
+      "stage": "total",
+      "start_utc_derived(timestamp-duration)": "17:36:51",
+      "end_utc": "17:37:54",
+      "duration_s": 62.987,
+      "cache_hit": false,
+      "status": "completed",
+      "vram_peak_mb_device_wide": null,
+      "ram_peak_mb_python_tree": null
+    },
+    {
+      "line": 34,
+      "stage": "audio",
+      "start_utc_derived(timestamp-duration)": "17:42:21",
+      "end_utc": "17:42:21",
+      "duration_s": 0.018,
+      "cache_hit": true,
+      "status": "completed",
+      "vram_peak_mb_device_wide": null,
+      "ram_peak_mb_python_tree": 186.5
+    },
+    {
+      "line": 35,
+      "stage": "asr",
+      "start_utc_derived(timestamp-duration)": "17:42:26",
+      "end_utc": "17:42:26",
+      "duration_s": 0.02,
+      "cache_hit": true,
+      "status": "completed",
+      "vram_peak_mb_device_wide": null,
+      "ram_peak_mb_python_tree": 217.5
+    },
+    {
+      "line": 36,
+      "stage": "summary",
+      "start_utc_derived(timestamp-duration)": "17:43:09",
+      "end_utc": "17:43:09",
+      "duration_s": 0.02,
+      "cache_hit": true,
+      "status": "completed",
+      "vram_peak_mb_device_wide": null,
+      "ram_peak_mb_python_tree": 221.8
+    },
+    {
+      "line": 37,
+      "stage": "highlights",
+      "start_utc_derived(timestamp-duration)": "17:43:09",
+      "end_utc": "17:43:09",
+      "duration_s": 0.018,
+      "cache_hit": true,
+      "status": "completed",
+      "vram_peak_mb_device_wide": null,
+      "ram_peak_mb_python_tree": 222.4
+    },
+    {
+      "line": 38,
+      "stage": "total",
+      "start_utc_derived(timestamp-duration)": "17:42:19",
+      "end_utc": "17:43:09",
+      "duration_s": 50.104,
+      "cache_hit": true,
+      "status": "completed",
+      "vram_peak_mb_device_wide": null,
+      "ram_peak_mb_python_tree": null
+    }
+  ],
+  "vram_comparison": {
+    "M1_stage_vram_peak_mb": 7948.0,
+    "M2_uncached_stage_vram_peaks_mb": [
+      5588.0,
+      5507.0
+    ],
+    "difference_mb_M1_minus_first_M2": 2360.0,
+    "same_llama_server_process": "yes for M1 (17:11), M0 (17:15) and initial M2 (17:17): no 'starting llama-server' event between 2026-10-02T00:03:27+07:00 and 00:30:10+07:00 in the server log",
+    "llama_server_projected_device_memory_mib": 5319,
+    "gpu_total": "8192 MiB (environment.json :: gpu)",
+    "method_caveat": "vram_peak_mb is the maximum of `nvidia-smi --query-gpu=memory.used` polled about once per second during the stage (src/vtubeclip/pipeline.py lines 23-60). It is device-wide (all processes) and only the maximum is stored, so neither the time of the peak nor the process that held the memory is known."
+  },
+  "mode_latency_distributions": {
+    "pilot M1": {
+      "requests": 11,
+      "client_latency_s": {
+        "n": 11,
+        "min": 1.062,
+        "median": 1.215,
+        "mean": 13.358,
+        "p90_nearest_rank": 1.611,
+        "p90_linear_interpolation": 1.611,
+        "max": 134.409,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "ollama_total_duration_s": {
+        "n": 11,
+        "min": 1.06,
+        "median": 1.215,
+        "mean": 13.357,
+        "p90_nearest_rank": 1.609,
+        "p90_linear_interpolation": 1.609,
+        "max": 134.408,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "ollama_load_duration_s": {
+        "n": 11,
+        "min": 0.135,
+        "median": 0.204,
+        "mean": 0.209,
+        "p90_nearest_rank": 0.242,
+        "p90_linear_interpolation": 0.242,
+        "max": 0.304,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "prompt_eval_duration_s": {
+        "n": 11,
+        "min": 0.144,
+        "median": 0.16,
+        "mean": 0.172,
+        "p90_nearest_rank": 0.179,
+        "p90_linear_interpolation": 0.179,
+        "max": 0.321,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "decode_tokens_per_s": {
+        "n": 11,
+        "min": 0.4,
+        "median": 64.8,
+        "mean": 57.6,
+        "p90_nearest_rank": 66.0,
+        "p90_linear_interpolation": 66.0,
+        "max": 66.7,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "requests_with_decode_below_40_tok_s": 1,
+      "source": "requests/<folder>/attempt-1.json :: latency_s and ollama_runtime.{total_duration,load_duration,prompt_eval_duration,eval_count,eval_duration}"
+    },
+    "pilot M0": {
+      "requests": 11,
+      "client_latency_s": {
+        "n": 11,
+        "min": 0.962,
+        "median": 1.898,
+        "mean": 1.654,
+        "p90_nearest_rank": 2.131,
+        "p90_linear_interpolation": 2.131,
+        "max": 2.159,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "ollama_total_duration_s": {
+        "n": 11,
+        "min": 0.959,
+        "median": 1.897,
+        "mean": 1.651,
+        "p90_nearest_rank": 2.129,
+        "p90_linear_interpolation": 2.129,
+        "max": 2.155,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "ollama_load_duration_s": {
+        "n": 11,
+        "min": 0.135,
+        "median": 0.183,
+        "mean": 0.188,
+        "p90_nearest_rank": 0.234,
+        "p90_linear_interpolation": 0.234,
+        "max": 0.241,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "prompt_eval_duration_s": {
+        "n": 11,
+        "min": 0.027,
+        "median": 0.047,
+        "mean": 0.049,
+        "p90_nearest_rank": 0.071,
+        "p90_linear_interpolation": 0.071,
+        "max": 0.075,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "decode_tokens_per_s": {
+        "n": 11,
+        "min": 29.1,
+        "median": 30.0,
+        "mean": 41.5,
+        "p90_nearest_rank": 67.5,
+        "p90_linear_interpolation": 67.5,
+        "max": 68.0,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "requests_with_decode_below_40_tok_s": 7,
+      "source": "requests/<folder>/attempt-1.json :: latency_s and ollama_runtime.{total_duration,load_duration,prompt_eval_duration,eval_count,eval_duration}"
+    },
+    "pilot M2 initial (pre-repair glossary)": {
+      "requests": 11,
+      "client_latency_s": {
+        "n": 11,
+        "min": 1.018,
+        "median": 1.132,
+        "mean": 1.209,
+        "p90_nearest_rank": 1.34,
+        "p90_linear_interpolation": 1.34,
+        "max": 1.897,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "ollama_total_duration_s": {
+        "n": 11,
+        "min": 1.016,
+        "median": 1.131,
+        "mean": 1.208,
+        "p90_nearest_rank": 1.339,
+        "p90_linear_interpolation": 1.339,
+        "max": 1.895,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "ollama_load_duration_s": {
+        "n": 11,
+        "min": 0.134,
+        "median": 0.159,
+        "mean": 0.174,
+        "p90_nearest_rank": 0.229,
+        "p90_linear_interpolation": 0.229,
+        "max": 0.246,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "prompt_eval_duration_s": {
+        "n": 11,
+        "min": 0.083,
+        "median": 0.086,
+        "mean": 0.101,
+        "p90_nearest_rank": 0.165,
+        "p90_linear_interpolation": 0.165,
+        "max": 0.176,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "decode_tokens_per_s": {
+        "n": 11,
+        "min": 65.4,
+        "median": 66.0,
+        "mean": 66.2,
+        "p90_nearest_rank": 66.9,
+        "p90_linear_interpolation": 66.9,
+        "max": 67.0,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "requests_with_decode_below_40_tok_s": 0,
+      "source": "requests/<folder>/attempt-1.json :: latency_s and ollama_runtime.{total_duration,load_duration,prompt_eval_duration,eval_count,eval_duration}"
+    },
+    "pilot M2 final (repaired glossary)": {
+      "requests": 11,
+      "client_latency_s": {
+        "n": 11,
+        "min": 1.042,
+        "median": 1.137,
+        "mean": 1.14,
+        "p90_nearest_rank": 1.19,
+        "p90_linear_interpolation": 1.19,
+        "max": 1.266,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "ollama_total_duration_s": {
+        "n": 11,
+        "min": 1.041,
+        "median": 1.136,
+        "mean": 1.139,
+        "p90_nearest_rank": 1.19,
+        "p90_linear_interpolation": 1.19,
+        "max": 1.265,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "ollama_load_duration_s": {
+        "n": 11,
+        "min": 0.119,
+        "median": 0.129,
+        "mean": 0.13,
+        "p90_nearest_rank": 0.132,
+        "p90_linear_interpolation": 0.132,
+        "max": 0.163,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "prompt_eval_duration_s": {
+        "n": 11,
+        "min": 0.177,
+        "median": 0.193,
+        "mean": 0.195,
+        "p90_nearest_rank": 0.194,
+        "p90_linear_interpolation": 0.194,
+        "max": 0.256,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "decode_tokens_per_s": {
+        "n": 11,
+        "min": 67.0,
+        "median": 67.4,
+        "mean": 67.6,
+        "p90_nearest_rank": 68.6,
+        "p90_linear_interpolation": 68.6,
+        "max": 68.7,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "requests_with_decode_below_40_tok_s": 0,
+      "source": "requests/<folder>/attempt-1.json :: latency_s and ollama_runtime.{total_duration,load_duration,prompt_eval_duration,eval_count,eval_duration}"
+    },
+    "full-stream M1 (Qwen3 4B, CPU)": {
+      "requests": 160,
+      "client_latency_s": {
+        "n": 160,
+        "min": 10.442,
+        "median": 13.108,
+        "mean": 14.075,
+        "p90_nearest_rank": 17.274,
+        "p90_linear_interpolation": 17.275,
+        "max": 51.493,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "ollama_total_duration_s": {
+        "n": 160,
+        "min": 10.44,
+        "median": 13.105,
+        "mean": 14.056,
+        "p90_nearest_rank": 17.069,
+        "p90_linear_interpolation": 17.089,
+        "max": 51.489,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "ollama_load_duration_s": {
+        "n": 160,
+        "min": 0.256,
+        "median": 0.313,
+        "mean": 0.398,
+        "p90_nearest_rank": 0.519,
+        "p90_linear_interpolation": 0.526,
+        "max": 2.23,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "prompt_eval_duration_s": {
+        "n": 160,
+        "min": 5.604,
+        "median": 6.405,
+        "mean": 6.474,
+        "p90_nearest_rank": 6.984,
+        "p90_linear_interpolation": 6.984,
+        "max": 11.967,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "decode_tokens_per_s": {
+        "n": 160,
+        "min": 7.0,
+        "median": 11.4,
+        "mean": 11.1,
+        "p90_nearest_rank": 13.0,
+        "p90_linear_interpolation": 13.0,
+        "max": 13.8,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "requests_with_decode_below_40_tok_s": 160,
+      "source": "requests/<folder>/attempt-1.json :: latency_s and ollama_runtime.{total_duration,load_duration,prompt_eval_duration,eval_count,eval_duration}"
+    }
+  },
+  "large_load_duration_requests": {
+    "threshold_s": 1.0,
+    "translation_requests_max_load_duration_s": {
+      "pilot": 0.304,
+      "full_stream": 2.23
+    },
+    "translation_requests_above_threshold": [
+      {
+        "project": "full_stream",
+        "request_id": "translation-context-video_e5d8005471cdccc8_850a0554:s0000150",
+        "attempt": 1,
+        "request_start_utc": "2026-10-02T04:19:59.166904Z",
+        "load_duration_s": 2.23,
+        "latency_s": 21.889,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/5fb13599c7b78446-1790914799166904100-2/attempt-1.json"
+      },
+      {
+        "project": "full_stream",
+        "request_id": "translation-context-video_e5d8005471cdccc8_850a0554:s0000153",
+        "attempt": 1,
+        "request_start_utc": "2026-10-02T04:20:51.943088Z",
+        "load_duration_s": 1.776,
+        "latency_s": 17.274,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/7e12a37e9d3ebb6a-1790914851943087800-5/attempt-1.json"
+      },
+      {
+        "project": "full_stream",
+        "request_id": "translation-context-video_e5d8005471cdccc8_850a0554:s0000154",
+        "attempt": 1,
+        "request_start_utc": "2026-10-02T04:21:09.479785Z",
+        "load_duration_s": 1.087,
+        "latency_s": 15.565,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/9be2c99a4e0fa78f-1790914869479784900-6/attempt-1.json"
+      },
+      {
+        "project": "full_stream",
+        "request_id": "translation-context-video_e5d8005471cdccc8_850a0554:s0000222",
+        "attempt": 1,
+        "request_start_utc": "2026-10-02T04:25:35.212784Z",
+        "load_duration_s": 1.561,
+        "latency_s": 17.28,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/60f868c57f58d09d-1790915135212784100-20/attempt-1.json"
+      },
+      {
+        "project": "full_stream",
+        "request_id": "translation-context-video_e5d8005471cdccc8_850a0554:s0000223",
+        "attempt": 1,
+        "request_start_utc": "2026-10-02T04:25:52.693388Z",
+        "load_duration_s": 1.069,
+        "latency_s": 16.346,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/d357fbe5e2ac57a6-1790915152693387600-21/attempt-1.json"
+      },
+      {
+        "project": "full_stream",
+        "request_id": "translation-context-video_e5d8005471cdccc8_850a0554:s0000228",
+        "attempt": 1,
+        "request_start_utc": "2026-10-02T04:27:10.146663Z",
+        "load_duration_s": 1.061,
+        "latency_s": 15.825,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/546025bb5926c282-1790915230146663300-26/attempt-1.json"
+      },
+      {
+        "project": "full_stream",
+        "request_id": "translation-context-video_e5d8005471cdccc8_850a0554:s0000385",
+        "attempt": 1,
+        "request_start_utc": "2026-10-02T04:28:39.739531Z",
+        "load_duration_s": 1.159,
+        "latency_s": 15.884,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/ed3d361d77818044-1790915319739530800-32/attempt-1.json"
+      }
+    ],
+    "all_requests_above_threshold": [
+      {
+        "project": "pilot",
+        "request_id": "capability-probe",
+        "attempt": 1,
+        "request_start_utc": "2026-10-01T17:01:57.746770Z",
+        "load_duration_s": 46.594,
+        "latency_s": 47.164,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/3328d650b3d78ec4-1790874117746770400-1/attempt-1.json"
+      },
+      {
+        "project": "pilot",
+        "request_id": "summary-chunk-0",
+        "attempt": 1,
+        "request_start_utc": "2026-10-01T17:02:45.144961Z",
+        "load_duration_s": 42.793,
+        "latency_s": 53.466,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/baa56485102088a5-1790874165144961400-2/attempt-1.json"
+      },
+      {
+        "project": "pilot",
+        "request_id": "capability-probe",
+        "attempt": 1,
+        "request_start_utc": "2026-10-01T17:30:08.490293Z",
+        "load_duration_s": 41.757,
+        "latency_s": 42.061,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/3328d650b3d78ec4-1790875808490292500-1/attempt-1.json"
+      },
+      {
+        "project": "pilot",
+        "request_id": "capability-probe",
+        "attempt": 1,
+        "request_start_utc": "2026-10-01T17:30:52.881181Z",
+        "load_duration_s": 3.792,
+        "latency_s": 4.029,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/3328d650b3d78ec4-1790875852881181400-1/attempt-1.json"
+      },
+      {
+        "project": "pilot",
+        "request_id": "capability-probe",
+        "attempt": 1,
+        "request_start_utc": "2026-10-01T17:32:08.211581Z",
+        "load_duration_s": 4.407,
+        "latency_s": 4.658,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/3328d650b3d78ec4-1790875928211580800-1/attempt-1.json"
+      },
+      {
+        "project": "pilot",
+        "request_id": "capability-probe",
+        "attempt": 1,
+        "request_start_utc": "2026-10-01T17:36:56.674167Z",
+        "load_duration_s": 41.793,
+        "latency_s": 42.063,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/3328d650b3d78ec4-1790876216674167300-1/attempt-1.json"
+      },
+      {
+        "project": "pilot",
+        "request_id": "capability-probe",
+        "attempt": 1,
+        "request_start_utc": "2026-10-01T17:37:41.080693Z",
+        "load_duration_s": 3.83,
+        "latency_s": 4.069,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/3328d650b3d78ec4-1790876261080693300-1/attempt-1.json"
+      },
+      {
+        "project": "pilot",
+        "request_id": "capability-probe",
+        "attempt": 1,
+        "request_start_utc": "2026-10-01T17:42:28.308280Z",
+        "load_duration_s": 40.86,
+        "latency_s": 41.122,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/3328d650b3d78ec4-1790876548308280400-1/attempt-1.json"
+      },
+      {
+        "project": "pilot",
+        "request_id": "capability-probe",
+        "attempt": 1,
+        "request_start_utc": "2026-10-01T19:41:40.447760Z",
+        "load_duration_s": 42.63,
+        "latency_s": 43.171,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/3328d650b3d78ec4-1790883700447760200-1/attempt-1.json"
+      },
+      {
+        "project": "full_stream",
+        "request_id": "capability-probe",
+        "attempt": 1,
+        "request_start_utc": "2026-10-02T04:06:26.276084Z",
+        "load_duration_s": 13.508,
+        "latency_s": 15.132,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/3328d650b3d78ec4-1790913986276083900-1/attempt-1.json"
+      },
+      {
+        "project": "full_stream",
+        "request_id": "editorial-clip-6cd35422cf2b54e6",
+        "attempt": 1,
+        "request_start_utc": "2026-10-02T04:12:52.317165Z",
+        "load_duration_s": 1.811,
+        "latency_s": 63.778,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/9f4e71ee55de12b6-1790914372317165400-6/attempt-1.json"
+      },
+      {
+        "project": "full_stream",
+        "request_id": "editorial-clip-4e4915601e3478cd",
+        "attempt": 1,
+        "request_start_utc": "2026-10-02T04:15:22.359073Z",
+        "load_duration_s": 1.037,
+        "latency_s": 68.906,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/3d3fbec90d1cca4c-1790914522359073000-8/attempt-1.json"
+      },
+      {
+        "project": "full_stream",
+        "request_id": "capability-probe",
+        "attempt": 1,
+        "request_start_utc": "2026-10-02T04:19:43.908659Z",
+        "load_duration_s": 13.249,
+        "latency_s": 14.895,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/3328d650b3d78ec4-1790914783908658900-1/attempt-1.json"
+      },
+      {
+        "project": "full_stream",
+        "request_id": "translation-context-video_e5d8005471cdccc8_850a0554:s0000150",
+        "attempt": 1,
+        "request_start_utc": "2026-10-02T04:19:59.166904Z",
+        "load_duration_s": 2.23,
+        "latency_s": 21.889,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/5fb13599c7b78446-1790914799166904100-2/attempt-1.json"
+      },
+      {
+        "project": "full_stream",
+        "request_id": "translation-context-video_e5d8005471cdccc8_850a0554:s0000153",
+        "attempt": 1,
+        "request_start_utc": "2026-10-02T04:20:51.943088Z",
+        "load_duration_s": 1.776,
+        "latency_s": 17.274,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/7e12a37e9d3ebb6a-1790914851943087800-5/attempt-1.json"
+      },
+      {
+        "project": "full_stream",
+        "request_id": "translation-context-video_e5d8005471cdccc8_850a0554:s0000154",
+        "attempt": 1,
+        "request_start_utc": "2026-10-02T04:21:09.479785Z",
+        "load_duration_s": 1.087,
+        "latency_s": 15.565,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/9be2c99a4e0fa78f-1790914869479784900-6/attempt-1.json"
+      },
+      {
+        "project": "full_stream",
+        "request_id": "translation-context-video_e5d8005471cdccc8_850a0554:s0000222",
+        "attempt": 1,
+        "request_start_utc": "2026-10-02T04:25:35.212784Z",
+        "load_duration_s": 1.561,
+        "latency_s": 17.28,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/60f868c57f58d09d-1790915135212784100-20/attempt-1.json"
+      },
+      {
+        "project": "full_stream",
+        "request_id": "translation-context-video_e5d8005471cdccc8_850a0554:s0000223",
+        "attempt": 1,
+        "request_start_utc": "2026-10-02T04:25:52.693388Z",
+        "load_duration_s": 1.069,
+        "latency_s": 16.346,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/d357fbe5e2ac57a6-1790915152693387600-21/attempt-1.json"
+      },
+      {
+        "project": "full_stream",
+        "request_id": "translation-context-video_e5d8005471cdccc8_850a0554:s0000228",
+        "attempt": 1,
+        "request_start_utc": "2026-10-02T04:27:10.146663Z",
+        "load_duration_s": 1.061,
+        "latency_s": 15.825,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/546025bb5926c282-1790915230146663300-26/attempt-1.json"
+      },
+      {
+        "project": "full_stream",
+        "request_id": "translation-context-video_e5d8005471cdccc8_850a0554:s0000385",
+        "attempt": 1,
+        "request_start_utc": "2026-10-02T04:28:39.739531Z",
+        "load_duration_s": 1.159,
+        "latency_s": 15.884,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/ed3d361d77818044-1790915319739530800-32/attempt-1.json"
+      },
+      {
+        "project": "full_stream_additional_stories",
+        "request_id": "capability-probe",
+        "attempt": 1,
+        "request_start_utc": "2026-10-02T03:39:39.282102Z",
+        "load_duration_s": 9.576,
+        "latency_s": 10.06,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/additional-stories/3328d650b3d78ec4-1790912379282102000-1/attempt-1.json"
+      },
+      {
+        "project": "full_stream_additional_stories",
+        "request_id": "capability-probe",
+        "attempt": 1,
+        "request_start_utc": "2026-10-02T03:49:13.478864Z",
+        "load_duration_s": 17.484,
+        "latency_s": 18.656,
+        "audit_record": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/additional-stories/3328d650b3d78ec4-1790912953478863800-1/attempt-1.json"
+      },
+      {
+        "project": "meaningful",
+        "request_id": "capability-probe",
+        "attempt": 1,
+        "request_start_utc": "2026-10-01T19:14:02.618506Z",
+        "load_duration_s": 44.26,
+        "latency_s": 44.8,
+        "audit_record": "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/3328d650b3d78ec4-1790882042618505600-1/attempt-1.json"
+      },
+      {
+        "project": "meaningful",
+        "request_id": "capability-probe",
+        "attempt": 1,
+        "request_start_utc": "2026-10-01T19:16:58.198434Z",
+        "load_duration_s": 41.648,
+        "latency_s": 42.233,
+        "audit_record": "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/3328d650b3d78ec4-1790882218198434300-1/attempt-1.json"
+      },
+      {
+        "project": "meaningful",
+        "request_id": "capability-probe",
+        "attempt": 1,
+        "request_start_utc": "2026-10-01T19:25:54.125349Z",
+        "load_duration_s": 44.567,
+        "latency_s": 45.142,
+        "audit_record": "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/3328d650b3d78ec4-1790882754125349100-1/attempt-1.json"
+      },
+      {
+        "project": "meaningful",
+        "request_id": "capability-probe",
+        "attempt": 1,
+        "request_start_utc": "2026-10-01T19:26:58.300185Z",
+        "load_duration_s": 41.634,
+        "latency_s": 42.204,
+        "audit_record": "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/3328d650b3d78ec4-1790882818300184900-1/attempt-1.json"
+      },
+      {
+        "project": "meaningful",
+        "request_id": "capability-probe",
+        "attempt": 1,
+        "request_start_utc": "2026-10-01T19:34:25.419871Z",
+        "load_duration_s": 43.31,
+        "latency_s": 43.887,
+        "audit_record": "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/3328d650b3d78ec4-1790883265419871200-1/attempt-1.json"
+      }
+    ],
+    "reading": "No pilot translation request had load_duration above 0.304 s. 7 of 160 full-stream (CPU) translation requests exceeded 1 s (max 2.23 s on the first request of the run). All other values above 1 s belong to capability probes or to the first request after the model had been unloaded; for the pilot/meaningful ones the server log shows a llama-server start inside the request window (see load_events_inside_request_window).",
+    "load_events_inside_request_window": [
+      {
+        "request": "pilot capability-probe @ 2026-10-01T17:01:57.746770Z",
+        "audit_load_duration_s": 46.594,
+        "llama_server_start_in_window": "2026-10-01T17:02:01.284000Z",
+        "server_log_message": "llama-server started in 43.05 seconds"
+      },
+      {
+        "request": "pilot summary-chunk-0 @ 2026-10-01T17:02:45.144961Z",
+        "audit_load_duration_s": 42.793,
+        "llama_server_start_in_window": "2026-10-01T17:02:46.908000Z",
+        "server_log_message": "llama-server started in 41.03 seconds"
+      },
+      {
+        "request": "pilot capability-probe @ 2026-10-01T17:30:08.490293Z",
+        "audit_load_duration_s": 41.757,
+        "llama_server_start_in_window": "2026-10-01T17:30:10.061000Z",
+        "server_log_message": "llama-server started in 40.19 seconds"
+      },
+      {
+        "request": "pilot capability-probe @ 2026-10-01T17:30:52.881181Z",
+        "audit_load_duration_s": 3.792,
+        "llama_server_start_in_window": "2026-10-01T17:30:54.391000Z",
+        "server_log_message": "llama-server started in 2.28 seconds"
+      },
+      {
+        "request": "pilot capability-probe @ 2026-10-01T17:32:08.211581Z",
+        "audit_load_duration_s": 4.407,
+        "llama_server_start_in_window": "2026-10-01T17:32:10.339000Z",
+        "server_log_message": "llama-server started in 2.28 seconds"
+      },
+      {
+        "request": "pilot capability-probe @ 2026-10-01T17:36:56.674167Z",
+        "audit_load_duration_s": 41.793,
+        "llama_server_start_in_window": "2026-10-01T17:36:58.276000Z",
+        "server_log_message": "llama-server started in 40.19 seconds"
+      },
+      {
+        "request": "pilot capability-probe @ 2026-10-01T17:37:41.080693Z",
+        "audit_load_duration_s": 3.83,
+        "llama_server_start_in_window": "2026-10-01T17:37:42.624000Z",
+        "server_log_message": "llama-server started in 2.28 seconds"
+      },
+      {
+        "request": "pilot capability-probe @ 2026-10-01T17:42:28.308280Z",
+        "audit_load_duration_s": 40.86,
+        "llama_server_start_in_window": "2026-10-01T17:42:29.220000Z",
+        "server_log_message": "llama-server started in 39.95 seconds"
+      },
+      {
+        "request": "pilot capability-probe @ 2026-10-01T19:41:40.447760Z",
+        "audit_load_duration_s": 42.63,
+        "llama_server_start_in_window": "2026-10-01T19:41:42.038000Z",
+        "server_log_message": "llama-server started in 41.04 seconds"
+      },
+      {
+        "request": "meaningful capability-probe @ 2026-10-01T19:14:02.618506Z",
+        "audit_load_duration_s": 44.26,
+        "llama_server_start_in_window": "2026-10-01T19:14:04.691000Z",
+        "server_log_message": "llama-server started in 42.19 seconds"
+      },
+      {
+        "request": "meaningful capability-probe @ 2026-10-01T19:16:58.198434Z",
+        "audit_load_duration_s": 41.648,
+        "llama_server_start_in_window": "2026-10-01T19:16:59.263000Z",
+        "server_log_message": "llama-server started in 40.58 seconds"
+      },
+      {
+        "request": "meaningful capability-probe @ 2026-10-01T19:25:54.125349Z",
+        "audit_load_duration_s": 44.567,
+        "llama_server_start_in_window": "2026-10-01T19:25:56.579000Z",
+        "server_log_message": "llama-server started in 42.11 seconds"
+      },
+      {
+        "request": "meaningful capability-probe @ 2026-10-01T19:26:58.300185Z",
+        "audit_load_duration_s": 41.634,
+        "llama_server_start_in_window": "2026-10-01T19:26:59.627000Z",
+        "server_log_message": "llama-server started in 40.30 seconds"
+      },
+      {
+        "request": "meaningful capability-probe @ 2026-10-01T19:34:25.419871Z",
+        "audit_load_duration_s": 43.31,
+        "llama_server_start_in_window": "2026-10-01T19:34:27.418000Z",
+        "server_log_message": "llama-server started in 41.31 seconds"
+      }
+    ]
+  },
+  "ollama_server_log": {
+    "status": "parsed",
+    "source_log": "<USER_HOME>/AppData/Local/Ollama/server-4.log",
+    "source_log_sha256": "0049fcf4019f25b14dbb0c064557e472a770aba7cc1874463fee6f9f8ef866f5",
+    "excerpt_file": "<PROJECT_ROOT>/outputs/revision57/analysis/A2_pilot_requests/ollama_server_log_excerpt.json",
+    "audit_attempts_matched_to_log_chat_lines": 66,
+    "outlier_log_record": {
+      "log_line": 1296,
+      "gin_local": "2026-10-02T00:13:26+07:00",
+      "gin_utc": "2026-10-01T17:13:26Z",
+      "status": 200,
+      "duration": "2m14s",
+      "method": "POST",
+      "route": "/api/chat",
+      "task": 4999,
+      "n_ctx_slot": 4096,
+      "task_n_tokens": 596,
+      "cached_n_tokens": 260,
+      "prompt_eval_ms": 143.85,
+      "prompt_eval_tokens_new": 336,
+      "eval_ms": 133909.55,
+      "eval_tokens": 51,
+      "n_tokens_at_release": 646,
+      "truncated": 0,
+      "prompt_cache_state_before": {
+        "prompts": 19,
+        "MiB": 3793.262
+      }
+    },
+    "api_calls_from_any_client_during_outlier": [],
+    "llama_server_start_before_M1": {
+      "log_line": 295,
+      "time_local": "2026-10-02T00:02:46.908+07:00",
+      "time_utc": "2026-10-01T17:02:46.908000Z",
+      "msg": "starting llama-server"
+    },
+    "next_llama_server_start_after_M1": {
+      "log_line": 2217,
+      "time_local": "2026-10-02T00:30:10.061+07:00",
+      "time_utc": "2026-10-01T17:30:10.061000Z",
+      "msg": "starting llama-server"
+    },
+    "unload_calls_post_api_generate_2026-10-01_17:03-17:31Z": [
+      {
+        "log_line": 2196,
+        "gin_utc": "2026-10-01T17:24:13Z",
+        "method": "POST",
+        "route": "/api/generate",
+        "duration": "155.1019ms"
+      },
+      {
+        "log_line": 2455,
+        "gin_utc": "2026-10-01T17:30:50Z",
+        "method": "POST",
+        "route": "/api/generate",
+        "duration": "23.7112ms"
+      },
+      {
+        "log_line": 2703,
+        "gin_utc": "2026-10-01T17:30:57Z",
+        "method": "POST",
+        "route": "/api/generate",
+        "duration": "23.5356ms"
+      }
+    ],
+    "residency_reading": "The model process started for the summary run (load finished about 41 s after the start above) served the M1, M0 and initial-M2 requests without any reload; the first POST /api/generate (an unload) in the window is listed above and precedes the next llama-server start.",
+    "model_placement_lines": [
+      {
+        "log_line": 79,
+        "msg": "common_params_fit_impl: projected to use 5319 MiB of device memory vs. 7113 MiB of free device memory"
+      },
+      {
+        "log_line": 199,
+        "msg": "load_tensors: offloaded 37/37 layers to GPU"
+      },
+      {
+        "log_line": 201,
+        "msg": "load_tensors:        CUDA0 model buffer size =  4643.78 MiB"
+      },
+      {
+        "log_line": 223,
+        "msg": "llama_kv_cache:      CUDA0 KV buffer size =   576.00 MiB"
+      },
+      {
+        "log_line": 320,
+        "msg": "common_params_fit_impl: projected to use 5319 MiB of device memory vs. 7113 MiB of free device memory"
+      },
+      {
+        "log_line": 440,
+        "msg": "load_tensors: offloaded 37/37 layers to GPU"
+      }
+    ],
+    "free_vram_values_are_stale": 4,
+    "free_vram_note": "The log repeatedly warns 'unable to refresh free memory, using old values' (GPU discovery watchdog timed out), and every load in the window reports the same free VRAM (6.9 GiB / 7113 MiB), so those values are not usable as VRAM snapshots.",
+    "per_request_server_timings_pilot_translation": [
+      {
+        "mode": "M1",
+        "segment": "s0000002",
+        "gin_utc": "2026-10-01T17:11:01Z",
+        "task_n_tokens": 508,
+        "cached_prefix_tokens": 3,
+        "prompt_eval_tokens_new": 505,
+        "prompt_eval_ms": 320.91,
+        "eval_tokens": 50,
+        "eval_ms": 757.44,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 2976.579
+      },
+      {
+        "mode": "M1",
+        "segment": "s0000003",
+        "gin_utc": "2026-10-01T17:11:02Z",
+        "task_n_tokens": 559,
+        "cached_prefix_tokens": 260,
+        "prompt_eval_tokens_new": 299,
+        "prompt_eval_ms": 144.15,
+        "eval_tokens": 47,
+        "eval_ms": 715.6,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 3054.914
+      },
+      {
+        "mode": "M1",
+        "segment": "s0000004",
+        "gin_utc": "2026-10-01T17:11:04Z",
+        "task_n_tokens": 612,
+        "cached_prefix_tokens": 260,
+        "prompt_eval_tokens_new": 352,
+        "prompt_eval_ms": 158.43,
+        "eval_tokens": 62,
+        "eval_ms": 956.39,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 3140.0
+      },
+      {
+        "mode": "M1",
+        "segment": "s0000005",
+        "gin_utc": "2026-10-01T17:11:05Z",
+        "task_n_tokens": 611,
+        "cached_prefix_tokens": 260,
+        "prompt_eval_tokens_new": 351,
+        "prompt_eval_ms": 159.9,
+        "eval_tokens": 51,
+        "eval_ms": 782.0,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 3234.649
+      },
+      {
+        "mode": "M1",
+        "segment": "s0000006",
+        "gin_utc": "2026-10-01T17:11:06Z",
+        "task_n_tokens": 612,
+        "cached_prefix_tokens": 260,
+        "prompt_eval_tokens_new": 352,
+        "prompt_eval_ms": 159.9,
+        "eval_tokens": 52,
+        "eval_ms": 802.64,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 3327.611
+      },
+      {
+        "mode": "M1",
+        "segment": "s0000007",
+        "gin_utc": "2026-10-01T17:11:07Z",
+        "task_n_tokens": 615,
+        "cached_prefix_tokens": 260,
+        "prompt_eval_tokens_new": 355,
+        "prompt_eval_ms": 160.86,
+        "eval_tokens": 54,
+        "eval_ms": 838.53,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 3420.854
+      },
+      {
+        "mode": "M1",
+        "segment": "s0000008",
+        "gin_utc": "2026-10-01T17:11:09Z",
+        "task_n_tokens": 613,
+        "cached_prefix_tokens": 260,
+        "prompt_eval_tokens_new": 353,
+        "prompt_eval_ms": 160.94,
+        "eval_tokens": 51,
+        "eval_ms": 794.56,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 3514.8
+      },
+      {
+        "mode": "M1",
+        "segment": "s0000009",
+        "gin_utc": "2026-10-01T17:11:11Z",
+        "task_n_tokens": 610,
+        "cached_prefix_tokens": 259,
+        "prompt_eval_tokens_new": 351,
+        "prompt_eval_ms": 179.15,
+        "eval_tokens": 54,
+        "eval_ms": 1185.78,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 3608.042
+      },
+      {
+        "mode": "M1",
+        "segment": "s0000010",
+        "gin_utc": "2026-10-01T17:11:12Z",
+        "task_n_tokens": 602,
+        "cached_prefix_tokens": 260,
+        "prompt_eval_tokens_new": 342,
+        "prompt_eval_ms": 157.14,
+        "eval_tokens": 53,
+        "eval_ms": 810.58,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 3701.285
+      },
+      {
+        "mode": "M1",
+        "segment": "s0000011",
+        "gin_utc": "2026-10-01T17:13:26Z",
+        "task_n_tokens": 596,
+        "cached_prefix_tokens": 260,
+        "prompt_eval_tokens_new": 336,
+        "prompt_eval_ms": 143.85,
+        "eval_tokens": 51,
+        "eval_ms": 133909.55,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 3793.262
+      },
+      {
+        "mode": "M1",
+        "segment": "s0000012",
+        "gin_utc": "2026-10-01T17:13:27Z",
+        "task_n_tokens": 588,
+        "cached_prefix_tokens": 260,
+        "prompt_eval_tokens_new": 328,
+        "prompt_eval_ms": 145.5,
+        "eval_tokens": 49,
+        "eval_ms": 735.02,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 3884.114
+      },
+      {
+        "mode": "M0",
+        "segment": "s0000002",
+        "gin_utc": "2026-10-01T17:15:28Z",
+        "task_n_tokens": 294,
+        "cached_prefix_tokens": 225,
+        "prompt_eval_tokens_new": 69,
+        "prompt_eval_ms": 47.28,
+        "eval_tokens": 51,
+        "eval_ms": 749.84,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 3895.225
+      },
+      {
+        "mode": "M0",
+        "segment": "s0000003",
+        "gin_utc": "2026-10-01T17:15:29Z",
+        "task_n_tokens": 288,
+        "cached_prefix_tokens": 259,
+        "prompt_eval_tokens_new": 29,
+        "prompt_eval_ms": 38.19,
+        "eval_tokens": 48,
+        "eval_ms": 851.58,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 3895.225
+      },
+      {
+        "mode": "M0",
+        "segment": "s0000004",
+        "gin_utc": "2026-10-01T17:15:30Z",
+        "task_n_tokens": 294,
+        "cached_prefix_tokens": 259,
+        "prompt_eval_tokens_new": 35,
+        "prompt_eval_ms": 27.28,
+        "eval_tokens": 56,
+        "eval_ms": 829.51,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 3895.225
+      },
+      {
+        "mode": "M0",
+        "segment": "s0000005",
+        "gin_utc": "2026-10-01T17:15:31Z",
+        "task_n_tokens": 290,
+        "cached_prefix_tokens": 259,
+        "prompt_eval_tokens_new": 31,
+        "prompt_eval_ms": 38.43,
+        "eval_tokens": 51,
+        "eval_ms": 982.89,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 3895.225
+      },
+      {
+        "mode": "M0",
+        "segment": "s0000006",
+        "gin_utc": "2026-10-01T17:15:33Z",
+        "task_n_tokens": 292,
+        "cached_prefix_tokens": 259,
+        "prompt_eval_tokens_new": 33,
+        "prompt_eval_ms": 47.83,
+        "eval_tokens": 54,
+        "eval_ms": 1566.03,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 3895.225
+      },
+      {
+        "mode": "M0",
+        "segment": "s0000007",
+        "gin_utc": "2026-10-01T17:15:35Z",
+        "task_n_tokens": 292,
+        "cached_prefix_tokens": 259,
+        "prompt_eval_tokens_new": 33,
+        "prompt_eval_ms": 29.61,
+        "eval_tokens": 54,
+        "eval_ms": 1799.53,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 3895.225
+      },
+      {
+        "mode": "M0",
+        "segment": "s0000008",
+        "gin_utc": "2026-10-01T17:15:37Z",
+        "task_n_tokens": 293,
+        "cached_prefix_tokens": 259,
+        "prompt_eval_tokens_new": 34,
+        "prompt_eval_ms": 63.84,
+        "eval_tokens": 51,
+        "eval_ms": 1710.32,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 3895.225
+      },
+      {
+        "mode": "M0",
+        "segment": "s0000009",
+        "gin_utc": "2026-10-01T17:15:39Z",
+        "task_n_tokens": 294,
+        "cached_prefix_tokens": 259,
+        "prompt_eval_tokens_new": 35,
+        "prompt_eval_ms": 75.31,
+        "eval_tokens": 54,
+        "eval_ms": 1844.92,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 3895.225
+      },
+      {
+        "mode": "M0",
+        "segment": "s0000010",
+        "gin_utc": "2026-10-01T17:15:42Z",
+        "task_n_tokens": 291,
+        "cached_prefix_tokens": 258,
+        "prompt_eval_tokens_new": 33,
+        "prompt_eval_ms": 31.19,
+        "eval_tokens": 54,
+        "eval_ms": 1858.66,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 3895.225
+      },
+      {
+        "mode": "M0",
+        "segment": "s0000011",
+        "gin_utc": "2026-10-01T17:15:44Z",
+        "task_n_tokens": 291,
+        "cached_prefix_tokens": 259,
+        "prompt_eval_tokens_new": 32,
+        "prompt_eval_ms": 70.14,
+        "eval_tokens": 49,
+        "eval_ms": 1639.56,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 3895.225
+      },
+      {
+        "mode": "M0",
+        "segment": "s0000012",
+        "gin_utc": "2026-10-01T17:15:46Z",
+        "task_n_tokens": 288,
+        "cached_prefix_tokens": 259,
+        "prompt_eval_tokens_new": 29,
+        "prompt_eval_ms": 70.78,
+        "eval_tokens": 49,
+        "eval_ms": 1646.19,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 3895.225
+      },
+      {
+        "mode": "M2",
+        "segment": "s0000002",
+        "gin_utc": "2026-10-01T17:17:24Z",
+        "task_n_tokens": 620,
+        "cached_prefix_tokens": 260,
+        "prompt_eval_tokens_new": 360,
+        "prompt_eval_ms": 164.78,
+        "eval_tokens": 50,
+        "eval_ms": 753.27,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 3857.393
+      },
+      {
+        "mode": "M2",
+        "segment": "s0000003",
+        "gin_utc": "2026-10-01T17:17:25Z",
+        "task_n_tokens": 671,
+        "cached_prefix_tokens": 260,
+        "prompt_eval_tokens_new": 411,
+        "prompt_eval_ms": 175.9,
+        "eval_tokens": 49,
+        "eval_ms": 737.66,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 3951.48
+      },
+      {
+        "mode": "M2",
+        "segment": "s0000004",
+        "gin_utc": "2026-10-01T17:17:26Z",
+        "task_n_tokens": 724,
+        "cached_prefix_tokens": 543,
+        "prompt_eval_tokens_new": 181,
+        "prompt_eval_ms": 85.57,
+        "eval_tokens": 61,
+        "eval_ms": 930.48,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 3957.949
+      },
+      {
+        "mode": "M2",
+        "segment": "s0000005",
+        "gin_utc": "2026-10-01T17:17:28Z",
+        "task_n_tokens": 723,
+        "cached_prefix_tokens": 546,
+        "prompt_eval_tokens_new": 177,
+        "prompt_eval_ms": 85.53,
+        "eval_tokens": 58,
+        "eval_ms": 882.71,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 3975.248
+      },
+      {
+        "mode": "M2",
+        "segment": "s0000006",
+        "gin_utc": "2026-10-01T17:17:29Z",
+        "task_n_tokens": 724,
+        "cached_prefix_tokens": 545,
+        "prompt_eval_tokens_new": 179,
+        "prompt_eval_ms": 84.97,
+        "eval_tokens": 55,
+        "eval_ms": 833.02,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 3991.702
+      },
+      {
+        "mode": "M2",
+        "segment": "s0000007",
+        "gin_utc": "2026-10-01T17:17:30Z",
+        "task_n_tokens": 727,
+        "cached_prefix_tokens": 548,
+        "prompt_eval_tokens_new": 179,
+        "prompt_eval_ms": 85.76,
+        "eval_tokens": 54,
+        "eval_ms": 817.71,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 4007.172
+      },
+      {
+        "mode": "M2",
+        "segment": "s0000008",
+        "gin_utc": "2026-10-01T17:17:31Z",
+        "task_n_tokens": 725,
+        "cached_prefix_tokens": 545,
+        "prompt_eval_tokens_new": 180,
+        "prompt_eval_ms": 85.88,
+        "eval_tokens": 51,
+        "eval_ms": 763.51,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 4023.626
+      },
+      {
+        "mode": "M2",
+        "segment": "s0000009",
+        "gin_utc": "2026-10-01T17:17:32Z",
+        "task_n_tokens": 722,
+        "cached_prefix_tokens": 541,
+        "prompt_eval_tokens_new": 181,
+        "prompt_eval_ms": 84.46,
+        "eval_tokens": 54,
+        "eval_ms": 818.68,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 4039.378
+      },
+      {
+        "mode": "M2",
+        "segment": "s0000010",
+        "gin_utc": "2026-10-01T17:17:34Z",
+        "task_n_tokens": 714,
+        "cached_prefix_tokens": 536,
+        "prompt_eval_tokens_new": 178,
+        "prompt_eval_ms": 89.67,
+        "eval_tokens": 101,
+        "eval_ms": 1545.24,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 4056.395
+      },
+      {
+        "mode": "M2",
+        "segment": "s0000011",
+        "gin_utc": "2026-10-01T17:17:35Z",
+        "task_n_tokens": 708,
+        "cached_prefix_tokens": 530,
+        "prompt_eval_tokens_new": 178,
+        "prompt_eval_ms": 83.38,
+        "eval_tokens": 48,
+        "eval_ms": 717.87,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 4080.022
+      },
+      {
+        "mode": "M2",
+        "segment": "s0000012",
+        "gin_utc": "2026-10-01T17:17:36Z",
+        "task_n_tokens": 700,
+        "cached_prefix_tokens": 525,
+        "prompt_eval_tokens_new": 175,
+        "prompt_eval_ms": 86.17,
+        "eval_tokens": 49,
+        "eval_ms": 731.8,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 4096.757
+      },
+      {
+        "mode": "M2",
+        "segment": "s0000002",
+        "gin_utc": "2026-10-01T17:32:14Z",
+        "task_n_tokens": 624,
+        "cached_prefix_tokens": 515,
+        "prompt_eval_tokens_new": 621,
+        "prompt_eval_ms": 255.51,
+        "eval_tokens": 50,
+        "eval_ms": 744.79,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 5.767
+      },
+      {
+        "mode": "M2",
+        "segment": "s0000003",
+        "gin_utc": "2026-10-01T17:32:15Z",
+        "task_n_tokens": 675,
+        "cached_prefix_tokens": 260,
+        "prompt_eval_tokens_new": 415,
+        "prompt_eval_ms": 176.68,
+        "eval_tokens": 47,
+        "eval_ms": 690.37,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 100.416
+      },
+      {
+        "mode": "M2",
+        "segment": "s0000004",
+        "gin_utc": "2026-10-01T17:32:16Z",
+        "task_n_tokens": 728,
+        "cached_prefix_tokens": 260,
+        "prompt_eval_tokens_new": 468,
+        "prompt_eval_ms": 188.49,
+        "eval_tokens": 61,
+        "eval_ms": 910.8,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 201.816
+      },
+      {
+        "mode": "M2",
+        "segment": "s0000005",
+        "gin_utc": "2026-10-01T17:32:17Z",
+        "task_n_tokens": 727,
+        "cached_prefix_tokens": 260,
+        "prompt_eval_tokens_new": 467,
+        "prompt_eval_ms": 193.77,
+        "eval_tokens": 51,
+        "eval_ms": 760.55,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 312.638
+      },
+      {
+        "mode": "M2",
+        "segment": "s0000006",
+        "gin_utc": "2026-10-01T17:32:18Z",
+        "task_n_tokens": 728,
+        "cached_prefix_tokens": 260,
+        "prompt_eval_tokens_new": 468,
+        "prompt_eval_ms": 193.23,
+        "eval_tokens": 55,
+        "eval_ms": 819.61,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 421.914
+      },
+      {
+        "mode": "M2",
+        "segment": "s0000007",
+        "gin_utc": "2026-10-01T17:32:20Z",
+        "task_n_tokens": 731,
+        "cached_prefix_tokens": 260,
+        "prompt_eval_tokens_new": 471,
+        "prompt_eval_ms": 192.73,
+        "eval_tokens": 54,
+        "eval_ms": 800.14,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 531.892
+      },
+      {
+        "mode": "M2",
+        "segment": "s0000008",
+        "gin_utc": "2026-10-01T17:32:21Z",
+        "task_n_tokens": 729,
+        "cached_prefix_tokens": 260,
+        "prompt_eval_tokens_new": 469,
+        "prompt_eval_ms": 192.57,
+        "eval_tokens": 51,
+        "eval_ms": 743.88,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 642.152
+      },
+      {
+        "mode": "M2",
+        "segment": "s0000009",
+        "gin_utc": "2026-10-01T17:32:22Z",
+        "task_n_tokens": 726,
+        "cached_prefix_tokens": 259,
+        "prompt_eval_tokens_new": 467,
+        "prompt_eval_ms": 191.47,
+        "eval_tokens": 54,
+        "eval_ms": 786.36,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 751.709
+      },
+      {
+        "mode": "M2",
+        "segment": "s0000010",
+        "gin_utc": "2026-10-01T17:32:23Z",
+        "task_n_tokens": 718,
+        "cached_prefix_tokens": 260,
+        "prompt_eval_tokens_new": 458,
+        "prompt_eval_ms": 191.6,
+        "eval_tokens": 51,
+        "eval_ms": 760.1,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 861.265
+      },
+      {
+        "mode": "M2",
+        "segment": "s0000011",
+        "gin_utc": "2026-10-01T17:32:24Z",
+        "task_n_tokens": 712,
+        "cached_prefix_tokens": 260,
+        "prompt_eval_tokens_new": 452,
+        "prompt_eval_ms": 194.15,
+        "eval_tokens": 48,
+        "eval_ms": 710.23,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 969.275
+      },
+      {
+        "mode": "M2",
+        "segment": "s0000012",
+        "gin_utc": "2026-10-01T17:32:25Z",
+        "task_n_tokens": 704,
+        "cached_prefix_tokens": 260,
+        "prompt_eval_tokens_new": 444,
+        "prompt_eval_ms": 176.91,
+        "eval_tokens": 49,
+        "eval_ms": 726.68,
+        "truncated": 0,
+        "host_prompt_cache_before_MiB": 1076.019
+      }
+    ]
+  },
+  "explanation": {
+    "best_supported": "A transient slowdown of token generation on the shared laptop GPU that was external to the request: prompt processing ran at normal speed (0.14385 s for 596 prompt tokens), then 51 output tokens took 133.909545 s (2625.68 ms/token) against 15.0-21.96 ms/token for the other 10 M1 requests. There was no retry, no truncation, no model reload, no option change and no other Ollama client. The device-wide VRAM peak sampled during the M1 stage (7948.0 MB of 8192 MiB) was 2360.0 MB higher than in the uncached initial M2 stage served by the same llama-server process, and the M0 stage two minutes later (peak 7616.0 MB) decoded 7 of 11 requests below 40 tok/s (29.1-34.5 tok/s). Both point to another GPU consumer that was active at some time during the M1 stage (17:11:00-17:13:27 UTC) and the M0 stage (17:15:27-17:15:46 UTC) but not during the initial M2 stage (17:17:23-17:17:36 UTC).",
+    "evidence": [
+      "audit record <PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/e0e63a9449425a7e-1790874672362429000-11/attempt-1.json: ollama_runtime eval_duration 133.909545 s, eval_count 51, prompt_eval_duration 0.14385 s, prompt_eval_count 596, load_duration 0.30422 s, done_reason stop, attempt 1 only",
+      "Ollama server log task 4999: prompt eval 143.85 ms / 336 new tokens (260 cached prefix tokens), eval 133909.55 ms / 51 tokens, truncated = 0, GIN duration 2m14s",
+      "neighbours in the same process with the same options: s0000010 65.39 tok/s, s0000012 66.66 tok/s",
+      "runtime.jsonl line 10 vram_peak_mb 7948.0 (M1) vs lines [14, 25] vram_peak_mb [5588.0, 5507.0] (uncached M2 runs)",
+      "runtime.jsonl line 13 (M0) vram_peak_mb 7616.0 with 7/11 M0 requests decoding below 40 tok/s",
+      "model_fallback.json :: compute_fallback.reason (2026-10-02) records that unrelated Python GPU workloads occupied most device memory on this laptop during the full-stream run; this shows such workloads existed during the project but is not direct evidence for 2026-10-01 17:11Z"
+    ],
+    "ruled_out": [
+      "retry or validation failure (1 attempt, status completed)",
+      "truncation (done_reason stop; server log truncated = 0)",
+      "model (re)load (see what_ran_before.model_reload; no 'starting llama-server' between the load before M1 and the next one after M2-initial, see ollama_server_log)",
+      "options change (single option set across the M1 run)",
+      "prompt length (596 prompt tokens, inside the M1 range 508-615; prompt evaluation speed normal)",
+      "host prompt-cache growth inside llama-server alone (3793.262 MiB before the outlier; the later initial M2 run decoded normally with 3857.393-4096.757 MiB)",
+      "another Ollama client (no API call in the window)"
+    ],
+    "limits": [
+      "No per-process GPU or CPU telemetry was recorded; the VRAM sampler stores only one device-wide maximum per stage, so the identity and timing of the other GPU consumer are unknown.",
+      "The mechanism (WDDM memory oversubscription with system-memory fallback, GPU time-slicing, or power/thermal throttling) cannot be distinguished from these logs.",
+      "Ollama's free-VRAM figures at model loads are stale cached values in this window and cannot be used.",
+      "The request was not repeated under controlled conditions; this analysis does not run inference."
+    ],
+    "consequence_for_table_2": "Pilot per-mode latency is confounded by device contention: M0 has the highest median (1.90 s) although its prompts are the shortest, because its decode throughput was halved, not because of the mode. Latency differences between M0, M1 and M2 in Table 2 should not be interpreted as mode costs."
+  }
+}

@@ -1,0 +1,1526 @@
+{
+  "script": "<PROJECT_ROOT>/outputs/revision57/analysis/A2_pilot_requests/reconcile_requests.py",
+  "generated_utc": "2026-11-07T23:07:01Z",
+  "python": "3.11.16",
+  "root": "<PROJECT_ROOT>",
+  "read_only_inputs": true,
+  "task": "TASK 1 - reconcile the translation request count (reviewer comment 5)",
+  "vtubeclip_importable": true,
+  "vtubeclip_import_error": null,
+  "headline": {
+    "translation_requests_in_audit_records": 204,
+    "decomposition": [
+      {
+        "component": "M1 (context) pilot",
+        "project": "pilot_5min_c4db33ee",
+        "requests": 11,
+        "first_request_start_utc": "2026-10-01T17:11:00.275173Z",
+        "last_response_created_at_utc": "2026-10-01T17:13:27.8781317Z",
+        "model": "qwen3:8b",
+        "placement": "Ollama default placement (GPU)"
+      },
+      {
+        "component": "M0 (segment) pilot",
+        "project": "pilot_5min_c4db33ee",
+        "requests": 11,
+        "first_request_start_utc": "2026-10-01T17:15:27.596759Z",
+        "last_response_created_at_utc": "2026-10-01T17:15:46.0745728Z",
+        "model": "qwen3:8b",
+        "placement": "Ollama default placement (GPU)"
+      },
+      {
+        "component": "M2 (context_glossary) pilot initial (glossary source terms reduced to '?') [superseded; not used in any export]",
+        "project": "pilot_5min_c4db33ee",
+        "requests": 11,
+        "first_request_start_utc": "2026-10-01T17:17:23.179967Z",
+        "last_response_created_at_utc": "2026-10-01T17:17:36.7503008Z",
+        "model": "qwen3:8b",
+        "placement": "Ollama default placement (GPU)"
+      },
+      {
+        "component": "M2 (context_glossary) pilot repeat after glossary encoding repair",
+        "project": "pilot_5min_c4db33ee",
+        "requests": 11,
+        "first_request_start_utc": "2026-10-01T17:32:12.916568Z",
+        "last_response_created_at_utc": "2026-10-01T17:32:25.6865208Z",
+        "model": "qwen3:8b",
+        "placement": "Ollama default placement (GPU)"
+      },
+      {
+        "component": "M1 (context) full stream",
+        "project": "full_stream_850a0554",
+        "requests": 160,
+        "first_request_start_utc": "2026-10-02T04:19:59.166904Z",
+        "last_response_created_at_utc": "2026-10-02T04:57:43.3897684Z",
+        "model": "qwen3:4b",
+        "placement": "CPU (num_gpu=0)"
+      }
+    ],
+    "equation": "204 = 33 (final pilot M0+M1+M2, 11 targets x 3 modes) + 11 (initial M2 run sent with the glossary whose Japanese source terms had become '?', superseded) + 160 (full-stream M1, Qwen3 4B, CPU)",
+    "reviewer_hypothesis_204_equals_193_plus_11_initial_M2": true,
+    "http_attempts_total": 204,
+    "retries_total": 0,
+    "failed_attempts_total": 0,
+    "truncated_responses_total": 0,
+    "final_failures_total": 0,
+    "accepted_outputs_total": 204,
+    "distinct_targets": {
+      "pilot_5min": 11,
+      "full_stream": 160
+    },
+    "mode_outputs_in_final_artifacts": "pilot: 3 mode outputs x 11 targets = 33 (translations/segment.json, context.json, context_glossary.json); full stream: 1 mode output x 160 targets (translations/context.json). Accepted outputs in use = 193; 11 accepted initial-M2 outputs remain only in translation_cache/ and the audit records.",
+    "translation_requests_in_meaningful_folder": 0,
+    "sources": [
+      "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/*/attempt-*.json (request_id prefix 'translation-')",
+      "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/*/attempt-*.json (request_id prefix 'translation-')",
+      "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests/*/attempt-*.json (contains no translation requests)"
+    ]
+  },
+  "translation_runs": [
+    {
+      "project": "pilot_5min_c4db33ee",
+      "run_label": "M1 (context) pilot",
+      "mode": "context",
+      "model": "qwen3:8b",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "options": {
+        "num_ctx": 4096,
+        "temperature": 0.0,
+        "seed": 42,
+        "num_predict": 1024
+      },
+      "placement": "Ollama default placement (GPU)",
+      "first_request_start_utc": "2026-10-01T17:11:00.275173Z",
+      "last_response_created_at_utc": "2026-10-01T17:13:27.8781317Z",
+      "distinct_target_segment_ids": 11,
+      "target_id_range": [
+        "video_e5d8005471cdccc8_c4db33ee:s0000002",
+        "video_e5d8005471cdccc8_c4db33ee:s0000012"
+      ],
+      "logical_requests": 11,
+      "http_attempts": 11,
+      "retries_attempt_gt_1": 0,
+      "failed_attempts": 0,
+      "failed_attempts_by_class": {},
+      "truncated_responses_done_reason_length": 0,
+      "first_attempt_accepted": 11,
+      "final_failures": 0,
+      "accepted_outputs": 11,
+      "latency_s_client": {
+        "n": 11,
+        "min": 1.062,
+        "median": 1.215,
+        "mean": 13.358,
+        "p90_nearest_rank": 1.611,
+        "p90_linear_interpolation": 1.611,
+        "max": 134.409,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "ollama_total_duration_s": {
+        "n": 11,
+        "min": 1.06,
+        "median": 1.215,
+        "mean": 13.357,
+        "p90_nearest_rank": 1.609,
+        "p90_linear_interpolation": 1.609,
+        "max": 134.408,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "ollama_load_duration_s": {
+        "n": 11,
+        "min": 0.135,
+        "median": 0.204,
+        "mean": 0.209,
+        "p90_nearest_rank": 0.242,
+        "p90_linear_interpolation": 0.242,
+        "max": 0.304,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "decode_tokens_per_s": {
+        "n": 11,
+        "min": 0.4,
+        "median": 64.8,
+        "mean": 57.6,
+        "p90_nearest_rank": 66.0,
+        "p90_linear_interpolation": 66.0,
+        "max": 66.7,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "mean_prompt_eval_count": 593.27,
+      "sum_prompt_eval_count": 6526,
+      "mean_eval_count": 52.18,
+      "sum_eval_count": 574,
+      "glossary": null,
+      "runtime_jsonl": {
+        "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/runtime.jsonl line 10",
+        "timestamp_utc": "2026-10-01T17:13:27.898916+00:00",
+        "stage": "translation_context",
+        "duration_s": 147.67071600000054,
+        "processed_audio_s": 35.389999999999986,
+        "rtf": 4.172667872280322,
+        "cache_hit": false,
+        "vram_peak_mb": 7948.0,
+        "ram_peak_mb_python_tree": 223.94921875,
+        "llm_metrics_requests_total_(=HTTP attempts)": 11,
+        "llm_metrics_failed_attempts": 0,
+        "llm_metrics_cache_hits": 0
+      },
+      "stage_file": {
+        "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/stage-619ac9bb6be9ddf1-1790874807897349300.json",
+        "requests_total": 11,
+        "failed_attempts": 0,
+        "cache_hits": 0,
+        "duration_s": 147.63711409999814,
+        "status": "completed"
+      },
+      "audit_folders": [
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/9a7d4bd57d700f91-1790874660275172700-2",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/3de5b7cfddc33e4a-1790874661619418000-3",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/22eb6d5d4013f114-1790874662735811700-4",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/6cd1023e0d14e5a6-1790874664148512400-5",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/524c04116ae9b672-1790874665389803400-6",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/49d8febe5a894694-1790874666634826500-7",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/f7598a9bc68f7791-1790874667952660900-8",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/759bef3ee3a1a64e-1790874669367436800-9",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/fcc598caf467d98b-1790874671076605200-10",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/e0e63a9449425a7e-1790874672362429000-11",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/a6d9975376dad5d7-1790874806814991300-12"
+      ]
+    },
+    {
+      "project": "pilot_5min_c4db33ee",
+      "run_label": "M0 (segment) pilot",
+      "mode": "segment",
+      "model": "qwen3:8b",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "options": {
+        "num_ctx": 4096,
+        "temperature": 0.0,
+        "seed": 42,
+        "num_predict": 1024
+      },
+      "placement": "Ollama default placement (GPU)",
+      "first_request_start_utc": "2026-10-01T17:15:27.596759Z",
+      "last_response_created_at_utc": "2026-10-01T17:15:46.0745728Z",
+      "distinct_target_segment_ids": 11,
+      "target_id_range": [
+        "video_e5d8005471cdccc8_c4db33ee:s0000002",
+        "video_e5d8005471cdccc8_c4db33ee:s0000012"
+      ],
+      "logical_requests": 11,
+      "http_attempts": 11,
+      "retries_attempt_gt_1": 0,
+      "failed_attempts": 0,
+      "failed_attempts_by_class": {},
+      "truncated_responses_done_reason_length": 0,
+      "first_attempt_accepted": 11,
+      "final_failures": 0,
+      "accepted_outputs": 11,
+      "latency_s_client": {
+        "n": 11,
+        "min": 0.962,
+        "median": 1.898,
+        "mean": 1.654,
+        "p90_nearest_rank": 2.131,
+        "p90_linear_interpolation": 2.131,
+        "max": 2.159,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "ollama_total_duration_s": {
+        "n": 11,
+        "min": 0.959,
+        "median": 1.897,
+        "mean": 1.651,
+        "p90_nearest_rank": 2.129,
+        "p90_linear_interpolation": 2.129,
+        "max": 2.155,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "ollama_load_duration_s": {
+        "n": 11,
+        "min": 0.135,
+        "median": 0.183,
+        "mean": 0.188,
+        "p90_nearest_rank": 0.234,
+        "p90_linear_interpolation": 0.234,
+        "max": 0.241,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "decode_tokens_per_s": {
+        "n": 11,
+        "min": 29.1,
+        "median": 30.0,
+        "mean": 41.5,
+        "p90_nearest_rank": 67.5,
+        "p90_linear_interpolation": 67.5,
+        "max": 68.0,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "mean_prompt_eval_count": 291.55,
+      "sum_prompt_eval_count": 3207,
+      "mean_eval_count": 51.91,
+      "sum_eval_count": 571,
+      "glossary": null,
+      "runtime_jsonl": {
+        "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/runtime.jsonl line 13",
+        "timestamp_utc": "2026-10-01T17:15:46.088165+00:00",
+        "stage": "translation_segment",
+        "duration_s": 18.529758300006506,
+        "processed_audio_s": 35.389999999999986,
+        "rtf": 0.52358740604709,
+        "cache_hit": false,
+        "vram_peak_mb": 7616.0,
+        "ram_peak_mb_python_tree": 53.48828125,
+        "llm_metrics_requests_total_(=HTTP attempts)": 11,
+        "llm_metrics_failed_attempts": 0,
+        "llm_metrics_cache_hits": 0
+      },
+      "stage_file": {
+        "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/stage-bba51db0c41cf35b-1790874946086499700.json",
+        "requests_total": 11,
+        "failed_attempts": 0,
+        "cache_hits": 0,
+        "duration_s": 18.499210800000583,
+        "status": "completed"
+      },
+      "audit_folders": [
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/6d8b860bbfd5f406-1790874927596759200-2",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/fc1b07e944cf2e7a-1790874928585485300-3",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/fac6981def773dd6-1790874929642206200-4",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/85f51d3460cf7fab-1790874930669995100-5",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/ee53241acb9bd1f4-1790874931906835100-6",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/7502445236013ad1-1790874933730159100-7",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/e4c8fef56ca88dc0-1790874935827385300-8",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/e30978118acd4f82-1790874937840371000-9",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/1c15c751fac1c3fd-1790874940041366900-10",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/3cafde365ee58394-1790874942196714100-11",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/cc52cf896f491b0b-1790874944124781700-12"
+      ]
+    },
+    {
+      "project": "pilot_5min_c4db33ee",
+      "run_label": "M2 (context_glossary) pilot initial (glossary source terms reduced to '?')",
+      "mode": "context_glossary",
+      "model": "qwen3:8b",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "options": {
+        "num_ctx": 4096,
+        "temperature": 0.0,
+        "seed": 42,
+        "num_predict": 1024
+      },
+      "placement": "Ollama default placement (GPU)",
+      "first_request_start_utc": "2026-10-01T17:17:23.179967Z",
+      "last_response_created_at_utc": "2026-10-01T17:17:36.7503008Z",
+      "distinct_target_segment_ids": 11,
+      "target_id_range": [
+        "video_e5d8005471cdccc8_c4db33ee:s0000002",
+        "video_e5d8005471cdccc8_c4db33ee:s0000012"
+      ],
+      "logical_requests": 11,
+      "http_attempts": 11,
+      "retries_attempt_gt_1": 0,
+      "failed_attempts": 0,
+      "failed_attempts_by_class": {},
+      "truncated_responses_done_reason_length": 0,
+      "first_attempt_accepted": 11,
+      "final_failures": 0,
+      "accepted_outputs": 11,
+      "latency_s_client": {
+        "n": 11,
+        "min": 1.018,
+        "median": 1.132,
+        "mean": 1.209,
+        "p90_nearest_rank": 1.34,
+        "p90_linear_interpolation": 1.34,
+        "max": 1.897,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "ollama_total_duration_s": {
+        "n": 11,
+        "min": 1.016,
+        "median": 1.131,
+        "mean": 1.208,
+        "p90_nearest_rank": 1.339,
+        "p90_linear_interpolation": 1.339,
+        "max": 1.895,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "ollama_load_duration_s": {
+        "n": 11,
+        "min": 0.134,
+        "median": 0.159,
+        "mean": 0.174,
+        "p90_nearest_rank": 0.229,
+        "p90_linear_interpolation": 0.229,
+        "max": 0.246,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "decode_tokens_per_s": {
+        "n": 11,
+        "min": 65.4,
+        "median": 66.0,
+        "mean": 66.2,
+        "p90_nearest_rank": 66.9,
+        "p90_linear_interpolation": 66.9,
+        "max": 67.0,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "mean_prompt_eval_count": 705.27,
+      "sum_prompt_eval_count": 7758,
+      "mean_eval_count": 57.27,
+      "sum_eval_count": 630,
+      "glossary": {
+        "entries": 2,
+        "entity_types": [
+          "term",
+          "name"
+        ],
+        "source_term_character_classes": [
+          "??????",
+          "?"
+        ],
+        "source_term_character_classes_legend": "J = Japanese character, ? = literal question mark (U+003F); the terms themselves are not reproduced",
+        "japanese_characters_present": false,
+        "all_source_terms_are_question_marks": true,
+        "glossary_payload_sha256": "2c78b7dd03dc02bc09b516274512a571f61021c4d08fb97c97cfeac01a034a61",
+        "glossary_payload_sha256_definition": "sha256 of json.dumps(payload['glossary'], ensure_ascii=False, sort_keys=True) as sent in the user message"
+      },
+      "runtime_jsonl": {
+        "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/runtime.jsonl line 14",
+        "timestamp_utc": "2026-10-01T17:17:36.765904+00:00",
+        "stage": "translation_context_glossary",
+        "duration_s": 13.626170299998194,
+        "processed_audio_s": 35.389999999999986,
+        "rtf": 0.3850288301779655,
+        "cache_hit": false,
+        "vram_peak_mb": 5588.0,
+        "ram_peak_mb_python_tree": 53.56640625,
+        "llm_metrics_requests_total_(=HTTP attempts)": 11,
+        "llm_metrics_failed_attempts": 0,
+        "llm_metrics_cache_hits": 0
+      },
+      "stage_file": {
+        "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/stage-320836f47f093112-1790875056763956700.json",
+        "requests_total": 11,
+        "failed_attempts": 0,
+        "cache_hits": 0,
+        "duration_s": 13.597932500000752,
+        "status": "completed"
+      },
+      "audit_folders": [
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/cc295cb7d8bd90d1-1790875043179967100-2",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/0f1e1d2729d45e5b-1790875044312458500-3",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/4a7d9cd625ad4a90-1790875045424496400-4",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/7559b324058bb640-1790875046791711900-5",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/8308588973c54f4f-1790875048038235900-6",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/e4764110dd869558-1790875049195042700-7",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/cd42894897e91d95-1790875050432875300-8",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/43180ba38f167415-1790875051597989300-9",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/e817cce8ccafa122-1790875052748979900-10",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/4918739458facbbf-1790875054676441900-11",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/8c30d5f9b2f5e9e3-1790875055731613200-12"
+      ]
+    },
+    {
+      "project": "pilot_5min_c4db33ee",
+      "run_label": "M2 (context_glossary) pilot repeat after glossary encoding repair",
+      "mode": "context_glossary",
+      "model": "qwen3:8b",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "options": {
+        "num_ctx": 4096,
+        "temperature": 0.0,
+        "seed": 42,
+        "num_predict": 1024
+      },
+      "placement": "Ollama default placement (GPU)",
+      "first_request_start_utc": "2026-10-01T17:32:12.916568Z",
+      "last_response_created_at_utc": "2026-10-01T17:32:25.6865208Z",
+      "distinct_target_segment_ids": 11,
+      "target_id_range": [
+        "video_e5d8005471cdccc8_c4db33ee:s0000002",
+        "video_e5d8005471cdccc8_c4db33ee:s0000012"
+      ],
+      "logical_requests": 11,
+      "http_attempts": 11,
+      "retries_attempt_gt_1": 0,
+      "failed_attempts": 0,
+      "failed_attempts_by_class": {},
+      "truncated_responses_done_reason_length": 0,
+      "first_attempt_accepted": 11,
+      "final_failures": 0,
+      "accepted_outputs": 11,
+      "latency_s_client": {
+        "n": 11,
+        "min": 1.042,
+        "median": 1.137,
+        "mean": 1.14,
+        "p90_nearest_rank": 1.19,
+        "p90_linear_interpolation": 1.19,
+        "max": 1.266,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "ollama_total_duration_s": {
+        "n": 11,
+        "min": 1.041,
+        "median": 1.136,
+        "mean": 1.139,
+        "p90_nearest_rank": 1.19,
+        "p90_linear_interpolation": 1.19,
+        "max": 1.265,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "ollama_load_duration_s": {
+        "n": 11,
+        "min": 0.119,
+        "median": 0.129,
+        "mean": 0.13,
+        "p90_nearest_rank": 0.132,
+        "p90_linear_interpolation": 0.132,
+        "max": 0.163,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "decode_tokens_per_s": {
+        "n": 11,
+        "min": 67.0,
+        "median": 67.4,
+        "mean": 67.6,
+        "p90_nearest_rank": 68.6,
+        "p90_linear_interpolation": 68.6,
+        "max": 68.7,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "mean_prompt_eval_count": 709.27,
+      "sum_prompt_eval_count": 7802,
+      "mean_eval_count": 51.91,
+      "sum_eval_count": 571,
+      "glossary": {
+        "entries": 2,
+        "entity_types": [
+          "term",
+          "name"
+        ],
+        "source_term_character_classes": [
+          "JJJJJJ",
+          "J"
+        ],
+        "source_term_character_classes_legend": "J = Japanese character, ? = literal question mark (U+003F); the terms themselves are not reproduced",
+        "japanese_characters_present": true,
+        "all_source_terms_are_question_marks": false,
+        "glossary_payload_sha256": "8e0d31694bd4749c5fc60255b551e55680479d3f9b95e5158b3092983d40d224",
+        "glossary_payload_sha256_definition": "sha256 of json.dumps(payload['glossary'], ensure_ascii=False, sort_keys=True) as sent in the user message"
+      },
+      "runtime_jsonl": {
+        "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/runtime.jsonl line 25",
+        "timestamp_utc": "2026-10-01T17:32:25.936023+00:00",
+        "stage": "translation_context_glossary",
+        "duration_s": 13.052164699998684,
+        "processed_audio_s": 35.389999999999986,
+        "rtf": 0.3688094009606863,
+        "cache_hit": false,
+        "vram_peak_mb": 5507.0,
+        "ram_peak_mb_python_tree": 53.5546875,
+        "llm_metrics_requests_total_(=HTTP attempts)": 11,
+        "llm_metrics_failed_attempts": 0,
+        "llm_metrics_cache_hits": 0
+      },
+      "stage_file": {
+        "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/stage-320836f47f093112-1790875945933980600.json",
+        "requests_total": 11,
+        "failed_attempts": 0,
+        "cache_hits": 0,
+        "duration_s": 13.026139599998714,
+        "status": "completed"
+      },
+      "audit_folders": [
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/cc295cb7d8bd90d1-1790875932916568200-2",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/0f1e1d2729d45e5b-1790875934113953000-3",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/4a7d9cd625ad4a90-1790875935179688000-4",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/7559b324058bb640-1790875936472059000-5",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/8308588973c54f4f-1790875937623486400-6",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/e4764110dd869558-1790875938838463000-7",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/cd42894897e91d95-1790875940034106800-8",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/43180ba38f167415-1790875941168684900-9",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/e817cce8ccafa122-1790875942343313600-10",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/4918739458facbbf-1790875943501306100-11",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/8c30d5f9b2f5e9e3-1790875944606276900-12"
+      ]
+    },
+    {
+      "project": "full_stream_850a0554",
+      "run_label": "M1 (context) full stream",
+      "mode": "context",
+      "model": "qwen3:4b",
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "options": {
+        "num_ctx": 8192,
+        "temperature": 0.0,
+        "seed": 42,
+        "num_predict": 2048,
+        "num_gpu": 0
+      },
+      "placement": "CPU (num_gpu=0)",
+      "first_request_start_utc": "2026-10-02T04:19:59.166904Z",
+      "last_response_created_at_utc": "2026-10-02T04:57:43.3897684Z",
+      "distinct_target_segment_ids": 160,
+      "target_id_range": [
+        "video_e5d8005471cdccc8_850a0554:s0000150",
+        "video_e5d8005471cdccc8_850a0554:s0001308"
+      ],
+      "logical_requests": 160,
+      "http_attempts": 160,
+      "retries_attempt_gt_1": 0,
+      "failed_attempts": 0,
+      "failed_attempts_by_class": {},
+      "truncated_responses_done_reason_length": 0,
+      "first_attempt_accepted": 160,
+      "final_failures": 0,
+      "accepted_outputs": 160,
+      "latency_s_client": {
+        "n": 160,
+        "min": 10.442,
+        "median": 13.108,
+        "mean": 14.075,
+        "p90_nearest_rank": 17.274,
+        "p90_linear_interpolation": 17.275,
+        "max": 51.493,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "ollama_total_duration_s": {
+        "n": 160,
+        "min": 10.44,
+        "median": 13.105,
+        "mean": 14.056,
+        "p90_nearest_rank": 17.069,
+        "p90_linear_interpolation": 17.089,
+        "max": 51.489,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "ollama_load_duration_s": {
+        "n": 160,
+        "min": 0.256,
+        "median": 0.313,
+        "mean": 0.398,
+        "p90_nearest_rank": 0.519,
+        "p90_linear_interpolation": 0.526,
+        "max": 2.23,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "decode_tokens_per_s": {
+        "n": 160,
+        "min": 7.0,
+        "median": 11.4,
+        "mean": 11.1,
+        "p90_nearest_rank": 13.0,
+        "p90_linear_interpolation": 13.0,
+        "max": 13.8,
+        "p90_definitions": "nearest-rank = sorted[ceil(0.9*n)-1]; linear = numpy-style interpolation at 0.9*(n-1)"
+      },
+      "mean_prompt_eval_count": 587.14,
+      "sum_prompt_eval_count": 93943,
+      "mean_eval_count": 76.76,
+      "sum_eval_count": 12282,
+      "glossary": null,
+      "runtime_jsonl": {
+        "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/runtime.jsonl line 13",
+        "timestamp_utc": "2026-10-02T04:57:44.303416+00:00",
+        "stage": "translation_context",
+        "duration_s": 2265.1857073,
+        "processed_audio_s": 348.5499999999993,
+        "rtf": 6.4988831080189495,
+        "cache_hit": false,
+        "vram_peak_mb": 6393.0,
+        "ram_peak_mb_python_tree": 68.16796875,
+        "llm_metrics_requests_total_(=HTTP attempts)": 160,
+        "llm_metrics_failed_attempts": 0,
+        "llm_metrics_cache_hits": 0
+      },
+      "stage_file": {
+        "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/stage-619ac9bb6be9ddf1-1790917064293345900.json",
+        "requests_total": 160,
+        "failed_attempts": 0,
+        "cache_hits": 0,
+        "duration_s": 2264.9874842,
+        "status": "completed"
+      },
+      "audit_folders": [
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/5fb13599c7b78446-1790914799166904100-2",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/129cb12a43025b87-1790914821150445000-3",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/50a0ff0cc2c41f49-1790914836349171600-4",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/7e12a37e9d3ebb6a-1790914851943087800-5",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/9be2c99a4e0fa78f-1790914869479784900-6",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/30e50b5341465a48-1790914885204841400-7",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/a34946e5fb9a71a9-1790914936779763600-8",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/432b4a049d12a6c1-1790914951682635800-9",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/216839bf86b893eb-1790914966573200000-10",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/42b6f0ad54a0a279-1790914988335423600-11",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/ccbb7fd924d75f71-1790915006754623400-12",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/2827ffa319554bd0-1790915029659829600-13",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/35d1b33b2ade9d8b-1790915044976453100-14",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/6779ff5d8529463c-1790915060071182500-15",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/a53e3a061b348572-1790915074225918500-16",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/02e7ade20586bf07-1790915088555012300-17",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/040e240c7f8e9504-1790915103512299600-18",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/5e43545cf0245f8f-1790915118242768900-19",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/60f868c57f58d09d-1790915135212784100-20",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/d357fbe5e2ac57a6-1790915152693387600-21",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/310fb549e54905d0-1790915169161254600-22",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/0a00d9a0fb52dafc-1790915183879547800-23",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/dd586cb1fbc568e8-1790915200132333000-24",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/a13c696e157b7655-1790915214054828300-25",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/546025bb5926c282-1790915230146663300-26",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/df1d7ab9df78a421-1790915246116473600-27",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/95d1ad81873cd729-1790915262008461300-28",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/69e0900510c23f12-1790915275709825700-29",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/81595e6febc18602-1790915289229672600-30",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/02f54056ddd6eff8-1790915304812060700-31",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/ed3d361d77818044-1790915319739530800-32",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/d63bfc4ca8cdbdde-1790915335729840700-33",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/ff53f963a3dbcdb4-1790915352265546800-34",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/3f6f099cc3c148ae-1790915367202753000-35",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/b88fe41a3ec87531-1790915381821996600-36",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/83d31e5cba27dabf-1790915397106903700-37",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/87b7e433631c33f6-1790915410655960500-38",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/b6b72e1a6bf0507b-1790915425166147500-39",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/a8d064eea1203f84-1790915438354538800-40",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/63ee550f4d1637a1-1790915451752319900-41",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/2510ef7a16012d51-1790915470413798600-42",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/8030cbecf3867e0a-1790915486248590800-43",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/bb63dfd755a574d0-1790915501155570100-44",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/d38dfb6c5b7c8014-1790915514616852500-45",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/d79332186e18685c-1790915528146805800-46",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/853be14b73085e66-1790915542345558100-47",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/2db9765e0cd0b4f4-1790915556573273700-48",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/6a970d40a3afa66d-1790915569942069000-49",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/67ff5d85289d2b71-1790915584924503600-50",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/3152852dd9b08327-1790915598025274200-51",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/89f9347486971b25-1790915612403033000-52",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/c654816b2f090671-1790915627002485300-53",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/a98c455a64e37d1b-1790915639850155000-54",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/e8e139160206f4ec-1790915653366191800-55",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/54f41a60a0c0f176-1790915666305600100-56",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/bf7ea5d5874f62df-1790915680409050300-57",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/10c03d13bf1c2bb7-1790915694875248100-58",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/0feede7f981775db-1790915709835125800-59",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/727abed6354cbf00-1790915724928631700-60",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/316a6075f1d48cff-1790915739018457000-61",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/b6a5280dc2205cff-1790915763355416800-62",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/7919aab08d2620dc-1790915779033467400-63",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/a351632011a09c98-1790915791791862900-64",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/f4d1bb06199ae924-1790915804122529700-65",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/e87731f6973ae252-1790915816672847600-66",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/6995f9ca5c9768a8-1790915827738346900-67",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/2fbeedb3f83a6cf9-1790915839848568000-68",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/f95567b4b6fdf3c4-1790915851786628400-69",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/c8ca3f0ae1c703d6-1790915864886450100-70",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/01d4e7d2960c8f17-1790915876546584400-71",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/b9f8c42b8cf71ba0-1790915895002062500-72",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/ffff79660dbdaff5-1790915906429818100-73",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/883714fa4db91fa2-1790915916909237900-74",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/f494718b332116e2-1790915929663698300-75",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/297c2b0a94f37757-1790915942639385100-76",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/74a4f3157e0d837b-1790915957012763500-77",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/779f724a688f879f-1790915969206746500-78",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/215792162da4f486-1790915981762450600-79",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/e8d30bfdf0e8b185-1790915993800493500-80",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/cd4b7a5d76f8c282-1790916014536335600-81",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/c83faf501a98c3c6-1790916027700093400-82",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/4ec04e661a8ce9fd-1790916040172958400-83",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/10187ddb3f8daee8-1790916052509592900-84",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/7331fd2bd727eae9-1790916065260389600-85",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/c76e3359cceaf098-1790916077770910400-86",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/697659982531b8a2-1790916088525211500-87",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/7704065547a9af45-1790916100775788400-88",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/13dec9a847d3b2cc-1790916119267914900-89",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/2b8c8b05652526fe-1790916133056338900-90",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/a72f4bb7a35a30e5-1790916151769790100-91",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/36008a5364b7a9aa-1790916164110113200-92",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/927e9c201e422a4e-1790916175673668700-93",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/5ec2106dd1ea8f81-1790916187408655900-94",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/3d68c93550c345bd-1790916200003870900-95",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/c8032735187fa707-1790916211965017500-96",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/3859a057d40d4168-1790916223471329700-97",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/7273223cbcb8a247-1790916235972824700-98",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/399e8a350b10c027-1790916247430905200-99",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/9aa93d86d37dece1-1790916259804757900-100",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/df35538d5fcaa63f-1790916271751974500-101",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/cb6fbe4893df2d75-1790916283089360900-102",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/41e0b70bfbc39fa3-1790916295678375200-103",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/91f8103dd4ce3478-1790916314696835800-104",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/9b171f49befa5688-1790916327329406200-105",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/1000023458a25fd3-1790916338745420500-106",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/e5cef154b45aadea-1790916350298138500-107",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/a410324c9c120957-1790916362100343200-108",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/146f52f6b96019b9-1790916373119119700-109",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/43c154f2315d6e55-1790916384121074200-110",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/b001af825ffef4f6-1790916399893025200-111",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/6e76bd78c5358f94-1790916415457649500-112",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/bbef0541ef8d8fb5-1790916433459544700-113",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/bcfe1e6c8d0cd93c-1790916446143157300-114",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/aa3ade0b9cf0c1d2-1790916459287643300-115",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/1763965c13c6c00d-1790916471538379400-116",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/804409a77a26acd7-1790916483086482000-117",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/7c91a7d54f48bc20-1790916495323625000-118",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/f6ea0b2c16762fe1-1790916507252413500-119",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/2382a952a7fbf2b8-1790916519843696500-120",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/9fc5cd1511dea291-1790916533430040900-121",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/e29c7f4ac525e6be-1790916547003149900-122",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/d221f7c64d757cd4-1790916559147119600-123",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/34e43d6705efc46a-1790916573062634800-124",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/84b563375599b377-1790916585860147900-125",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/01ec9acc1312bc67-1790916598565712700-126",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/d554f099cdda43f2-1790916612094227800-127",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/e2eaa9dc76cc419c-1790916624430656000-128",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/1376e21a838fabd8-1790916646857191700-129",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/a8331bd11931aea0-1790916659513174600-130",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/9e9f28e8fc3ca044-1790916673370751400-131",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/76ccc61dce154e15-1790916688000437600-132",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/e2fe18e6f4916d06-1790916706460656000-133",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/daedf177aa90722c-1790916719761710300-134",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/7840832ddc8f4401-1790916733531043600-135",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/b6ef0b1b058a2702-1790916745041012500-136",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/916be59ba74aedab-1790916756746052200-137",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/8eed9d4d13684677-1790916767717416000-138",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/9f84c1d758be9bcc-1790916780105456300-139",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/5ab73a365938b8ba-1790916792346135400-140",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/e6ea4b94683086dd-1790916804460125100-141",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/b494cc8fbe8b0d39-1790916815997390300-142",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/116a291f130c2db9-1790916827441656000-143",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/cd92caec68890e4e-1790916839492279600-144",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/50ef4cdeed0b5eb2-1790916850372696200-145",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/2d3df70d8b5c05bf-1790916862632071300-146",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/f98957857599e6ce-1790916874801403500-147",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/3d1df727f311ef45-1790916886949005500-148",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/3bd0d3a48420b035-1790916899224793100-149",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/255ba4f92ea01404-1790916911788390400-150",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/156078a3f036cd43-1790916922609409800-151",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/a5baf970ff8d9e4b-1790916935027501700-152",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/5979c419f1bbe572-1790916946733112200-153",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/eaa3da65b27e1b6f-1790916958170490100-154",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/beee909aaa0a2c80-1790916970185752000-155",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/ea903243f32e7ea5-1790916982097217900-156",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/29de0bdbd8171635-1790916995625000800-157",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/114424cfad7d6477-1790917006996975600-158",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/2ad2d38d882a5c09-1790917028850098200-159",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/e0a6fe9f4f146446-1790917039990439400-160",
+        "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/4c6154d04b62befb-1790917051384924900-161"
+      ]
+    }
+  ],
+  "cache_only_translation_runs": [
+    {
+      "project": "pilot_5min_c4db33ee",
+      "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/runtime.jsonl line 22",
+      "timestamp_utc": "2026-10-01T17:30:57.175405+00:00",
+      "stage": "translation_context_glossary",
+      "mode_label": "M2",
+      "cache_hits": 11,
+      "llm_requests_sent": 0
+    },
+    {
+      "project": "pilot_5min_c4db33ee",
+      "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/runtime.jsonl line 31",
+      "timestamp_utc": "2026-10-01T17:37:45.428407+00:00",
+      "stage": "translation_context_glossary",
+      "mode_label": "M2",
+      "cache_hits": 11,
+      "llm_requests_sent": 0
+    }
+  ],
+  "glossary_repair_timeline": {
+    "initial_M2_requests_utc": [
+      "2026-10-01T17:17:23.179967Z",
+      "2026-10-01T17:17:36.7503008Z"
+    ],
+    "initial_M2_glossary_payload": {
+      "entries": 2,
+      "entity_types": [
+        "term",
+        "name"
+      ],
+      "source_term_character_classes": [
+        "??????",
+        "?"
+      ],
+      "source_term_character_classes_legend": "J = Japanese character, ? = literal question mark (U+003F); the terms themselves are not reproduced",
+      "japanese_characters_present": false,
+      "all_source_terms_are_question_marks": true,
+      "glossary_payload_sha256": "2c78b7dd03dc02bc09b516274512a571f61021c4d08fb97c97cfeac01a034a61",
+      "glossary_payload_sha256_definition": "sha256 of json.dumps(payload['glossary'], ensure_ascii=False, sort_keys=True) as sent in the user message"
+    },
+    "glossary_file": {
+      "path": "<PROJECT_ROOT>/outputs/pilot/glossary.csv",
+      "mtime_utc": "2026-10-01T17:32:05.592431Z",
+      "sha256": "6600800c4ed5cb5099a6fd088dc9c9f98ee1f51333e74bce19ced9ec276c82ff",
+      "matches_translation_settings_glossary_hash": true,
+      "translation_settings_source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/translation_settings.json :: glossary_hash",
+      "pilot_modes_source": "<PROJECT_ROOT>/outputs/validation/pilot_modes.json :: glossary_sha256, glossary_utf8_validated"
+    },
+    "repeat_M2_requests_utc": "2026-10-01T17:32:12.916568Z",
+    "repeat_M2_glossary_payload": {
+      "entries": 2,
+      "entity_types": [
+        "term",
+        "name"
+      ],
+      "source_term_character_classes": [
+        "JJJJJJ",
+        "J"
+      ],
+      "source_term_character_classes_legend": "J = Japanese character, ? = literal question mark (U+003F); the terms themselves are not reproduced",
+      "japanese_characters_present": true,
+      "all_source_terms_are_question_marks": false,
+      "glossary_payload_sha256": "8e0d31694bd4749c5fc60255b551e55680479d3f9b95e5158b3092983d40d224",
+      "glossary_payload_sha256_definition": "sha256 of json.dumps(payload['glossary'], ensure_ascii=False, sort_keys=True) as sent in the user message"
+    },
+    "pre_repair_glossary_file_hash": "unknown: the pre-repair glossary.csv was overwritten in place (mtime above); only the payload actually sent is recoverable from the audit records",
+    "narrative_source": "<PROJECT_ROOT>/VALIDATION.md lines 92-99 (encoding loss, repair as UTF-8, only M2 re-translated and re-exported)",
+    "cache_hits_on_initial_keys": {
+      "keys_revisited": 11,
+      "revisit_time_range_utc": [
+        "2026-10-01T17:30:56.950680Z",
+        "2026-10-01T17:30:57.034535Z"
+      ],
+      "source": "translation_cache/translation-context_glossary-*/<key>/attempt_history.jsonl mtimes (keys recomputed from the audit payloads)"
+    },
+    "cache_hits_on_repeat_keys": {
+      "keys_revisited": 11,
+      "revisit_time_range_utc": [
+        "2026-10-01T17:37:45.194653Z",
+        "2026-10-01T17:37:45.293548Z"
+      ],
+      "source": "translation_cache/translation-context_glossary-*/<key>/attempt_history.jsonl mtimes (keys recomputed from the audit payloads)"
+    }
+  },
+  "initial_vs_repeat_M2_outputs": {
+    "targets_compared": 11,
+    "targets_with_different_text_en": 5,
+    "different_segments": [
+      "s0000003",
+      "s0000004",
+      "s0000005",
+      "s0000007",
+      "s0000010"
+    ],
+    "note": "Both runs used identical prompt, model digest, options and context; only the glossary payload differed. Neither run reported an applied glossary term."
+  },
+  "translation_cache": {
+    "pilot": {
+      "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/translation_cache",
+      "target_directories_by_mode": {
+        "translation-context": 11,
+        "translation-context_glossary": 11,
+        "translation-segment": 11
+      },
+      "cache_keys_total": 44,
+      "keys_per_target_directory_histogram": {
+        "1": 22,
+        "2": 11
+      },
+      "key_recomputation": {
+        "method": "vtubeclip.cache.stable_hash over {mode, source_asr_digest, payload (decoded user message), model, model_digest, decoding=LLMConfig(config.json llm).model_dump, prompt (system message of attempt 1), prompt_version, synthetic}, exactly as in src/vtubeclip/translate.py (translate_segments, cache key)",
+        "audit_requests_checked": 44,
+        "matched_existing_cache_key": 44,
+        "unmatched_audit_folders": [],
+        "keys_with_recorded_revisits(cache hits)": 22,
+        "revisits_by_mode_and_request_minute": {
+          "context_glossary requests started 2026-10-01T17:17": 11,
+          "context_glossary requests started 2026-10-01T17:32": 11
+        },
+        "revisit_detail": [
+          {
+            "mode": "context_glossary",
+            "request_start_utc": "2026-10-01T17:17:23.179967Z",
+            "target": "s0000002",
+            "revisits_recorded": 1,
+            "attempt_history_mtime_utc": "2026-10-01T17:30:56.950680Z"
+          },
+          {
+            "mode": "context_glossary",
+            "request_start_utc": "2026-10-01T17:17:24.312459Z",
+            "target": "s0000003",
+            "revisits_recorded": 1,
+            "attempt_history_mtime_utc": "2026-10-01T17:30:56.960793Z"
+          },
+          {
+            "mode": "context_glossary",
+            "request_start_utc": "2026-10-01T17:17:25.424496Z",
+            "target": "s0000004",
+            "revisits_recorded": 1,
+            "attempt_history_mtime_utc": "2026-10-01T17:30:56.970102Z"
+          },
+          {
+            "mode": "context_glossary",
+            "request_start_utc": "2026-10-01T17:17:26.791712Z",
+            "target": "s0000005",
+            "revisits_recorded": 1,
+            "attempt_history_mtime_utc": "2026-10-01T17:30:56.979814Z"
+          },
+          {
+            "mode": "context_glossary",
+            "request_start_utc": "2026-10-01T17:17:28.038236Z",
+            "target": "s0000006",
+            "revisits_recorded": 1,
+            "attempt_history_mtime_utc": "2026-10-01T17:30:56.988703Z"
+          },
+          {
+            "mode": "context_glossary",
+            "request_start_utc": "2026-10-01T17:17:29.195043Z",
+            "target": "s0000007",
+            "revisits_recorded": 1,
+            "attempt_history_mtime_utc": "2026-10-01T17:30:56.997860Z"
+          },
+          {
+            "mode": "context_glossary",
+            "request_start_utc": "2026-10-01T17:17:30.432875Z",
+            "target": "s0000008",
+            "revisits_recorded": 1,
+            "attempt_history_mtime_utc": "2026-10-01T17:30:57.006336Z"
+          },
+          {
+            "mode": "context_glossary",
+            "request_start_utc": "2026-10-01T17:17:31.597989Z",
+            "target": "s0000009",
+            "revisits_recorded": 1,
+            "attempt_history_mtime_utc": "2026-10-01T17:30:57.016269Z"
+          },
+          {
+            "mode": "context_glossary",
+            "request_start_utc": "2026-10-01T17:17:32.748980Z",
+            "target": "s0000010",
+            "revisits_recorded": 1,
+            "attempt_history_mtime_utc": "2026-10-01T17:30:57.024933Z"
+          },
+          {
+            "mode": "context_glossary",
+            "request_start_utc": "2026-10-01T17:17:34.676442Z",
+            "target": "s0000011",
+            "revisits_recorded": 1,
+            "attempt_history_mtime_utc": "2026-10-01T17:30:57.033211Z"
+          },
+          {
+            "mode": "context_glossary",
+            "request_start_utc": "2026-10-01T17:17:35.731613Z",
+            "target": "s0000012",
+            "revisits_recorded": 1,
+            "attempt_history_mtime_utc": "2026-10-01T17:30:57.034535Z"
+          },
+          {
+            "mode": "context_glossary",
+            "request_start_utc": "2026-10-01T17:32:12.916568Z",
+            "target": "s0000002",
+            "revisits_recorded": 1,
+            "attempt_history_mtime_utc": "2026-10-01T17:37:45.194653Z"
+          },
+          {
+            "mode": "context_glossary",
+            "request_start_utc": "2026-10-01T17:32:14.113953Z",
+            "target": "s0000003",
+            "revisits_recorded": 1,
+            "attempt_history_mtime_utc": "2026-10-01T17:37:45.205255Z"
+          },
+          {
+            "mode": "context_glossary",
+            "request_start_utc": "2026-10-01T17:32:15.179688Z",
+            "target": "s0000004",
+            "revisits_recorded": 1,
+            "attempt_history_mtime_utc": "2026-10-01T17:37:45.214765Z"
+          },
+          {
+            "mode": "context_glossary",
+            "request_start_utc": "2026-10-01T17:32:16.472059Z",
+            "target": "s0000005",
+            "revisits_recorded": 1,
+            "attempt_history_mtime_utc": "2026-10-01T17:37:45.224113Z"
+          },
+          {
+            "mode": "context_glossary",
+            "request_start_utc": "2026-10-01T17:32:17.623487Z",
+            "target": "s0000006",
+            "revisits_recorded": 1,
+            "attempt_history_mtime_utc": "2026-10-01T17:37:45.232917Z"
+          },
+          {
+            "mode": "context_glossary",
+            "request_start_utc": "2026-10-01T17:32:18.838463Z",
+            "target": "s0000007",
+            "revisits_recorded": 1,
+            "attempt_history_mtime_utc": "2026-10-01T17:37:45.243243Z"
+          },
+          {
+            "mode": "context_glossary",
+            "request_start_utc": "2026-10-01T17:32:20.034107Z",
+            "target": "s0000008",
+            "revisits_recorded": 1,
+            "attempt_history_mtime_utc": "2026-10-01T17:37:45.252472Z"
+          },
+          {
+            "mode": "context_glossary",
+            "request_start_utc": "2026-10-01T17:32:21.168685Z",
+            "target": "s0000009",
+            "revisits_recorded": 1,
+            "attempt_history_mtime_utc": "2026-10-01T17:37:45.263154Z"
+          },
+          {
+            "mode": "context_glossary",
+            "request_start_utc": "2026-10-01T17:32:22.343314Z",
+            "target": "s0000010",
+            "revisits_recorded": 1,
+            "attempt_history_mtime_utc": "2026-10-01T17:37:45.273574Z"
+          },
+          {
+            "mode": "context_glossary",
+            "request_start_utc": "2026-10-01T17:32:23.501306Z",
+            "target": "s0000011",
+            "revisits_recorded": 1,
+            "attempt_history_mtime_utc": "2026-10-01T17:37:45.283338Z"
+          },
+          {
+            "mode": "context_glossary",
+            "request_start_utc": "2026-10-01T17:32:24.606277Z",
+            "target": "s0000012",
+            "revisits_recorded": 1,
+            "attempt_history_mtime_utc": "2026-10-01T17:37:45.293548Z"
+          }
+        ],
+        "note": "StageCache.run appends the previous status to attempt_history.jsonl on every revisit of a key (src/vtubeclip/cache.py lines 86-91); a revisit that finds a completed artifact is a cache hit."
+      }
+    },
+    "full_stream": {
+      "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/translation_cache",
+      "target_directories_by_mode": {
+        "translation-context": 160
+      },
+      "cache_keys_total": 160,
+      "keys_per_target_directory_histogram": {
+        "1": 160
+      },
+      "key_recomputation": {
+        "method": "vtubeclip.cache.stable_hash over {mode, source_asr_digest, payload (decoded user message), model, model_digest, decoding=LLMConfig(config.json llm).model_dump, prompt (system message of attempt 1), prompt_version, synthetic}, exactly as in src/vtubeclip/translate.py (translate_segments, cache key)",
+        "audit_requests_checked": 160,
+        "matched_existing_cache_key": 160,
+        "unmatched_audit_folders": [],
+        "keys_with_recorded_revisits(cache hits)": 0,
+        "revisits_by_mode_and_request_minute": {},
+        "revisit_detail": [],
+        "note": "StageCache.run appends the previous status to attempt_history.jsonl on every revisit of a key (src/vtubeclip/cache.py lines 86-91); a revisit that finds a completed artifact is a cache hit."
+      }
+    }
+  },
+  "final_translation_files": [
+    {
+      "translations_file": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/translations/segment.json",
+      "mode_label": "M0",
+      "run_label": "M0 (segment) pilot",
+      "run_first_request_start_utc": "2026-10-01T17:15:27.596759Z",
+      "segments_in_file": 11,
+      "segments_with_identical_text_to_this_run": 11,
+      "file_is_output_of_this_run": true
+    },
+    {
+      "translations_file": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/translations/context.json",
+      "mode_label": "M1",
+      "run_label": "M1 (context) pilot",
+      "run_first_request_start_utc": "2026-10-01T17:11:00.275173Z",
+      "segments_in_file": 11,
+      "segments_with_identical_text_to_this_run": 11,
+      "file_is_output_of_this_run": true
+    },
+    {
+      "translations_file": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/translations/context_glossary.json",
+      "mode_label": "M2",
+      "run_label": "M2 (context_glossary) pilot initial (glossary source terms reduced to '?')",
+      "run_first_request_start_utc": "2026-10-01T17:17:23.179967Z",
+      "segments_in_file": 11,
+      "segments_with_identical_text_to_this_run": 6,
+      "file_is_output_of_this_run": false
+    },
+    {
+      "translations_file": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/translations/context_glossary.json",
+      "mode_label": "M2",
+      "run_label": "M2 (context_glossary) pilot repeat after glossary encoding repair",
+      "run_first_request_start_utc": "2026-10-01T17:32:12.916568Z",
+      "segments_in_file": 11,
+      "segments_with_identical_text_to_this_run": 11,
+      "file_is_output_of_this_run": true
+    },
+    {
+      "translations_file": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/translations/context.json",
+      "mode_label": "M1",
+      "run_label": "M1 (context) full stream",
+      "run_first_request_start_utc": "2026-10-02T04:19:59.166904Z",
+      "segments_in_file": 160,
+      "segments_with_identical_text_to_this_run": 160,
+      "file_is_output_of_this_run": true
+    }
+  ],
+  "schema_validity": {
+    "what_counts_as_valid_in_code": "An attempt is 'completed' only if HTTP 2xx, done=true and done_reason!='length' (else 'incomplete/truncated response'), no tool calls, no thinking text, non-empty content, pydantic schema validation of the JSON (schema_class.model_validate_json) AND the application validator pass; otherwise status 'failed' with the error recorded (src/vtubeclip/llm.py). At the time of the pilot (October 2026, code not versioned) the translation validator checked only target-ID equality and that applied_glossary_terms is a duplicate-free subset of the supplied glossary (empty outside M2), not that text_en is English; the shipped validator (src/vtubeclip/translate.py, validate_translation) also rejects copies of the Japanese source and mostly-Japanese text, see translation_revalidation_with_final_code.",
+    "definitions": {
+      "D1": "attempt level: every HTTP response, including retries, counts (all initial responses and all retry responses)",
+      "D2": "first response per logical request (initial responses only)",
+      "D3": "accepted outputs: logical requests that ended with an accepted output after at most 'retries' retries"
+    },
+    "numbers": {
+      "translation_all_204": {
+        "D1_attempt_level_all_responses_incl_retries": "204/204",
+        "D2_first_response_per_request": "204/204",
+        "D3_accepted_outputs_after_retries": "204/204"
+      },
+      "translation_pilot": {
+        "D1_attempt_level_all_responses_incl_retries": "44/44",
+        "D2_first_response_per_request": "44/44",
+        "D3_accepted_outputs_after_retries": "44/44"
+      },
+      "translation_full_stream": {
+        "D1_attempt_level_all_responses_incl_retries": "160/160",
+        "D2_first_response_per_request": "160/160",
+        "D3_accepted_outputs_after_retries": "160/160"
+      },
+      "pilot_all_llm_requests_incl_probes": {
+        "D1_attempt_level_all_responses_incl_retries": "63/67",
+        "D2_first_response_per_request": "62/64",
+        "D3_accepted_outputs_after_retries": "63/64"
+      },
+      "pilot_non_translation_excl_probes": {
+        "D1_attempt_level_all_responses_incl_retries": "7/11",
+        "D2_first_response_per_request": "6/8",
+        "D3_accepted_outputs_after_retries": "7/8"
+      },
+      "full_stream_all_llm_requests_incl_probes": {
+        "D1_attempt_level_all_responses_incl_retries": "178/203",
+        "D2_first_response_per_request": "175/192",
+        "D3_accepted_outputs_after_retries": "178/192"
+      },
+      "full_stream_non_translation_excl_probes": {
+        "D1_attempt_level_all_responses_incl_retries": "14/39",
+        "D2_first_response_per_request": "11/28",
+        "D3_accepted_outputs_after_retries": "14/28"
+      },
+      "meaningful_selection_experiments_all_llm_requests_incl_probes": {
+        "D1_attempt_level_all_responses_incl_retries": "24/30",
+        "D2_first_response_per_request": "24/26",
+        "D3_accepted_outputs_after_retries": "24/26"
+      },
+      "meaningful_selection_experiments_non_translation_excl_probes": {
+        "D1_attempt_level_all_responses_incl_retries": "19/25",
+        "D2_first_response_per_request": "19/21",
+        "D3_accepted_outputs_after_retries": "19/21"
+      }
+    },
+    "translation_revalidation_with_final_code": {
+      "method": "Re-parse every translation attempt's raw message content with the final code: vtubeclip.schemas.Translation.model_validate_json + vtubeclip.translate.validate_translation (target ID match, glossary-term subset of the glossary actually sent, no duplicates, no copy of the Japanese source, not mostly Japanese script) + done=true and done_reason=stop",
+      "attempts_checked": 204,
+      "attempts_passing": 202,
+      "failures": [
+        {
+          "folder": "524c04116ae9b672-1790874665389803400-6",
+          "attempt": 1,
+          "error": "ValueError: translation copies the Japanese source; return an English translation"
+        },
+        {
+          "folder": "e0e63a9449425a7e-1790874672362429000-11",
+          "attempt": 1,
+          "error": "ValueError: translation copies the Japanese source; return an English translation"
+        }
+      ]
+    },
+    "interpretation": "For the 204 translation requests D1 = D2 = D3 = 204/204 because no translation attempt failed and none was retried, so 'all 204 translation requests returned schema-valid output' holds under every definition. For non-translation stages the definitions differ (see numbers)."
+  },
+  "translation_content_checks_beyond_schema": [
+    {
+      "project": "pilot_5min_c4db33ee",
+      "run_label": "M1 (context) pilot",
+      "accepted_outputs": 11,
+      "outputs_containing_japanese_characters": 2,
+      "japanese_output_detail": [
+        {
+          "segment": "s0000006",
+          "text_en_chars": 23,
+          "identical_to_source_text_ja": true
+        },
+        {
+          "segment": "s0000011",
+          "text_en_chars": 15,
+          "identical_to_source_text_ja": true
+        }
+      ],
+      "outputs_identical_to_japanese_source": [
+        "s0000006",
+        "s0000011"
+      ],
+      "outputs_with_uncertainty_note": 0,
+      "outputs_reporting_applied_glossary_terms": 0
+    },
+    {
+      "project": "pilot_5min_c4db33ee",
+      "run_label": "M0 (segment) pilot",
+      "accepted_outputs": 11,
+      "outputs_containing_japanese_characters": 0,
+      "japanese_output_detail": [],
+      "outputs_identical_to_japanese_source": [],
+      "outputs_with_uncertainty_note": 0,
+      "outputs_reporting_applied_glossary_terms": 0
+    },
+    {
+      "project": "pilot_5min_c4db33ee",
+      "run_label": "M2 (context_glossary) pilot initial (glossary source terms reduced to '?')",
+      "accepted_outputs": 11,
+      "outputs_containing_japanese_characters": 0,
+      "japanese_output_detail": [],
+      "outputs_identical_to_japanese_source": [],
+      "outputs_with_uncertainty_note": 1,
+      "outputs_reporting_applied_glossary_terms": 0
+    },
+    {
+      "project": "pilot_5min_c4db33ee",
+      "run_label": "M2 (context_glossary) pilot repeat after glossary encoding repair",
+      "accepted_outputs": 11,
+      "outputs_containing_japanese_characters": 0,
+      "japanese_output_detail": [],
+      "outputs_identical_to_japanese_source": [],
+      "outputs_with_uncertainty_note": 0,
+      "outputs_reporting_applied_glossary_terms": 0
+    },
+    {
+      "project": "full_stream_850a0554",
+      "run_label": "M1 (context) full stream",
+      "accepted_outputs": 160,
+      "outputs_containing_japanese_characters": 0,
+      "japanese_output_detail": [],
+      "outputs_identical_to_japanese_source": [],
+      "outputs_with_uncertainty_note": 15,
+      "outputs_reporting_applied_glossary_terms": 0
+    }
+  ],
+  "non_translation_llm_requests": {
+    "pilot_5min_c4db33ee": {
+      "capability_probe": {
+        "logical_requests": 12,
+        "http_attempts": 12,
+        "retries_attempt_gt_1": 0,
+        "failed_attempts": 0,
+        "failed_attempts_by_class": {},
+        "requests_first_attempt_accepted": 12,
+        "requests_accepted_after_retries": 12,
+        "requests_final_failure": 0,
+        "final_failure_request_ids": []
+      },
+      "editorial": {
+        "logical_requests": 1,
+        "http_attempts": 1,
+        "retries_attempt_gt_1": 0,
+        "failed_attempts": 0,
+        "failed_attempts_by_class": {},
+        "requests_first_attempt_accepted": 1,
+        "requests_accepted_after_retries": 1,
+        "requests_final_failure": 0,
+        "final_failure_request_ids": []
+      },
+      "selection": {
+        "logical_requests": 3,
+        "http_attempts": 4,
+        "retries_attempt_gt_1": 1,
+        "failed_attempts": 1,
+        "failed_attempts_by_class": {
+          "validation_rejected": 1
+        },
+        "requests_first_attempt_accepted": 2,
+        "requests_accepted_after_retries": 3,
+        "requests_final_failure": 0,
+        "final_failure_request_ids": []
+      },
+      "summary": {
+        "logical_requests": 4,
+        "http_attempts": 6,
+        "retries_attempt_gt_1": 2,
+        "failed_attempts": 3,
+        "failed_attempts_by_class": {
+          "truncated_response": 3
+        },
+        "requests_first_attempt_accepted": 3,
+        "requests_accepted_after_retries": 3,
+        "requests_final_failure": 1,
+        "final_failure_request_ids": [
+          "summary-chunk-0 @ 2026-10-01T17:02:45.144961Z"
+        ]
+      }
+    },
+    "full_stream_850a0554_requests": {
+      "capability_probe": {
+        "logical_requests": 2,
+        "http_attempts": 2,
+        "retries_attempt_gt_1": 0,
+        "failed_attempts": 0,
+        "failed_attempts_by_class": {},
+        "requests_first_attempt_accepted": 2,
+        "requests_accepted_after_retries": 2,
+        "requests_final_failure": 0,
+        "final_failure_request_ids": []
+      },
+      "editorial": {
+        "logical_requests": 8,
+        "http_attempts": 11,
+        "retries_attempt_gt_1": 3,
+        "failed_attempts": 3,
+        "failed_attempts_by_class": {
+          "validation_rejected": 3
+        },
+        "requests_first_attempt_accepted": 5,
+        "requests_accepted_after_retries": 8,
+        "requests_final_failure": 0,
+        "final_failure_request_ids": []
+      }
+    },
+    "full_stream_850a0554_requests_additional_stories": {
+      "capability_probe": {
+        "logical_requests": 2,
+        "http_attempts": 2,
+        "retries_attempt_gt_1": 0,
+        "failed_attempts": 0,
+        "failed_attempts_by_class": {},
+        "requests_first_attempt_accepted": 2,
+        "requests_accepted_after_retries": 2,
+        "requests_final_failure": 0,
+        "final_failure_request_ids": []
+      },
+      "selection": {
+        "logical_requests": 14,
+        "http_attempts": 16,
+        "retries_attempt_gt_1": 2,
+        "failed_attempts": 10,
+        "failed_attempts_by_class": {
+          "validation_rejected": 1,
+          "http_timeout": 8,
+          "interrupted_by_operator_recovery": 1
+        },
+        "requests_first_attempt_accepted": 6,
+        "requests_accepted_after_retries": 6,
+        "requests_final_failure": 8,
+        "final_failure_request_ids": [
+          "highlights-chunk-0 @ 2026-10-02T03:42:10.125410Z",
+          "highlights-chunk-0 @ 2026-10-02T03:53:15.518365Z",
+          "highlights-chunk-0 @ 2026-10-02T03:54:15.615055Z",
+          "highlights-chunk-1 @ 2026-10-02T03:55:17.669450Z",
+          "highlights-chunk-0 @ 2026-10-02T03:56:19.807024Z",
+          "highlights-chunk-1 @ 2026-10-02T03:57:21.885774Z",
+          "highlights-chunk-0 @ 2026-10-02T03:58:24.038723Z",
+          "highlights-chunk-1 @ 2026-10-02T03:59:26.138645Z"
+        ]
+      },
+      "selection_repair": {
+        "logical_requests": 5,
+        "http_attempts": 11,
+        "retries_attempt_gt_1": 6,
+        "failed_attempts": 11,
+        "failed_attempts_by_class": {
+          "validation_rejected": 10,
+          "http_timeout": 1
+        },
+        "requests_first_attempt_accepted": 0,
+        "requests_accepted_after_retries": 0,
+        "requests_final_failure": 5,
+        "final_failure_request_ids": [
+          "highlights-repair-chunk-0 @ 2026-10-02T03:40:09.487969Z",
+          "highlights-repair-chunk-0 @ 2026-10-02T03:40:49.866948Z",
+          "highlights-repair-chunk-1 @ 2026-10-02T03:41:38.500941Z",
+          "highlights-repair-chunk-0 @ 2026-10-02T03:50:31.234762Z",
+          "highlights-repair-chunk-1 @ 2026-10-02T03:52:21.551388Z"
+        ]
+      },
+      "summary": {
+        "logical_requests": 1,
+        "http_attempts": 1,
+        "retries_attempt_gt_1": 0,
+        "failed_attempts": 1,
+        "failed_attempts_by_class": {
+          "http_timeout": 1
+        },
+        "requests_first_attempt_accepted": 0,
+        "requests_accepted_after_retries": 0,
+        "requests_final_failure": 1,
+        "final_failure_request_ids": [
+          "summary-chunk-0 @ 2026-10-02T04:00:32.878513Z"
+        ]
+      }
+    },
+    "meaningful_selection_experiments_on_pilot_sample": {
+      "capability_probe": {
+        "logical_requests": 5,
+        "http_attempts": 5,
+        "retries_attempt_gt_1": 0,
+        "failed_attempts": 0,
+        "failed_attempts_by_class": {},
+        "requests_first_attempt_accepted": 5,
+        "requests_accepted_after_retries": 5,
+        "requests_final_failure": 0,
+        "final_failure_request_ids": []
+      },
+      "editorial": {
+        "logical_requests": 2,
+        "http_attempts": 2,
+        "retries_attempt_gt_1": 0,
+        "failed_attempts": 0,
+        "failed_attempts_by_class": {},
+        "requests_first_attempt_accepted": 2,
+        "requests_accepted_after_retries": 2,
+        "requests_final_failure": 0,
+        "final_failure_request_ids": []
+      },
+      "selection": {
+        "logical_requests": 15,
+        "http_attempts": 17,
+        "retries_attempt_gt_1": 2,
+        "failed_attempts": 3,
+        "failed_attempts_by_class": {
+          "validation_rejected": 3
+        },
+        "requests_first_attempt_accepted": 14,
+        "requests_accepted_after_retries": 14,
+        "requests_final_failure": 1,
+        "final_failure_request_ids": [
+          "highlights-chunk-3 @ 2026-10-01T19:36:07.678827Z"
+        ]
+      },
+      "selection_repair": {
+        "logical_requests": 1,
+        "http_attempts": 3,
+        "retries_attempt_gt_1": 2,
+        "failed_attempts": 3,
+        "failed_attempts_by_class": {
+          "validation_rejected": 3
+        },
+        "requests_first_attempt_accepted": 0,
+        "requests_accepted_after_retries": 0,
+        "requests_final_failure": 1,
+        "final_failure_request_ids": [
+          "highlights-repair-chunk-0 @ 2026-10-01T19:35:22.552368Z"
+        ]
+      },
+      "summary": {
+        "logical_requests": 3,
+        "http_attempts": 3,
+        "retries_attempt_gt_1": 0,
+        "failed_attempts": 0,
+        "failed_attempts_by_class": {},
+        "requests_first_attempt_accepted": 3,
+        "requests_accepted_after_retries": 3,
+        "requests_final_failure": 0,
+        "final_failure_request_ids": []
+      }
+    },
+    "sources": [
+      "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests",
+      "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests",
+      "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_850a0554/requests/additional-stories",
+      "<PROJECT_ROOT>/outputs/meaningful/video_e5d8005471cdccc8_c4db33ee/requests"
+    ],
+    "note": "capability_probe = the structured-output probe sent before each LLM stage/client session; selection_repair = 'highlights-repair-chunk-N'. A request is one audit folder; attempts are attempt-N.json files inside it."
+  },
+  "runtime_counter_semantics": {
+    "finding": "runtime.jsonl llm_metrics.requests_total counts HTTP attempts, not logical requests (it is incremented once per attempt in src/vtubeclip/llm.py line 494).",
+    "example": "pilot runtime.jsonl line 9 (highlights, 2026-10-01T17:10:57.649612+00:00): requests_total=4, failed_attempts=1 for 3 logical requests (highlights-chunk-0 x1, highlights-chunk-1 x1, highlights-chunk-2 x2)",
+    "source": "<PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/runtime.jsonl line 9; <PROJECT_ROOT>/outputs/video_e5d8005471cdccc8_c4db33ee/requests/*/attempt-*.json (request_id highlights-chunk-*)"
+  }
+}
